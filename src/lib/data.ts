@@ -66,7 +66,7 @@ export const iqviaFlowSteps = [
   {
     title: "Robô / API na Azure",
     description:
-      "Opção A: integração direta via API oficial da IQVIA. Opção B: robô próprio que acorda 1x ao mês, faz login, baixa e junta os arquivos usando os servidores da Microsoft — sem usar a internet da empresa.",
+      "Conexão automatizada com a IQVIA na nuvem, por uma de duas rotas possíveis — veja a comparação das Opções A e B abaixo.",
     icon: "Bot",
   },
   {
@@ -79,7 +79,42 @@ export const iqviaFlowSteps = [
     title: "Power BI Consolidado",
     description:
       "Conexão apenas com visões resumidas e prontas. Relatórios abrem instantaneamente em qualquer computador ou celular.",
-    icon: "PieChart",
+    icon: "ChartPie",
+  },
+];
+
+export const iqviaIntegrationOptions = [
+  {
+    id: "A",
+    badge: "Opção A",
+    tag: "Cenário ideal",
+    icon: "Plug",
+    tone: "cyan" as const,
+    title: "Integração Direta via API Oficial da IQVIA",
+    summary:
+      "Um canal direto de comunicação entre o sistema da IQVIA e a nossa nuvem — o cenário mais rápido e mais simples, se o contrato atual permitir.",
+    steps: [
+      "Validação junto à equipe técnica/comercial da IQVIA se o contrato atual dá direito ao acesso via API",
+      "No dia agendado do mês, a nuvem conversa diretamente com o sistema da IQVIA",
+      "O relatório é transferido em segundos, sem necessidade de downloads manuais",
+    ],
+    footnote: "Depende de confirmação comercial junto à IQVIA.",
+  },
+  {
+    id: "B",
+    badge: "Opção B",
+    tag: "Solução garantida",
+    icon: "Bot",
+    tone: "amber" as const,
+    title: 'Automação Proprietária ("API Própria")',
+    summary:
+      "Caso a IQVIA não disponibilize acesso direto ou haja custos extras no contrato, construímos um robô próprio que assume esse papel — sem depender de terceiros.",
+    steps: [
+      "Robô em nuvem acorda sozinho uma vez ao mês",
+      "Faz login no portal e baixa os arquivos em alta velocidade usando os servidores da Microsoft, sem usar a internet da empresa",
+      "Junta as 6 partes, converte para um formato ultra-leve e desliga sozinho",
+    ],
+    footnote: "Funciona de forma independente, sem depender de terceiros.",
   },
 ];
 
@@ -253,7 +288,7 @@ export const licensingRequirements = [
       "Assinatura ativa na nuvem Azure vinculada a um meio de pagamento corporativo (cartão ou faturamento direto pela Microsoft/Parceiro).",
   },
   {
-    icon: "BarChart3",
+    icon: "ChartColumn",
     title: "Licenças de Power BI",
     description:
       "Manutenção das licenças Power BI (Pro ou Premium) necessárias para publicação e compartilhamento interno dos relatórios entre diretoria e analistas.",

@@ -72,4 +72,18 @@ body {
   section {
     break-inside: avoid;
   }
+
+  /* background-clip: text renders blank when the browser omits
+     background graphics on print, so fall back to a solid ink color */
+  .text-gradient {
+    background-image: none !important;
+    -webkit-text-fill-color: #0e7490 !important;
+    color: #0e7490 !important;
+  }
+
+  .text-gradient-emerald {
+    background-image: none !important;
+    -webkit-text-fill-color: #047857 !important;
+    color: #047857 !important;
+  }
 }
