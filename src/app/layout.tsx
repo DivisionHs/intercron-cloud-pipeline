@@ -11,7 +11,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Proposta Comercial | INTERCRON — Data & Cloud Engineering",
   description:
-    "Modernização da arquitetura de dados IQVIA, Sell-in e Royalties da INTERCRON em Azure. Proposta comercial interativa por Davi Souza | Data & Cloud Consulting.",
+    "Modernização da arquitetura de dados IQVIA, Sell-in e Royalties da INTERCRON em Azure. Proposta comercial interativa por Davi Henrick | Data & Cloud Architecture.",
   icons: {
     icon: "/logo-intercron.png",
     apple: "/logo-intercron.png",

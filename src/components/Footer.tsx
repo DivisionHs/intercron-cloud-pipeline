@@ -52,7 +52,7 @@ export function Footer() {
 
         <div className="mt-2 border-t border-slate-900 pt-6 print:border-slate-300">
           <p className="text-sm font-semibold text-gradient">
-            Davi Souza | Data &amp; Cloud Consulting
+            Davi Henrick | Data &amp; Cloud Architecture
           </p>
         </div>
       </div>

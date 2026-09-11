@@ -64,10 +64,10 @@ export const iqviaFlowSteps = [
     icon: "Database",
   },
   {
-    title: "Robô / API na Azure",
+    title: "Data Share / Robô na Azure",
     description:
-      "Conexão automatizada com a IQVIA na nuvem, por uma de duas rotas possíveis — veja a comparação das Opções A e B abaixo.",
-    icon: "Bot",
+      "Chegada automatizada dos dados da IQVIA na nuvem, por uma de duas rotas possíveis — veja a comparação das Opções A e B abaixo.",
+    icon: "CloudCog",
   },
   {
     title: "Data Warehouse (Cofre Digital)",
@@ -87,18 +87,18 @@ export const iqviaIntegrationOptions = [
   {
     id: "A",
     badge: "Opção A",
-    tag: "Cenário ideal",
-    icon: "Plug",
+    tag: "Preferencial, em confirmação",
+    icon: "CloudCog",
     tone: "cyan" as const,
-    title: "Integração Direta via API Oficial da IQVIA",
+    title: "Entrega Automática via Azure Data Share",
     summary:
-      "Um canal direto de comunicação entre o sistema da IQVIA e a nossa nuvem — o cenário mais rápido e mais simples, se o contrato atual permitir.",
+      "A IQVIA entrega os dados automaticamente todo mês, direto num repositório na nuvem (Azure Data Share) já no formato Parquet — elimina a necessidade de download e processamento manual do arquivo bruto.",
     steps: [
-      "Validação junto à equipe técnica/comercial da IQVIA se o contrato atual dá direito ao acesso via API",
-      "No dia agendado do mês, a nuvem conversa diretamente com o sistema da IQVIA",
-      "O relatório é transferido em segundos, sem necessidade de downloads manuais",
+      "Especificação do provedor de nuvem (Azure), repositório (Azure Data Share) e formato de arquivo (Parquet) junto à IQVIA",
+      "Todo mês, a IQVIA deposita o arquivo pronto diretamente no ambiente Azure da Intercron",
+      "Nenhum login manual no portal, nenhum download — o dado já chega pronto pra ser processado",
     ],
-    footnote: "Depende de confirmação comercial junto à IQVIA.",
+    footnote: "Depende de confirmação final junto à IQVIA.",
   },
   {
     id: "B",
@@ -106,7 +106,7 @@ export const iqviaIntegrationOptions = [
     tag: "Solução garantida",
     icon: "Bot",
     tone: "amber" as const,
-    title: 'Automação Proprietária ("API Própria")',
+    title: "Pipeline Próprio de Extração",
     summary:
       "Caso a IQVIA não disponibilize acesso direto ou haja custos extras no contrato, construímos um robô próprio que assume esse papel — sem depender de terceiros.",
     steps: [
@@ -185,7 +185,7 @@ export const pricingPlans: {
     priceLabel: "R$ 6.900,00",
     duration: "3 a 4 semanas",
     deliverables: [
-      "Robô em nuvem (Azure) para extração automatizada da IQVIA (API oficial ou automação proprietária)",
+      "Chegada automatizada dos dados da IQVIA na Azure (Data Share preferencial ou robô próprio como solução garantida)",
       "Banco de dados em nuvem para preservação do histórico contínuo (fim da limitação de 24 meses)",
       "Reestruturação completa dos Dashboards no Power BI: consolidação das 3 bases, fim dos visuais HTML",
       "Passagem de bastão e treinamento da equipe interna",
@@ -219,8 +219,7 @@ export const pricingPlans: {
     deliverables: [
       "Unifica a arquitetura de dados desde o primeiro dia",
       "Todos os entregáveis da Fase 1 e da Fase 2",
-      "Condição de pagamento: Entrada (30%) + Homologação (40%) + Entrega Final (30%)",
-      "Ou parcelado conforme alinhamento com a diretoria",
+      "Condição de pagamento: 3 parcelas de R$ 3.966,67 — início do projeto, homologação do ambiente e entrega final",
     ],
   },
 ];
