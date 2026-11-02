@@ -14,6 +14,9 @@ Rodar    : py -3.12 35_publicar_meses_no_bronze.py AAAAMM [--meses ...] [--crede
            Sem --executar so mostra o plano e confere se tudo existe. Nao grava nada.
 Resultado: codigo 0 se o plano esta ok (ou se executou), 1 em erro (nada e trocado se a conferencia
            falhar antes). Para reverter um mes: renomear de volta o que esta em reversao/.
+Retomada : pode rodar de novo depois de uma interrupcao. Cada item e classificado: ja publicado (pula),
+           troca (atual vai para a reversao), RETOMAR (o atual ja foi para a reversao e falta colocar o novo),
+           novo, ou erro (falta em tudo, ou destino e reversao ja existem).
 Observacao: depois de publicar, o staging dos itens trocados fica vazio; o resto do staging pode ser apagado
            pelo orquestrador. A gold dos meses trocados precisa ser refeita (apagar as pastas do periodo e
            rodar o 06).
@@ -91,19 +94,29 @@ def main():
         plano = montar_plano(staging, a.bronze, reversao, meses)
 
         erros = 0
+        itens = []  # (acao, tipo, origem, destino, reversao)
         print(f"Plano ({'EXECUTAR' if a.executar else 'so conferencia'}): {len(meses)} meses do FAT_DEMANDA, "
               f"FAT_CONTAGEM_PDV e {len(DIMENSOES)} dimensoes")
         for tipo, origem, destino, rev in plano:
-            if not existe(fs, tipo, origem):
-                print(f"  FALTA no staging: {origem}")
+            e_orig, e_dest, e_rev = (existe(fs, tipo, c) for c in (origem, destino, rev))
+            if not e_orig:
+                if e_dest:
+                    print(f"  ja publicado (nada a fazer): {destino}")
+                    continue
+                print(f"  FALTA no staging e no bronze: {origem}")
                 erros += 1
-                continue
-            if existe(fs, tipo, rev):
-                print(f"  A reversao ja existe (nao sobrescrevo): {rev}")
+            elif e_dest and e_rev:
+                print(f"  CONFLITO: destino e reversao ja existem (nao sobrescrevo): {destino}")
                 erros += 1
-                continue
-            acao = "troca (o atual vai para a reversao)" if existe(fs, tipo, destino) else "novo"
-            print(f"  {acao}: {origem} -> {destino}")
+            elif e_dest:
+                print(f"  troca (o atual vai para a reversao): {origem} -> {destino}")
+                itens.append(("troca", tipo, origem, destino, rev))
+            elif e_rev:
+                print(f"  RETOMAR (o atual ja foi para a reversao numa execucao interrompida): {origem} -> {destino}")
+                itens.append(("retomar", tipo, origem, destino, rev))
+            else:
+                print(f"  novo: {origem} -> {destino}")
+                itens.append(("novo", tipo, origem, destino, rev))
         if erros:
             print(f"Conferencia falhou ({erros} problema(s)); nada foi trocado.")
             sys.exit(1)
@@ -111,12 +124,12 @@ def main():
             print("Conferencia ok. Rode de novo com --executar para publicar.")
             return
 
-        for tipo, origem, destino, rev in plano:
-            if existe(fs, tipo, destino):
+        for acao, tipo, origem, destino, rev in itens:
+            if acao == "troca":
                 renomear(fs, tipo, destino, rev)
             renomear(fs, tipo, origem, destino)
             print(f"  publicado: {destino}", flush=True)
-        print(f"Publicado: {len(plano)} itens. Reversao em bronze/{reversao}/.")
+        print(f"Publicado: {len(itens)} itens. Reversao em bronze/{reversao}/.")
     except SystemExit:
         raise
     except Exception as e:

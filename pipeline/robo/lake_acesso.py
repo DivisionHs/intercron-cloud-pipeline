@@ -5,7 +5,8 @@ Objetivo : acesso ao Data Lake da Intercron (conta stintercronbi) para os script
            com duas formas de autenticar, nesta ordem:
            1. cadeia de conexao: de um arquivo (--credencial-arquivo) ou da variavel de ambiente
               AZURE_STORAGE_CONNECTION_STRING. Uso local e em testes.
-           2. identidade gerenciada do contêiner (sem segredo em lugar nenhum). Uso na nuvem.
+           2. sem segredo em lugar nenhum: identidade gerenciada do contêiner (nuvem) ou login do
+              Azure CLI (`az login`, no PC). O `az` precisa estar no PATH.
 Nunca imprime a credencial: mensagens de erro passam por limpar().
 """
 import os
@@ -32,9 +33,19 @@ def segredo_duckdb(con, credencial_arquivo=None):
     if cadeia:
         con.execute(f"CREATE OR REPLACE SECRET lake (TYPE AZURE, CONNECTION_STRING '{cadeia}')")
         return "cadeia de conexao"
-    con.execute(f"CREATE OR REPLACE SECRET lake (TYPE AZURE, PROVIDER CREDENTIAL_CHAIN, "
-                f"CHAIN 'managed_identity', ACCOUNT_NAME '{CONTA}')")
-    return "identidade gerenciada"
+    # Pega o token uma vez e entrega ao DuckDB: a cadeia de credenciais do proprio DuckDB chama o `az`
+    # a cada requisicao e deixa a conversao muitas vezes mais lenta. O token vale cerca de 1 hora.
+    try:
+        from azure.identity import DefaultAzureCredential
+        token = DefaultAzureCredential(exclude_interactive_browser_credential=True) \
+            .get_token("https://storage.azure.com/.default").token
+        con.execute(f"CREATE OR REPLACE SECRET lake (TYPE AZURE, PROVIDER ACCESS_TOKEN, "
+                    f"ACCESS_TOKEN '{token}', ACCOUNT_NAME '{CONTA}')")
+        return "token de acesso (login do Azure CLI ou identidade gerenciada)"
+    except Exception:
+        con.execute(f"CREATE OR REPLACE SECRET lake (TYPE AZURE, PROVIDER CREDENTIAL_CHAIN, "
+                    f"CHAIN 'cli;managed_identity', ACCOUNT_NAME '{CONTA}')")
+        return "cadeia de credenciais do DuckDB (login do Azure CLI ou identidade gerenciada)"
 
 
 def cliente_datalake(credencial_arquivo=None):
@@ -43,8 +54,10 @@ def cliente_datalake(credencial_arquivo=None):
     cadeia = cadeia_de_conexao(credencial_arquivo)
     if cadeia:
         return DataLakeServiceClient.from_connection_string(cadeia)
-    from azure.identity import ManagedIdentityCredential
-    return DataLakeServiceClient(f"https://{CONTA}.dfs.core.windows.net", credential=ManagedIdentityCredential())
+    from azure.identity import DefaultAzureCredential
+    # Na nuvem pega a identidade gerenciada do contêiner; no PC, o login do Azure CLI.
+    return DataLakeServiceClient(f"https://{CONTA}.dfs.core.windows.net",
+                                 credential=DefaultAzureCredential(exclude_interactive_browser_credential=True))
 
 
 def gravar_texto(servico, caminho, texto):
