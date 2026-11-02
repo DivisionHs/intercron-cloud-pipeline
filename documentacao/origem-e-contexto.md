@@ -1,0 +1,46 @@
+# Intercron: origem e contexto do projeto
+
+> Este documento conta a história e a motivação do projeto Intercron: como surgiu, por que a Intercron precisava dele, como a proposta comercial evoluiu até o contrato assinado, e as decisões estratégicas tomadas pelo Davi ao longo do caminho. Detalhe técnico do fluxo antigo está em `processo-antigo/`, e o desenho da solução contratada está em `processo-novo/`.
+
+## Como a oportunidade surgiu
+
+O projeto veio de indicação de um ex-colega da Dominalog Express, **Thiago Diniz**, que hoje trabalha na Intercron. A Intercron precisava refazer um fluxo de dados que o gestor/colaborador de BI anterior fazia manualmente e que quebrou quando essa pessoa saiu da empresa. Foi a maior oportunidade financeira em aberto do Davi na época, e diferente de outras tentativas de freela anteriores, vinha de indicação direta de alguém que já conhecia a qualidade do trabalho, com aprovação de diretoria dada rapidamente.
+
+A proposta comercial foi elaborada pelo próprio Davi (página interativa própria, estilo "Data & Cloud Consulting", hospedada em `intercron-cloud-pipeline.vercel.app`) e aprovada integralmente pela diretoria da Intercron em **09/09/2026**, numa avaliação competitiva contra pelo menos um outro fornecedor cotado.
+
+## A dor original que motivou o projeto
+
+A Intercron tinha três frentes de dados mantidas de forma manual e frágil, todas dependentes do conhecimento de uma única pessoa que já tinha saído da empresa:
+
+- **IQVIA** (base de mercado farmacêutico, centenas de milhões de linhas por mês): processada inteiramente numa máquina física, por um pipeline "vibe-coded" com IA que o próprio responsável não entendia de ponta a ponta. Era literalmente a "síndrome do dono do código": só aquela pessoa sabia operar o fluxo, e quando ela saiu, o processo parou de funcionar.
+- **Royalties**: calculados em Excel, sem auditabilidade, sem tratamento automático de cancelamento, devolução ou bonificação de nota fiscal. A própria Intercron não sabia ao certo qual era a fórmula real de cálculo de royalty, porque estava presa dentro da cabeça da pessoa que saiu e de um Power BI antigo difícil de interpretar.
+- **Painéis Power BI**: construídos com visuais em HTML gerado por IA em vez de visuais nativos do Power BI, o que causava lentidão (o motor não usa cache nativo, recalcula tudo do zero) e dependência de quem gerou aquele HTML específico para fazer qualquer manutenção. Quando um número saía errado, a pessoa responsável atribuía a culpa a quem "não sabia analisar", não à análise em si.
+
+Essas dores formaram o pano de fundo que justificou toda a arquitetura nova (ver `processo-novo/solucao-contratada.md`) e o diagnóstico técnico detalhado está em `processo-antigo/como-era-feito.md`.
+
+## Trajetória da proposta comercial
+
+- **09/09/2026**: diretoria da Intercron aprova a proposta na íntegra. Estrutura inicial: Fase 1 (IQVIA e Sell-out) R$6.900, Fase 2 (XMLs e Royalties) R$7.500, Combo das duas fases R$11.900 em 3 parcelas de R$3.966,67 (início, homologação e entrega final), prazo de 5 a 7 semanas.
+- **10/09/2026**: reunião com a IQVIA resolve a dúvida de integração automática: em vez de precisar de um robô de scraping, a IQVIA entrega mensalmente via repositório na nuvem (planejado inicialmente como Azure Data Share, formato Parquet). Isso elimina a necessidade de automação própria de extração, na época.
+- **11/09/2026**: PDF da proposta comercial finalizado e enviado, com Nicholas Souza incluído como destinatário junto do Thiago. Mesma data em que se decide que o contrato seria redigido pelo Jurídico da própria Intercron (que nunca tinha trabalhado com esse tipo de contratação), com o Davi servindo de apoio na base inicial do texto.
+- **14/09/2026**: primeira reunião de acompanhamento com o gestor. Fica combinada uma cadência semanal de report em formato sprint. A Intercron pede que, antes mesmo do contrato saber, o Davi replique o processo manual antigo só para gerar números frescos para uma reunião de diretoria represada havia meses.
+- **17 a 19/09/2026**: CNPJ da Nexus Intelligence Tecnologia LTDA emitido (18/09), Simples Nacional confirmado. Davi faz auditoria das medidas DAX do painel antigo (quase um terço do modelo sem uso detectado) e corrige, fora do escopo contratado, o painel Campanha de Vendas e acessos emergenciais. A Intercron reconhece por escrito, em e-mail do Thiago (19/09), que esse suporte não estava previsto no escopo original.
+- **21/09/2026**: Davi traça um limite deliberado: o período de "apagar incêndio" (suporte informal e não cobrado) cumpriu seu papel de criar vínculo e mostrar comprometimento, e a partir daqui qualquer trabalho novo só acontece depois do ciclo formal completo (Jurídico valida o contrato, Davi assina, pagamento cai na conta).
+- **23 a 26/09/2026**: escalada de acesso Azure junto ao TI terceirizado (Cousins), resolvida subindo direto para a diretoria. Thiago é promovido a coordenador da área e passa a ter mais peso de decisão; ele próprio pede que o projeto seja documentado (estado antigo x novo), sinalizando intenção clara de manter o Davi além deste projeto pontual.
+- **28 a 30/09/2026**: a Intercron formaliza, por e-mail, um pedido de orçamento adicional para reativar painéis legados fora do escopo contratado (processo de precificação revisado várias vezes até fechar em valores proporcionais ao esforço real). No mesmo período o Jurídico devolve o contrato principal com pontos a ajustar, o retainer mensal de R$9.000 é proposto formalmente e aprovado de imediato pelo Nicholas, o ambiente Azure é liberado por completo, e as duas primeiras notas fiscais (1ª parcela do Combo e primeira competência do retainer) são emitidas.
+- **01/10/2026**: almoço com o Thiago para alinhar o enquadramento do retainer (mês a mês vs. atrelado à duração de projetos em andamento).
+- **05/10/2026**: início da configuração técnica de fato do ambiente Azure (Storage Account, Data Lake Gen2, Synapse).
+- **06/10/2026**: Jurídico da Intercron faz cinco perguntas sobre o funcionamento prático do retainer; Davi formaliza respostas que depois são incorporadas quase literalmente ao contrato.
+- **08 e 09/10/2026**: contrato formal unificando Combo (R$11.900) e retainer (R$9.000/mês) em um único instrumento é assinado por todas as partes. Ver detalhe contratual completo em `processo-novo/solucao-contratada.md`.
+
+## Relacionamento com os contatos-chave
+
+- **Thiago Diniz**: amigo pessoal do Davi, foi quem indicou o projeto. Começou como gestor/sponsor e, ao longo do processo, foi promovido a coordenador da área, passando a ter peso maior de decisão do lado da Intercron. É o contato direto no dia a dia, responsável por negociar cláusulas, formalizar pedidos de orçamento e articular aprovações.
+- **Nicholas Souza**: gerente com poder de decisão financeira na Intercron. Participa das reuniões em cópia, mas quando chamado a decidir (aprovação do retainer, pontos de infraestrutura) responde rápido e sem contraproposta. É quem efetivamente libera dinheiro e prioridade.
+
+## Decisões estratégicas do Davi ao longo do caminho
+
+- **Diminuir escopo e valor para fechar negócio mais rápido**: no fechamento do retainer, Davi tinha uma meta real de dedicar cerca de 15 horas semanais à Intercron, o que a uma taxa de referência de R$200/hora resultaria em algo próximo de R$13.000/mês. Decidiu, de forma deliberada, manter o valor em R$9.000/mês (equivalente a cerca de R$138/hora), aceitando esse desconto como "valor de entrada" para priorizar aprovação rápida e consolidar a relação, com uma cláusula de revisão de valor na renovação do termo como proteção para reajustar depois.
+- **"Apagar incêndio" antes de ter contrato formal, para criar vínculo**: entre setembro e o início de outubro, Davi prestou suporte fora do escopo contratado (correção de acessos emergenciais, atualização do painel Campanha de Vendas, atualizações manuais mensais do IQVIA no formato antigo) de forma consciente, como estratégia para demonstrar comprometimento e construir confiança antes de qualquer formalização. Essa decisão foi explicitamente reconhecida por escrito pela própria Intercron (e-mail do Thiago de 19/09/2026) como trabalho fora do escopo original, e Davi traçou um limite claro em 21/09/2026 para encerrar esse período informal assim que o vínculo já estava construído.
+- **Separar entrega fixa (Combo) de serviço recorrente (retainer)**: mesmo quando a Intercron sugeriu fundir tudo num único contrato por hora/mês, Davi manteve o Combo de R$11.900 como entrega fixa com cronograma e pagamento próprios, e desenhou o retainer como a peça que cobre tudo que não é essa entrega fixa (manutenção, governança, automação, pedidos pontuais), evitando reabrir a negociação de algo que já estava praticamente fechado.
+- **Adiar deliberadamente o pedido de prazo mínimo de permanência do retainer**: ao negociar o contrato unificado (08/10/2026), Davi cogitou pedir um prazo mínimo de vigência para o retainer (hoje é mês a mês, cancelável com 15 dias de aviso e sem multa), mas decidiu não insistir nesse ponto para preservar o relacionamento, já tendo pedido ajustes em várias outras cláusulas na mesma rodada. A ideia foi conscientemente adiada para ser retomada em janeiro de 2027, usando o histórico de entregas de outubro/2026 a janeiro/2027 como argumento de força.
