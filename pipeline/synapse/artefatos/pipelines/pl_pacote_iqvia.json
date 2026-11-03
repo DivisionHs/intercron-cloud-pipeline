@@ -1,0 +1,158 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "set_periodo",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "typeProperties": {
+          "variableName": "periodo",
+          "value": {
+            "value": "@substring(pipeline().parameters.zip, sub(length(pipeline().parameters.zip), 10), 6)",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "marcador",
+        "type": "GetMetadata",
+        "dependsOn": [
+          {
+            "activity": "set_periodo",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "dataset": {
+            "referenceName": "ds_bronze_marcador",
+            "type": "DatasetReference",
+            "parameters": {
+              "periodo": {
+                "value": "@variables('periodo')",
+                "type": "Expression"
+              }
+            }
+          },
+          "fieldList": [
+            "exists"
+          ],
+          "storeSettings": {
+            "type": "AzureBlobFSReadSettings",
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {
+            "type": "BinaryReadSettings"
+          }
+        }
+      },
+      {
+        "name": "meta_ftp",
+        "type": "GetMetadata",
+        "dependsOn": [
+          {
+            "activity": "marcador",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "dataset": {
+            "referenceName": "ds_ftp_iqvia_arquivo",
+            "type": "DatasetReference",
+            "parameters": {
+              "arquivo": {
+                "value": "@pipeline().parameters.zip",
+                "type": "Expression"
+              }
+            }
+          },
+          "fieldList": [
+            "lastModified",
+            "size"
+          ],
+          "storeSettings": {
+            "type": "FtpReadSettings",
+            "useBinaryTransfer": true,
+            "disableChunking": false
+          },
+          "formatSettings": {
+            "type": "BinaryReadSettings"
+          }
+        }
+      },
+      {
+        "name": "processa_se_novo",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "meta_ftp",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@and(not(activity('marcador').output.exists), less(ticks(activity('meta_ftp').output.lastModified), ticks(addhours(utcnow(), -2))))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "executa_processar",
+              "type": "ExecutePipeline",
+              "dependsOn": [],
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "pl_pacote_iqvia_processar",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "periodo": {
+                    "value": "@variables('periodo')",
+                    "type": "Expression"
+                  },
+                  "zip": {
+                    "value": "@pipeline().parameters.zip",
+                    "type": "Expression"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "annotations": [
+      "iqvia",
+      "mensal"
+    ],
+    "parameters": {
+      "zip": {
+        "type": "string"
+      }
+    },
+    "variables": {
+      "periodo": {
+        "type": "String"
+      }
+    }
+  }
+}

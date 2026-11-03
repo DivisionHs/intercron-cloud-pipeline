@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "type": "Binary",
+    "linkedServiceName": {
+      "referenceName": "synapse-intercron-bi-WorkspaceDefaultStorage",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "periodo": {
+        "type": "string"
+      }
+    },
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "bronze",
+        "folderPath": "iqvia/estado/processados",
+        "fileName": {
+          "value": "@concat(dataset().periodo, '.ok')",
+          "type": "Expression"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "lista_ftp",
+        "type": "GetMetadata",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "dataset": {
+            "referenceName": "ds_ftp_iqvia_pasta",
+            "type": "DatasetReference",
+            "parameters": {}
+          },
+          "fieldList": [
+            "childItems"
+          ],
+          "storeSettings": {
+            "type": "FtpReadSettings",
+            "useBinaryTransfer": true,
+            "disableChunking": false
+          },
+          "formatSettings": {
+            "type": "BinaryReadSettings"
+          }
+        }
+      },
+      {
+        "name": "filtra_zip",
+        "type": "Filter",
+        "dependsOn": [
+          {
+            "activity": "lista_ftp",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('lista_ftp').output.childItems",
+            "type": "Expression"
+          },
+          "condition": {
+            "value": "@and(equals(item().type, 'File'), and(startswith(item().name, 'RPE_117_FF_PCP_VAREJO_M_ASSIFARMA_'), endswith(item().name, '.zip')))",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "para_cada_zip",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "filtra_zip",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('filtra_zip').output.Value",
+            "type": "Expression"
+          },
+          "isSequential": true,
+          "activities": [
+            {
+              "name": "executa_pacote",
+              "type": "ExecutePipeline",
+              "dependsOn": [],
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "pl_pacote_iqvia",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "zip": {
+                    "value": "@item().name",
+                    "type": "Expression"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "annotations": [
+      "iqvia",
+      "mensal"
+    ]
+  }
+}

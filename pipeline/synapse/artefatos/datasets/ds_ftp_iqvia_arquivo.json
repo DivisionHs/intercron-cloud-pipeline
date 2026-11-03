@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "type": "Binary",
+    "linkedServiceName": {
+      "referenceName": "ls_ftp_iqvia",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "arquivo": {
+        "type": "string"
+      }
+    },
+    "typeProperties": {
+      "location": {
+        "type": "FtpServerLocation",
+        "fileName": {
+          "value": "@dataset().arquivo",
+          "type": "Expression"
+        }
+      }
+    }
+  }
+}
