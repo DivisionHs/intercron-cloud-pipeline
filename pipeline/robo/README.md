@@ -11,6 +11,14 @@
 | `31_comparar_impressoes_fato.py` | Compara pacote novo com o bronze: meses novos, alterados e iguais; imprime `CARREGAR=` |
 | `32_converter_fato_duckdb.py` | Converte o TXT do fato para Parquet particionado por mês, local (usado no ensaio de desempenho) |
 | `33_converter_pacote_do_lake.py` | Converte os 8 TXT de `entrada/txt/AAAAMM/` para Parquet em uma área de staging no lake, sem disco local |
+| `impressao.py` | Conta da impressão digital por mês, contagem de linhas pelo rodapé dos Parquet e comparação |
+| `34_comparar_staging_com_bronze.py` | Sanidade, impressão do staging, comparação com o baseline (`estado/impressao_publicada.json`), auditoria e lista `CARREGAR` |
+| `36_mesclar_dimensoes_historicas.py` | Mescla as dimensões por chave (a linha nova vence; a que só existe no bronze é mantida) |
+| `35_publicar_meses_no_bronze.py` | Troca por mês no bronze com reversão; retomável; nunca apaga; mês fora do pacote (o 202409) não é tocado |
+| `37_gold_staging_por_mes.py` | Refaz a gold em staging (CETAS) e confere cada mês contra o bronze; tenta de novo o mês que falhar |
+| `38_publicar_gold_por_mes.py` | Troca a gold por mês com reversão, só dos meses conferidos pelo 37 |
+| `40_job_mensal_no_conteiner.py` | O job do contêiner `aci-iqvia-job`: passos 33, 34, 36, 35, 37, 38; marcador de mês processado; vigia de 3 h; parâmetros em `bronze/iqvia/robo/job_parametros.json` |
+| `41_verificar_execucao_mensal.py` | Verifica uma execução do `pl_mensal_iqvia` de ponta a ponta (pipeline, job, marcador) |
 
 Encadeia o que muda a cada mês: extrair o pacote, achar o período novo, converter para Parquet, comparar com a rodada anterior e subir só o que é novo para o bronze. A carga da gold e a conferência continuam nos scripts SQL (`../sql/06`, `08` e `10`). Desenho geral: no vault, `Pipeline-mensal-IQVIA-desenho`.
 
@@ -49,3 +57,8 @@ Antes de executar: `AZURE_STORAGE_CONNECTION_STRING` definida na sessão (nunca 
 - **Sem manifesto de base:** não existe manifesto da conversão original, então a primeira rodada só detecta o mês novo e cria a base; revisão de meses antigos só será percebida a partir da segunda rodada.
 - **Download:** não está automatizado. O portal pede código de verificação no login, e o acesso próprio já foi solicitado. Preencher o código por e-mail contorna um controle de segurança: confirmar antes com o IQVIA e com a Intercron.
 - **Gold e conferência:** ficam manuais por enquanto.
+
+
+## Como roda em produção (a partir de 02/11/2026)
+
+O Synapse (`pl_mensal_iqvia`, gatilho de 20 a 29, 06:00) copia o ZIP do FTP, descompacta no lake e liga o contêiner, que roda o `40`. Regra por mês: o mês alterado é trocado inteiro, o igual não é tocado e o que saiu da janela de 24 meses nunca é excluído. Artefatos do Synapse em `../synapse/`; permissões do job em `../sql/18_acesso_identidade_job_iqvia.sql`; diário completo, medições e verificação em `../../documentacao/diario/2026-11-02.md`.

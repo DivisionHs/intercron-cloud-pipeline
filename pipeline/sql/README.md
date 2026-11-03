@@ -25,12 +25,15 @@ Nomes no Synapse Studio: o mesmo do arquivo, sem a extensão, e **Publicar tudo*
 | 15 | `15_vendas_produto_iqvia_todas_colunas.sql` | Para um EAN, todas as colunas do fato de demanda do IQVIA (período, quantidade, PC, PF) ligadas a todas as colunas das dimensões de produto, ponto de venda, geografia, canal, provedor e período. Lê só os períodos informados (padrão: um mês) por causa do custo. Só leitura. | Sim |
 | 16 | `16_produtos_do_laboratorio_iqvia.sql` | Lista os produtos de um laboratório (padrão: ASSIFARMA) na dimensão do IQVIA, só com `CD_EAN`, `DS_PRODUTO_LONGO`, `DS_MARCA`, `DS_LABORATORIO`, `CATEGORIA` (bd_CATEGORIAS) e `DS_NEC_3`. Lê só a dimensão (barato). Só leitura. | Sim |
 | 17 | `17_dimensionar_modelo_powerbi_iqvia.sql` | Mede o tamanho do modelo do Power BI antes de construí-lo: (1) linhas da gold por período (24 meses) e (2) para um período, as linhas de cada grão candidato da tabela de fatos (com e sem produto, com e sem região intermediária). Só leitura. | Sim |
+| 18 | `18_acesso_identidade_job_iqvia.sql` | Acesso da identidade do job mensal (contêiner) ao banco `iqvia`: login e usuário, leitura, criar tabelas externas, `ALTER ANY EXTERNAL DATA SOURCE` e `FILE FORMAT`. Rodado por um administrador (a automação não concede permissões). | Sim |
 
 ## Fluxo da primeira montagem
 
 `01` → `02` → `03` → `04` → `05` → `06` (um período) → `07` → `08`. Só com o `08` fechando (bronze = gold) roda o `09`, em lotes de 3 a 5 períodos.
 
 ## Fluxo mensal (mês novo)
+
+> Desde 02/11/2026 o fluxo mensal é automático (pipeline do Synapse e job no contêiner): o `06` deu lugar ao `37` (gold em staging, com conferência) e ao `38` (troca por mês com reversão), em `../robo/`. O texto abaixo vale para execução manual.
 
 Depois que o bronze receber o mês novo: trocar `@periodo` no `06`, rodar, e rodar o `08` com o mesmo período. As views do `07` já enxergam o período novo.
 

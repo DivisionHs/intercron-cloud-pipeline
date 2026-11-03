@@ -26,11 +26,11 @@ Ordem: datasets, `pl_pacote_iqvia_processar`, `pl_pacote_iqvia`, `pl_mensal_iqvi
 az rest --method post --resource https://dev.azuresynapse.net --url "https://synapse-intercron-bi.dev.azuresynapse.net/triggers/tg_mensal_iqvia/start?api-version=2020-12-01"
 ```
 
-## Pendências de permissão (feitas pelo Davi; o Claude não concede permissões)
+## Pendências de permissão (feitas pelo Davi; a automação não concede permissões)
 
 1. Rodar `../sql/18_acesso_identidade_job_iqvia.sql` no Synapse Studio (parte 1 no `master`, parte 2 no `iqvia`).
 2. Dar à identidade do workspace (`synapse-intercron-bi`, principalId `10b70a9e-f99f-4303-8ebd-cbb3bb513cd0`) o papel **Contributor** só no contêiner `aci-iqvia-job`.
 
-## Teste feito em 03/11/2026
+## Teste feito em 02/11/2026
 
 `pl_mensal_iqvia` rodou com sucesso em 43 s: listou o FTP, o filtro achou 1 ZIP, o marcador de 202609 existia e o mês foi pulado. A parte de baixo (`pl_pacote_iqvia_processar`) só pode ser testada depois das duas permissões acima.

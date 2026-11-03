@@ -419,7 +419,7 @@
               "typeProperties": {
                 "variableName": "estado_job",
                 "value": {
-                  "value": "@string(@activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.state)",
+                  "value": "@string(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.state)",
                   "type": "Expression"
                 }
               }
@@ -438,7 +438,7 @@
               "typeProperties": {
                 "variableName": "fim_job",
                 "value": {
-                  "value": "@string(coalesce(@activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.finishTime, ''))",
+                  "value": "@string(coalesce(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.finishTime, ''))",
                   "type": "Expression"
                 }
               }
@@ -457,7 +457,7 @@
               "typeProperties": {
                 "variableName": "codigo_job",
                 "value": {
-                  "value": "@string(coalesce(@activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.exitCode, -1))",
+                  "value": "@string(coalesce(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.exitCode, -1))",
                   "type": "Expression"
                 }
               }

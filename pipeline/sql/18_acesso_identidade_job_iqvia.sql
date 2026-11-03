@@ -6,11 +6,11 @@
 --            escrita a nenhuma tabela de dados.
 -- Banco    : PARTE 1 no banco `master`; PARTE 2 no banco `iqvia` (pool Interno nas duas).
 --            No Studio, o dropdown "Usar o banco de dados" volta para o master a cada script novo.
--- Quem roda: um administrador do workspace Synapse (o Claude nao tem autorizacao para conceder
---            permissoes no banco; decisao de seguranca do Davi).
+-- Quem roda: um administrador do workspace Synapse (decisao de seguranca: a automacao nao concede
+--            permissoes a si mesma).
 -- Reexecuta: SIM (cada comando confere se ja existe). Cada comando e um lote separado (GO): se um
 --            falhar, os outros rodam.
--- Corrigido: a versao de 03/11 usava GRANT REFERENCES ON EXTERNAL DATA SOURCE e ON EXTERNAL FILE
+-- Corrigido: a versao de 02/11 usava GRANT REFERENCES ON EXTERNAL DATA SOURCE e ON EXTERNAL FILE
 --            FORMAT, sintaxe que o serverless nao aceita (Incorrect syntax near 'EXTERNAL'). Se o
 --            CETAS ainda reclamar de permissao no data source ou no formato, o erro diz qual e so
 --            essa permissao e concedida (menor privilegio).
@@ -41,7 +41,7 @@ GO
 -- Conferencia: deve devolver uma linha com o usuario.
 SELECT name, type_desc FROM sys.database_principals WHERE name = 'id-iqvia-job';
 
--- ===== PARTE 3 (acrescentada em 03/11/2026 apos o teste no contêiner): rode no banco iqvia =====
+-- ===== PARTE 3 (acrescentada em 02/11/2026 apos o teste no contêiner): rode no banco iqvia =====
 -- O diagnostico do job (identidade id-iqvia-job) mostrou: leitura do bronze e das dimensoes ok, mas o
 -- CETAS recusado ("User does not have permission to perform this action"). As permissoes do banco eram so
 -- ADMINISTER DATABASE BULK OPERATIONS, CONNECT, CREATE TABLE e SELECT. Para criar a tabela externa sobre a

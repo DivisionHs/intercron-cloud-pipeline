@@ -101,7 +101,7 @@ def datasets():
 def pl_processar():
     P = "@pipeline().parameters.periodo"
     Z = "@pipeline().parameters.zip"
-    estado = "@activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState"
+    estado = "activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState"  # sem @: so um @ por expressao
     copia_zip = {"name": "cp_ftp_zip", "type": "Copy", "dependsOn": [], "policy": politica("0.03:00:00", 1),
                  "inputs": [{"referenceName": "ds_ftp_iqvia_pasta", "type": "DatasetReference", "parameters": {}}],
                  "outputs": [ds_ref("ds_bronze_entrada_zip", periodo=P)],

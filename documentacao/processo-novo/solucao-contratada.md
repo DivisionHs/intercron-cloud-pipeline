@@ -52,3 +52,12 @@
 - Synapse workspace `synapse-intercron-bi`, pool Serverless, banco lógico `iqvia`, com as views de camada silver já criadas e corrigidas (schema de chaves como texto, tipos de preço, relacionamento `ID_GEOGRAFIA_RPE` ↔ `ID_BRICK_RPE` documentado para criação manual no Power BI).
 - Power BI já conectado ao Synapse Serverless e validado com parte das tabelas; camada gold (CETAS) desenhada mas ainda não totalmente implementada, pendente para acelerar consultas agregadas sem filtro.
 - Scripts Python de conversão/particionamento do IQVIA e de upload para o Data Lake já existem e foram testados, incluindo os dois cenários alternativos (arquivo único ou já particionado) preparados para uma eventual entrega futura via Data Share que hoje está descartada.
+
+## Atualização de 02/11/2026: pipeline mensal automatizado (detalhe em `diario/2026-11-02.md`)
+
+- **Entrega do IQVIA:** FTP (ZIP único, mesmo conteúdo do portal). O Synapse copia o ZIP para o Data Lake (cerca de 46 min) e o descompacta (cerca de 9 min) com a atividade Copiar dados (ZipDeflate, ZIP64).
+- **Processamento:** um contêiner sob demanda (Azure Container Instances, 4 vCPU e 12 GB, cobrança só enquanto roda, cerca de R$ 2,31 por hora) com identidade gerenciada converte o TXT em Parquet por mês com DuckDB (cerca de 10 min), compara com o banco por impressão digital do conteúdo, mescla as dimensões com o histórico, publica no bronze e refaz a gold em staging, trocando por mês com pasta de reversão. Cadeia de setembro, sem o Power BI: cerca de 73 min.
+- **Regra de dados:** todo mês chega um pacote com 24 meses (o último mês fechado mais 23); entra 1 mês e sai 1. O banco **acumula o histórico**: mês alterado é trocado inteiro, mês igual não é tocado, mês que saiu da janela nunca é excluído; dimensões mescladas por chave.
+- **Orquestração:** `pl_mensal_iqvia` (gatilho mensal, dias 20 a 29, 06:00), `pl_pacote_iqvia` e `pl_pacote_iqvia_processar` no Synapse; marcador de mês processado no lake; falha do job derruba o pipeline.
+- **Custo:** dentro do teto de R$ 600/mês acordado; o custo mensal real será medido e informado à Intercron.
+- **Estado em 02/11/2026:** setembro/2026 publicado e conferido (25 meses, bronze e gold com diferença zero); teste completo da automação em andamento.
