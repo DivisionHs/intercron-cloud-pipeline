@@ -34,3 +34,11 @@ az rest --method post --resource https://dev.azuresynapse.net --url "https://syn
 ## Teste feito em 02/11/2026
 
 `pl_mensal_iqvia` rodou com sucesso em 43 s: listou o FTP, o filtro achou 1 ZIP, o marcador de 202609 existia e o mês foi pulado. A parte de baixo (`pl_pacote_iqvia_processar`) só pode ser testada depois das duas permissões acima.
+
+## Teste do ramo "marcador existe" em 03/11/2026
+
+Com o gatilho já ligado, `pl_mensal_iqvia` foi executado uma vez (execução `b19b6206`, 18:26 de Brasília): **Succeeded em 0,7 min**. O marcador `202609.ok` existia, `processa_se_novo` deu falso, nenhum `pl_pacote_iqvia_processar` foi criado, o contêiner `aci-iqvia-job` não foi religado e o marcador não foi regravado. Custo de centavos (8 atividades de orquestração, nada gravado no lake). O script `41_verificar_execucao_mensal.py` indica "NÃO CONCLUÍDO" nesse caso, porque cobra marcador regravado, o que só vale para execução completa.
+
+## Alerta de falha por e-mail (pendente)
+
+Não criado: o provedor `Microsoft.Insights` não está registrado na assinatura e o login do CLI é Owner só no grupo de recursos. O registro (`az provider register --namespace Microsoft.Insights`) depende do TI da Intercron. Depois: grupo de ações `ag-iqvia-falha` e regra de métrica `IntegrationPipelineRunsEnded` (Result = Failed) no workspace.
