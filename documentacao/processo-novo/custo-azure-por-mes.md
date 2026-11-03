@@ -4,6 +4,8 @@ Registro do custo real do ambiente do projeto (grupo de recursos `Rg-intercron-b
 
 **Metas:** teto de **R$ 300 por mês** definido pelo responsável do projeto, dentro do orçamento `intercron-bi-mensal` de **R$ 600 por mês** configurado pela Intercron (alertas por e-mail em R$ 300, R$ 480 e R$ 600). Testes não devem levar o mês perto de R$ 200.
 
+**Comunicação da troca para LRS (03/11/2026):** não será avisada à Intercron antes. Fica documentada aqui e no diário de 03/11, e o responsável do projeto comenta na reunião de segunda-feira (09/11/2026).
+
 ## Custo real por mês
 
 | Mês | Custo | Observação |
