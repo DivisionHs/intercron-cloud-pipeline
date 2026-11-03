@@ -3,8 +3,9 @@
 
 Objetivo : colocar no bronze de producao os meses a carregar (lista do 34), trocando pasta por pasta no lake
            (renomear no Data Lake Gen2 e atomico por pasta), e guardando o que estava antes numa pasta de
-           REVERSAO. Troca tambem a FAT_CONTAGEM_PDV inteira e as 6 dimensoes, que mudam todo mes e sao
-           pequenas. Os meses fora da lista nao sao tocados; nenhum mes e apagado.
+           REVERSAO. Troca tambem a FAT_CONTAGEM_PDV (todos os meses que o staging tem) e as 6 dimensoes, que
+           mudam todo mes e sao pequenas. Os meses fora do staging (o 202409, por exemplo) nao sao tocados;
+           nenhum mes e apagado.
 Entrada  : bronze/<--staging> (padrao iqvia/staging/AAAAMM), gerado pelo 33 e conferido pelo 34.
            --meses AAAAMM,AAAAMM ou, sem ele, bronze/<--auditoria>/carregar.txt gravado pelo 34.
 Saida    : bronze/<--bronze>/ (padrao iqvia/parquet) com os meses novos; bronze/<--reversao>/ (padrao
@@ -38,14 +39,16 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-def montar_plano(staging, bronze, reversao, meses):
-    """Lista de (tipo, origem no staging, destino no bronze, destino da reversao)."""
+def montar_plano(staging, bronze, reversao, meses, meses_contagem):
+    """Lista de (tipo, origem no staging, destino no bronze, destino da reversao). Tudo por MES: nenhum mes
+    que nao esteja no staging e tocado (o mais antigo do bronze, fora da janela do pacote, fica onde esta)."""
     plano = []
     for m in meses:
         plano.append(("pasta", f"{staging}/fat_demanda/ID_PERIODO={m}", f"{bronze}/fat_demanda/ID_PERIODO={m}",
                       f"{reversao}/fat_demanda/ID_PERIODO={m}"))
-    plano.append(("pasta", f"{staging}/fat_contagem_pdv", f"{bronze}/fat_contagem_pdv",
-                  f"{reversao}/fat_contagem_pdv"))
+    for m in meses_contagem:
+        plano.append(("pasta", f"{staging}/fat_contagem_pdv/ID_PERIODO={m}", f"{bronze}/fat_contagem_pdv/ID_PERIODO={m}",
+                      f"{reversao}/fat_contagem_pdv/ID_PERIODO={m}"))
     for d in DIMENSOES:
         plano.append(("arquivo", f"{staging}/dimensoes/{PRE}{d}.parquet", f"{bronze}/dimensoes/{PRE}{d}.parquet",
                       f"{reversao}/dimensoes/{PRE}{d}.parquet"))
@@ -111,12 +114,20 @@ def main():
         if not meses:
             print("Nenhum mes a publicar.")
             return
-        plano = montar_plano(staging, a.bronze, reversao, meses)
+        # A contagem muda em quase todo pacote (mesmo quando o FAT_DEMANDA do mes nao muda): troca todos os
+        # meses que o staging tem.
+        meses_contagem = sorted(p.name.rsplit("=", 1)[1] for p in fs.get_paths(f"{staging}/fat_contagem_pdv", recursive=False)
+                                if p.is_directory and "ID_PERIODO=" in p.name)
+        plano = montar_plano(staging, a.bronze, reversao, meses, meses_contagem)
+        no_bronze = sorted(p.name.rsplit("=", 1)[1] for p in fs.get_paths(f"{a.bronze}/fat_demanda", recursive=False)
+                           if p.is_directory and "ID_PERIODO=" in p.name)
+        intocados = [m for m in no_bronze if m not in meses]
+        print(f"Meses do FAT_DEMANDA que ja estao no bronze e NAO serao tocados: {intocados or 'nenhum'}")
 
         erros = 0
         itens = []  # (acao, tipo, origem, destino, reversao)
         print(f"Plano ({'EXECUTAR' if a.executar else 'so conferencia'}): {len(meses)} meses do FAT_DEMANDA, "
-              f"FAT_CONTAGEM_PDV e {len(DIMENSOES)} dimensoes")
+              f"{len(meses_contagem)} da FAT_CONTAGEM_PDV e {len(DIMENSOES)} dimensoes")
         for tipo, origem, destino, rev in plano:
             e_orig, e_dest, e_rev = (existe(fs, tipo, c) for c in (origem, destino, rev))
             if not e_orig:
