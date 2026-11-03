@@ -25,6 +25,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -141,6 +142,11 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == "--diag-sql":
         diagnostico_sql()
         sys.exit(0)
+    # Vigia: o contêiner e cobrado por hora; se o job travar, ele encerra sozinho depois de MAX_HORAS (padrao 3 h).
+    limite = float(os.environ.get("MAX_HORAS", "3")) * 3600
+    vigia = threading.Timer(limite, lambda: (print(f"VIGIA: job encerrado apos {limite / 3600:.1f} h sem terminar.", flush=True), os._exit(3)))
+    vigia.daemon = True
+    vigia.start()
     inicio = time.time()
     servico = cliente_datalake()
     fs = servico.get_file_system_client("bronze")
