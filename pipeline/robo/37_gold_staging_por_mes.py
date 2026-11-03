@@ -161,6 +161,18 @@ def fazer_mes(m, prefixo, forcar, credencial_arquivo):
     return str(m), dif
 
 
+def fazer_mes_com_nova_tentativa(m, prefixo, forcar, credencial_arquivo):
+    """Uma falha pontual de conexao ou uma conferencia que nao fecha refaz o staging do mes, uma vez."""
+    try:
+        k, dif = fazer_mes(m, prefixo, forcar, credencial_arquivo)
+        if dif["ok"]:
+            return k, dif
+        dizer(f"{m}: nao conferiu; refazendo o staging do mes")
+    except Exception as e:
+        dizer(f"{m}: falhou ({type(e).__name__}); refazendo o staging do mes")
+    return fazer_mes(m, prefixo, True, credencial_arquivo)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("periodo")
@@ -186,7 +198,7 @@ def main():
 
     resultado, ini = {}, time.time()
     with ThreadPoolExecutor(max_workers=a.paralelo) as ex:
-        futuros = {ex.submit(fazer_mes, m, prefixo, a.forcar, a.credencial_arquivo): m for m in meses}
+        futuros = {ex.submit(fazer_mes_com_nova_tentativa, m, prefixo, a.forcar, a.credencial_arquivo): m for m in meses}
         for f, m in futuros.items():
             try:
                 k, dif = f.result()
