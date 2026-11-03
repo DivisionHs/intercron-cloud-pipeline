@@ -10,7 +10,7 @@ Entrada  : bronze/<--staging> (padrao iqvia/staging/AAAAMM), gerado pelo 33 e co
 Saida    : bronze/<--bronze>/ (padrao iqvia/parquet) com os meses novos; bronze/<--reversao>/ (padrao
            iqvia/reversao/AAAAMM) com o que foi substituido, no mesmo layout.
 Rodar    : py -3.12 35_publicar_meses_no_bronze.py AAAAMM [--meses ...] [--credencial-arquivo arq.txt]
-                [--staging ...] [--bronze ...] [--reversao ...] [--auditoria ...] [--executar]
+                [--staging ...] [--bronze ...] [--reversao ...] [--auditoria ...] [--baseline ...] [--executar]
            Sem --executar so mostra o plano e confere se tudo existe. Nao grava nada.
 Resultado: codigo 0 se o plano esta ok (ou se executou), 1 em erro (nada e trocado se a conferencia
            falhar antes). Para reverter um mes: renomear de volta o que esta em reversao/.
@@ -27,7 +27,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from lake_acesso import cliente_datalake, ler_texto, limpar
+import json
+
+from lake_acesso import cliente_datalake, gravar_texto, ler_texto, limpar
 
 PRE = "RPE_117_FF_PCP_VAREJO_M_ASSIFARMA_"
 DIMENSOES = ["DIM_PERIODO", "DIM_PRODUTO", "DIM_PDV", "DIM_GEOGRAFIA_RPE", "DIM_CANAL", "DIM_PROVEDOR"]
@@ -66,6 +68,23 @@ def renomear(fs, tipo, origem, destino):
     (c.rename_directory if tipo == "pasta" else c.rename_file)(new_name=f"bronze/{destino}")
 
 
+def atualizar_baseline(servico, auditoria, baseline, meses):
+    """Guarda no baseline a impressao dos meses recem-publicados (a do staging, que agora e o bronze), para
+    o 34 da proxima rodada nao precisar reler o bronze inteiro."""
+    staging = json.loads(ler_texto(servico, f"{auditoria}/impressao_staging.json"))
+    try:
+        atual = json.loads(ler_texto(servico, baseline))
+    except Exception:
+        atual = {}
+    faltam = [m for m in meses if m not in staging]
+    for m in meses:
+        if m in staging:
+            atual[m] = staging[m]
+    gravar_texto(servico, baseline, json.dumps(dict(sorted(atual.items())), indent=1))
+    print(f"Baseline atualizado ({len(atual)} meses) em bronze/{baseline}" +
+          (f"; SEM impressao para {faltam}" if faltam else ""))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("periodo")
@@ -75,6 +94,7 @@ def main():
     ap.add_argument("--bronze", default="iqvia/parquet")
     ap.add_argument("--reversao")
     ap.add_argument("--auditoria")
+    ap.add_argument("--baseline", default="iqvia/estado/impressao_publicada.json")
     ap.add_argument("--executar", action="store_true")
     a = ap.parse_args()
 
@@ -130,6 +150,7 @@ def main():
             renomear(fs, tipo, origem, destino)
             print(f"  publicado: {destino}", flush=True)
         print(f"Publicado: {len(itens)} itens. Reversao em bronze/{reversao}/.")
+        atualizar_baseline(servico, auditoria, a.baseline, meses)
     except SystemExit:
         raise
     except Exception as e:

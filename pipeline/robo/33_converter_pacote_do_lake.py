@@ -11,7 +11,7 @@ Objetivo : converter os 8 TXT descompactados de um pacote do IQVIA, que estao no
 Entrada  : bronze/iqvia/entrada/txt/AAAAMM/ (gravada pela descompactacao do Synapse).
 Saida    : bronze/<--saida>/ (padrao iqvia/staging/AAAAMM), que precisa estar vazia ou nao existir.
 Rodar    : py -3.12 33_converter_pacote_do_lake.py AAAAMM [--saida iqvia/staging/AAAAMM]
-                [--credencial-arquivo arq.txt] [--memoria-gb 8] [--limite-linhas N]
+                [--credencial-arquivo arq.txt] [--memoria-gb 8] [--threads N] [--limite-linhas N]
            --limite-linhas e so para teste: converte as N primeiras linhas do FAT_DEMANDA.
 Resultado: imprime linhas e tempo de cada etapa. Codigo 0 se tudo converteu.
 Observacao: o DuckDB le e grava direto no lake (az://). Na nuvem a autenticacao e a identidade
@@ -87,6 +87,7 @@ def main():
     ap.add_argument("--saida")
     ap.add_argument("--credencial-arquivo")
     ap.add_argument("--memoria-gb", type=int, default=8)
+    ap.add_argument("--threads", type=int, default=os.cpu_count())
     ap.add_argument("--limite-linhas", type=int)
     a = ap.parse_args()
 
@@ -95,6 +96,8 @@ def main():
 
     con = duckdb.connect(":memory:")
     con.execute(f"PRAGMA memory_limit='{a.memoria_gb}GB'")
+    con.execute(f"PRAGMA threads={a.threads}")
+    con.execute("PRAGMA preserve_insertion_order=false")
     try:
         como = segredo_duckdb(con, a.credencial_arquivo)
         print(f"Autenticado por {como}. Entrada {entrada} | saida {destino}", flush=True)
