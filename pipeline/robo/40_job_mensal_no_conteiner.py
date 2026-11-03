@@ -2,7 +2,8 @@
 40_job_mensal_no_conteiner.py
 
 Objetivo : o job que roda dentro do contêiner (ACI) do fluxo mensal do IQVIA: converte o pacote que
-           o Synapse descompactou no lake (33), compara com o bronze (34) e, se autorizado, publica
+           o Synapse descompactou no lake (33), compara com o bronze (34), mescla as dimensoes com o
+           historico (36) e, se autorizado, publica
            os meses a carregar no bronze (35). Registra o resultado e o log no lake.
 Parametros: lidos de bronze/iqvia/robo/job_parametros.json, se existir (o pipeline do Synapse grava
            esse arquivo antes de iniciar o contêiner). Sem arquivo, vale o padrao seguro.
@@ -112,6 +113,12 @@ def main():
         ok = r["codigo"] in (0, 3)
         if r["codigo"] == 3:
             dizer("Nada a carregar neste pacote.")
+
+    if ok and carregar:
+        r, _ = rodar("36 mesclar dimensoes", [os.path.join(AQUI, "36_mesclar_dimensoes_historicas.py"), periodo,
+                                              "--staging", staging, "--bronze", bronze, "--auditoria", auditoria])
+        passos.append(r)
+        ok = r["codigo"] == 0
 
     publicado = False
     if ok and carregar and publicar:

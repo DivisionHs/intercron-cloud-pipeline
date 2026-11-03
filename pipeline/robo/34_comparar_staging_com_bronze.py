@@ -2,7 +2,8 @@
 34_comparar_staging_com_bronze.py
 
 Objetivo : depois do 33, conferir o pacote convertido (staging) e dizer quais meses substituir no bronze.
-           1. Sanidade: os periodos do FAT_DEMANDA do staging sao exatamente os da DIM_PERIODO do staging.
+           1. Sanidade: todo periodo do FAT_DEMANDA e da FAT_CONTAGEM_PDV do staging existe na DIM_PERIODO do staging
+              (a DIM_PERIODO pode ter mais, depois que o 36 mescla o historico).
            2. Impressao digital de cada mes do staging e do bronze (lidas do lake, impressao.py).
            3. Comparacao: NOVOS e ALTERADOS (o IQVIA revisa quase todos os meses a cada pacote) sao os
               meses a carregar; os IGUAIS podem ser pulados; os que so existem no bronze nao sao apagados.
@@ -43,10 +44,10 @@ def sanidade(con, staging):
         fat = {r[0] for r in con.execute(
             f"SELECT DISTINCT CAST(ID_PERIODO AS BIGINT) FROM read_parquet('{staging}/{fato}/ID_PERIODO=*/*.parquet', "
             f"hive_partitioning=true)").fetchall()}
-        if fat != dim:
-            print(f"SANIDADE FALHOU em {fato}: faltam {sorted(dim - fat)} | sobram {sorted(fat - dim)}")
+        if not fat <= dim:
+            print(f"SANIDADE FALHOU em {fato}: periodos sem linha na DIM_PERIODO: {sorted(fat - dim)}")
             return False
-    print(f"Sanidade ok: {len(dim)} periodos na DIM_PERIODO, no FAT_DEMANDA e no FAT_CONTAGEM_PDV do staging.")
+    print(f"Sanidade ok: todos os periodos do FAT_DEMANDA e da FAT_CONTAGEM_PDV existem na DIM_PERIODO ({len(dim)} periodos).")
     return True
 
 
