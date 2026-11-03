@@ -63,7 +63,84 @@ def rodar(nome, args):
     return {"passo": nome, "codigo": p.returncode, "segundos": round(seg)}, saida
 
 
+def diagnostico(instalar=False):
+    """Tenta carregar cada biblioteca nativa do driver SQL e diz qual dependencia do sistema falta."""
+    import ctypes
+    import glob
+    import mssql_python
+    if instalar:
+        r = subprocess.run(["tdnf", "install", "-y", "unixODBC", "libtool-ltdl"], capture_output=True, text=True)
+        dizer(f"tdnf install (codigo {r.returncode}): " + " | ".join((r.stdout + r.stderr).strip().splitlines()[-6:]))
+    pasta = os.path.dirname(mssql_python.__file__)
+    dizer(f"mssql_python em {pasta}")
+    for so in sorted(glob.glob(pasta + "/**/*.so*", recursive=True)):
+        try:
+            ctypes.CDLL(so)
+            dizer(f"  ok: {os.path.basename(so)}")
+        except OSError as e:
+            dizer(f"  FALHOU: {os.path.basename(so)} -> {e}")
+    for lib in ("libltdl.so.7", "libkrb5.so.3", "libgssapi_krb5.so.2", "libssl.so.3", "libcrypto.so.3", "libodbc.so.2"):
+        try:
+            ctypes.CDLL(lib)
+            dizer(f"  sistema ok: {lib}")
+        except OSError as e:
+            dizer(f"  sistema FALTA: {lib} -> {e}")
+
+
+def diagnostico_sql():
+    """Com a identidade do contêiner, testa cada comando do CETAS separado e lista as permissoes do banco."""
+    import mssql_python
+    cs = ("Server=synapse-intercron-bi-ondemand.sql.azuresynapse.net;Database=iqvia;"
+          "Authentication=ActiveDirectoryDefault;Encrypt=yes;TrustServerCertificate=no")
+    con = mssql_python.connect(cs, autocommit=True, timeout=0)
+    cur = con.cursor()
+    testes = [
+        ("quem sou", "SELECT SUSER_SNAME(), USER_NAME()"),
+        ("ler o bronze pela view", "SELECT TOP 1 QT_UNIDADE FROM vw_fat_demanda WHERE ID_PERIODO = 202608"),
+        ("ler dimensao da gold", "SELECT COUNT(*) FROM vw_gold_dim_pdv"),
+        ("CETAS minimo", "CREATE EXTERNAL TABLE zz_teste_perm WITH (LOCATION = 'staging/teste_perm/', DATA_SOURCE = ds_gold, FILE_FORMAT = ff_parquet) AS SELECT 1 AS x"),
+        ("apagar a definicao", "DROP EXTERNAL TABLE zz_teste_perm"),
+    ]
+    for nome, sql in testes:
+        try:
+            cur.execute(sql)
+            try:
+                dizer(f"  ok: {nome} -> {cur.fetchone()}")
+            except Exception:
+                dizer(f"  ok: {nome}")
+        except Exception as e:
+            dizer(f"  FALHOU: {nome} -> {str(e)[:260]}")
+    try:
+        cur.execute("SELECT permission_name FROM fn_my_permissions(NULL, 'DATABASE') ORDER BY 1")
+        perms = []
+        while True:
+            r = cur.fetchone()
+            if r is None:
+                break
+            perms.append(r[0])
+        dizer(f"  permissoes no banco: {perms}")
+    except Exception as e:
+        dizer(f"  fn_my_permissions falhou: {str(e)[:200]}")
+
+
+def garantir_bibliotecas():
+    """O driver SQL (mssql-python) precisa de libodbc e libltdl, que a imagem enxuta do Azure Linux nao traz."""
+    import ctypes
+    try:
+        ctypes.CDLL("libodbc.so.2")
+        ctypes.CDLL("libltdl.so.7")
+        return
+    except OSError:
+        pass
+    r = subprocess.run(["tdnf", "install", "-y", "unixODBC", "libtool-ltdl"], capture_output=True, text=True)
+    dizer(f"Instalacao das bibliotecas do driver SQL (codigo {r.returncode}): "
+          + " | ".join((r.stdout + r.stderr).strip().splitlines()[-3:]))
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--diag-sql":
+        diagnostico_sql()
+        sys.exit(0)
     inicio = time.time()
     servico = cliente_datalake()
     fs = servico.get_file_system_client("bronze")
@@ -73,6 +150,18 @@ def main():
     except Exception:
         params = {}
         dizer("Sem arquivo de parametros: valem os padroes seguros (nao publica).")
+
+    if params.get("diagnostico_sql"):
+        garantir_bibliotecas()
+        # processo novo: o carregador do sistema so enxerga as bibliotecas recem-instaladas assim
+        p = subprocess.run([sys.executable, os.path.abspath(__file__), "--diag-sql"], capture_output=True, text=True)
+        for linha in (p.stdout + p.stderr).splitlines():
+            dizer(linha)
+        sys.exit(0)
+
+    if params.get("diagnostico"):
+        diagnostico(bool(params.get("instalar")))
+        sys.exit(0)
 
     periodo = params.get("periodo")
     if not periodo:
@@ -95,6 +184,8 @@ def main():
     etapas = [str(e) for e in params.get("etapas", ["33", "34", "36", "35", "37", "38"])]
     quer = lambda n: n in etapas
     dizer(f"Etapas: {etapas}")
+    if quer("37"):
+        garantir_bibliotecas()
     passos = []
     carregar = [str(m) for m in params.get("meses", [])]
     ok = True
