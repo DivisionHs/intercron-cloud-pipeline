@@ -5,7 +5,7 @@
 ## Arquitetura técnica
 
 - **Provedor:** Microsoft Azure, região **Brazil South** (decisão deliberada de não migrar para East US mesmo sendo mais barata: o custo técnico total do projeto é baixo o suficiente para a diferença regional não importar, e a troca reabriria o processo de liberação de acesso junto ao TI terceirizado, que já tinha travado o projeto por semanas).
-- **Armazenamento:** Azure Data Lake Storage Gen2 (Storage Account `stintercronbi`, com namespace hierárquico habilitado), redundância GRS (cobre indisponibilidade de região inteira, além do soft delete de 7 dias que já cobre exclusão acidental).
+- **Armazenamento:** Azure Data Lake Storage Gen2 (Storage Account `stintercronbi`, com namespace hierárquico habilitado), redundância LRS desde 03/11/2026 (era GRS desde 05/10/2026; trocada por custo, porque no GRS cada GB gravado é cobrado como transferência de replicação). Proteção: soft delete de 7 dias para exclusão acidental, pasta de reversão para erro de carga e pacotes originais disponíveis no IQVIA para refazer os dados; não há cópia em outra região.
 - **Processamento/consulta:** Azure Synapse Analytics, pool **Serverless SQL** (pay-per-query, sem capacidade reservada), que também cobre orquestração nativa sem precisar de um Data Factory separado.
 - **Camadas (Medallion Architecture) via views SQL:**
   - **Bronze:** dado bruto convertido para Parquet, particionado por `ID_PERIODO` em estrutura de pasta Hive (padrão usado pelo próprio Synapse Serverless para "partition pruning" nativo).

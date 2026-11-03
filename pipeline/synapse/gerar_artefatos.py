@@ -98,6 +98,15 @@ def datasets():
     }
 
 
+def fim_expr(estado):
+    # enquanto o contêiner roda, currentState nao tem finishTime nem exitCode: ler a propriedade ausente da erro
+    return f"@if(contains({estado}, 'finishTime'), string(coalesce({estado}.finishTime, '')), '')"
+
+
+def codigo_expr(estado):
+    return f"@if(contains({estado}, 'exitCode'), string(coalesce({estado}.exitCode, -1)), '-1')"
+
+
 def pl_processar():
     P = "@pipeline().parameters.periodo"
     Z = "@pipeline().parameters.zip"
@@ -135,8 +144,8 @@ def pl_processar():
                     {"name": "espera_60s", "type": "Wait", "dependsOn": [], "typeProperties": {"waitTimeInSeconds": 60}},
                     web("consulta_job", "GET", f"{ACI}?{API_ACI}", depende=("espera_60s",)),
                     set_var("set_estado", "estado_job", f"@string({estado}.state)", depende=("consulta_job",)),
-                    set_var("set_fim", "fim_job", f"@string(coalesce({estado}.finishTime, ''))", depende=("set_estado",)),
-                    set_var("set_codigo", "codigo_job", f"@string(coalesce({estado}.exitCode, -1))", depende=("set_fim",)),
+                    set_var("set_fim", "fim_job", fim_expr(estado), depende=("set_estado",)),
+                    set_var("set_codigo", "codigo_job", codigo_expr(estado), depende=("set_fim",)),
                 ]}}
     resultado = {"name": "confere_job", "type": "IfCondition", "dependsOn": dep("aguarda_job"),
                  "typeProperties": {"expression": expr("@equals(variables('codigo_job'), '0')"),
@@ -156,7 +165,7 @@ def pl_processar():
             recurso="https://storage.azure.com/"),
         web("fim_anterior_job", "GET", f"{ACI}?{API_ACI}", depende=("grava_parametros",)),
         set_var("set_fim_anterior", "fim_anterior",
-                "@string(coalesce(activity('fim_anterior_job').output.properties.containers[0].properties.instanceView.currentState.finishTime, ''))",
+                fim_expr("activity('fim_anterior_job').output.properties.containers[0].properties.instanceView.currentState"),
                 depende=("fim_anterior_job",)),
         web("inicia_job", "POST", f"{ACI}/start?{API_ACI}", depende=("set_fim_anterior",), corpo="{}"),
         loop,

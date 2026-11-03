@@ -319,7 +319,7 @@
         "typeProperties": {
           "variableName": "fim_anterior",
           "value": {
-            "value": "@string(coalesce(activity('fim_anterior_job').output.properties.containers[0].properties.instanceView.currentState.finishTime, ''))",
+            "value": "@if(contains(activity('fim_anterior_job').output.properties.containers[0].properties.instanceView.currentState, 'finishTime'), string(coalesce(activity('fim_anterior_job').output.properties.containers[0].properties.instanceView.currentState.finishTime, '')), '')",
             "type": "Expression"
           }
         }
@@ -438,7 +438,7 @@
               "typeProperties": {
                 "variableName": "fim_job",
                 "value": {
-                  "value": "@string(coalesce(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.finishTime, ''))",
+                  "value": "@if(contains(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState, 'finishTime'), string(coalesce(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.finishTime, '')), '')",
                   "type": "Expression"
                 }
               }
@@ -457,7 +457,7 @@
               "typeProperties": {
                 "variableName": "codigo_job",
                 "value": {
-                  "value": "@string(coalesce(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.exitCode, -1))",
+                  "value": "@if(contains(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState, 'exitCode'), string(coalesce(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.exitCode, -1)), '-1')",
                   "type": "Expression"
                 }
               }

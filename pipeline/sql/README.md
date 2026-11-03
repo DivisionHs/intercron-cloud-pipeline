@@ -26,6 +26,8 @@ Nomes no Synapse Studio: o mesmo do arquivo, sem a extensão, e **Publicar tudo*
 | 16 | `16_produtos_do_laboratorio_iqvia.sql` | Lista os produtos de um laboratório (padrão: ASSIFARMA) na dimensão do IQVIA, só com `CD_EAN`, `DS_PRODUTO_LONGO`, `DS_MARCA`, `DS_LABORATORIO`, `CATEGORIA` (bd_CATEGORIAS) e `DS_NEC_3`. Lê só a dimensão (barato). Só leitura. | Sim |
 | 17 | `17_dimensionar_modelo_powerbi_iqvia.sql` | Mede o tamanho do modelo do Power BI antes de construí-lo: (1) linhas da gold por período (24 meses) e (2) para um período, as linhas de cada grão candidato da tabela de fatos (com e sem produto, com e sem região intermediária). Só leitura. | Sim |
 | 18 | `18_acesso_identidade_job_iqvia.sql` | Acesso da identidade do job mensal (contêiner) ao banco `iqvia`: login e usuário, leitura, criar tabelas externas, `ALTER ANY EXTERNAL DATA SOURCE` e `FILE FORMAT`. Rodado por um administrador (a automação não concede permissões). | Sim |
+| 19 | `19_mercado_mat_por_produto_bandeira_iqvia.sql` | Extrai o MAT (12 meses móveis) de valor (`RS_PC`) e volume (`QT_UNIDADE`) por bandeira e produto, do mês final contra o mesmo mês do ano anterior (aba QUERY da planilha Mercado_MAT). Troca só `@fim` (AAAAMM); os nomes das colunas de MAT seguem o mês. Só leitura. | Sim |
+| 20 | `20_mercado_ytd_por_produto_bandeira_iqvia.sql` | Extrai o acumulado do ano (YTD) de unidades e valor (`RS_PC`, "Real CPP") por bandeira e produto, do mês final contra o mesmo acumulado do ano anterior, com EAN, produto, setor NEC aberto e laboratório. Troca só `@fim` (AAAAMM). Só leitura. | Sim |
 
 ## Fluxo da primeira montagem
 
