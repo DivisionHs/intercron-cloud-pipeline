@@ -1,0 +1,13 @@
+﻿{
+  "rules": [
+    {"enabled": true, "name": "apagar-entrada-txt-10d", "type": "Lifecycle",
+     "definition": {"actions": {"baseBlob": {"delete": {"daysAfterModificationGreaterThan": 10}}},
+                    "filters": {"blobTypes": ["blockBlob"], "prefixMatch": ["bronze/iqvia/entrada/txt/"]}}},
+    {"enabled": true, "name": "apagar-entrada-zip-45d", "type": "Lifecycle",
+     "definition": {"actions": {"baseBlob": {"delete": {"daysAfterModificationGreaterThan": 45}}},
+                    "filters": {"blobTypes": ["blockBlob"], "prefixMatch": ["bronze/iqvia/entrada/zip/"]}}},
+    {"enabled": true, "name": "apagar-staging-7d", "type": "Lifecycle",
+     "definition": {"actions": {"baseBlob": {"delete": {"daysAfterModificationGreaterThan": 7}}},
+                    "filters": {"blobTypes": ["blockBlob"], "prefixMatch": ["bronze/iqvia/staging/", "gold/staging/"]}}}
+  ]
+}

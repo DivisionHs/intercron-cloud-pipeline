@@ -1,10 +1,14 @@
-# Custo do Azure por mês
+﻿# Custo do Azure por mês
 
 Registro do custo real do ambiente do projeto (grupo de recursos `Rg-intercron-bi`, região Brazil South) e da estimativa para o mês normal. Fonte dos valores reais: Gerenciamento de Custos do Azure, no escopo do grupo de recursos (o escopo da assinatura dá acesso negado para o login do projeto). Valores em reais, como cobrados.
 
 **Metas:** teto de **R$ 300 por mês** definido pelo responsável do projeto, dentro do orçamento `intercron-bi-mensal` de **R$ 600 por mês** configurado pela Intercron (alertas por e-mail em R$ 300, R$ 480 e R$ 600). Testes não devem levar o mês perto de R$ 200.
 
 **Comunicação da troca para LRS (03/11/2026):** não será avisada à Intercron antes. Fica documentada aqui e no diário de 03/11, e o responsável do projeto comenta na reunião de segunda-feira (09/11/2026).
+
+**Previsão do Azure em novembro (04/11/2026):** subiu de R$ 176 para R$ 229 sem gasto novo (o custo real do mês passou de R$ 123,74 para R$ 126,36). O modelo repete os picos de 02/11 (R$ 45,83) e 03/11 (cerca de R$ 80) como se fossem recorrentes (picos projetados de cerca de R$ 42 em 10/11, R$ 11 em 17/11 e R$ 43 em 30/11, nada planejado). A leitura do mês é a do bloco "Projeção de novembro" abaixo, de R$ 155 a R$ 170, e o número do gráfico deve ser ignorado.
+
+**Política de ciclo de vida (04/11/2026):** criada na conta `stintercronbi` para `entrada/txt` (10 dias), `entrada/zip` (45 dias) e `staging` do bronze e da gold (7 dias). A `reversao/` fica de fora (os arquivos mantêm a data original, então regra por idade não serve) e terá um passo próprio no job depois da execução de 20 a 29/11. Sem limpeza, cada mês acrescentaria cerca de 89 GB (R$ 9 a R$ 15 a mais por mês, acumulando). Detalhe em `pipeline/azure/README.md` e no diário de 04/11.
 
 ## Custo real por mês
 
@@ -89,3 +93,4 @@ Antes de qualquer teste que grave volume no lake ou rode o contêiner, estimar o
 |---|---|---|---|
 | Out/2026 | R$ 74,62 | | |
 | Nov/2026 | (em andamento: R$ 123,74 em 03/11) | R$ 225 a R$ 265 (GRS); R$ 160 a R$ 170 (LRS antes da execução) | |
+

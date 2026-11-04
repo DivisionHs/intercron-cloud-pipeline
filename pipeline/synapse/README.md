@@ -8,7 +8,7 @@ Definições (JSON) geradas por `gerar_artefatos.py` e enviadas ao workspace `sy
 | `pl_pacote_iqvia` | Descobre o mês pelo nome do ZIP, vê o marcador `bronze/iqvia/estado/processados/AAAAMM.ok` e se o ZIP está parado há 2 h; se for novo, chama o de baixo |
 | `pl_pacote_iqvia_processar` | Copia o ZIP do FTP, confere o tamanho, descompacta, grava `job_parametros.json` (publicar = true), liga o contêiner `aci-iqvia-job`, espera e falha se o job terminar com erro |
 | `ds_ftp_iqvia_arquivo`, `ds_bronze_zip_arquivo`, `ds_bronze_marcador` | Conjuntos de dados auxiliares |
-| `tg_mensal_iqvia` | Gatilho mensal, dias 20 a 29, 06:00 (Brasília). **Criado e ligado em 03/11/2026** (estado `Started`; primeiro disparo em 20/11/2026, 06:00). Os pacotes já processados (marcador `estado/processados/AAAAMM.ok`) são pulados, então nos dias sem pacote novo a execução só lista o FTP e confere o marcador |
+| `tg_mensal_iqvia` | Gatilho mensal, dias 20 a 29, **06:00 e 14:00** (Brasília). **Criado e ligado em 03/11/2026; passou de uma para duas conferências por dia em 04/11/2026** (estado `Started`; primeiro disparo em 20/11/2026, 06:00). Os pacotes já processados (marcador `estado/processados/AAAAMM.ok`) são pulados, então nos dias sem pacote novo a execução só lista o FTP e confere o marcador |
 
 Três pipelines porque o Synapse não aceita `Until` dentro de `If` dentro de `ForEach`.
 

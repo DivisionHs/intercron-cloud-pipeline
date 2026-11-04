@@ -1,4 +1,4 @@
-# Mapa de pastas do lake
+﻿# Mapa de pastas do lake
 
 Conta de armazenamento `stintercronbi` (Azure Data Lake Storage Gen2), região Brazil South. Dois containers: `bronze` (dado do IQVIA e controle do processo) e `gold` (resumos que o Power BI lê). Estrutura conferida no lake em 03/11/2026.
 
@@ -30,10 +30,10 @@ bronze/iqvia/
 | `manuais/` | Planilhas da Intercron usadas para rede (lojas) e categoria (produtos). | Permanente |
 | `estado/` | `impressao_publicada.json` guarda a impressão digital dos meses publicados (base de comparação); `processados/AAAAMM.ok` marca que o pacote já foi processado, para não repetir. | Permanente |
 | `robo/` | Scripts que o contêiner executa e `job_parametros.json`, que o Synapse grava antes de ligar o contêiner. | Permanente |
-| `reversao/AAAAMM/` | Versão antiga dos meses trocados naquele pacote, para voltar atrás se uma carga sair errada. | Prazo a definir |
+| `reversao/AAAAMM/` | Versão antiga dos meses trocados naquele pacote, para voltar atrás se uma carga sair errada. | Prazo definido em 04/11/2026: manter as 2 pastas de mês mais recentes (por nome, não por idade, porque os arquivos mantêm a data original). Passo de limpeza no job ainda a fazer, depois da execução de 20 a 29/11 |
 | `auditoria/AAAAMM/` e `logs/AAAAMM/` | Rastro de cada execução: o que foi comparado, carregado e como terminou. Ocupam quase nada. | Permanente |
-| `entrada/zip` e `entrada/txt` | O que vem do IQVIA em estado bruto, separado por mês para um pacote não se misturar com outro. O ZIP também fica no FTP do IQVIA (prazo de retenção de lá não confirmado). | Temporário: apagar depois de processado, prazo a definir |
-| `staging/AAAAMM/` | Onde o job prepara e confere o pacote novo antes de tocar no que é oficial; se algo falhar, `parquet/` fica intacto. | Temporário: apagar depois de publicar ou conferir |
+| `entrada/zip` e `entrada/txt` | O que vem do IQVIA em estado bruto, separado por mês para um pacote não se misturar com outro. O ZIP também fica no FTP do IQVIA (prazo de retenção de lá não confirmado). | Temporário. **Apagado por política de ciclo de vida (04/11/2026):** `entrada/txt` 10 dias e `entrada/zip` 45 dias depois da gravação |
+| `staging/AAAAMM/` | Onde o job prepara e confere o pacote novo antes de tocar no que é oficial; se algo falhar, `parquet/` fica intacto. | Temporário. **Apagado por política de ciclo de vida (04/11/2026):** 7 dias depois da gravação (também `gold/staging`) |
 
 ## Container `gold`
 
@@ -68,3 +68,4 @@ Custo de guardar e de gravar cada pasta: ver `custo-azure-por-mes.md`.
 - `staging_arquivo/202609-manual`, vazia nos dois containers.
 - `manifesto.json` antigo dentro de `parquet/fat_demanda` e `parquet/fat_contagem_pdv`, resto do método anterior.
 - `reversao/202609` guarda os 23 meses trocados na publicação de setembro (20,4 GB no bronze).
+

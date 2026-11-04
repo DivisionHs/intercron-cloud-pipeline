@@ -215,7 +215,7 @@ def gatilho():
         "pipelines": [{"pipelineReference": {"referenceName": "pl_mensal_iqvia", "type": "PipelineReference"}, "parameters": {}}],
         "typeProperties": {"recurrence": {"frequency": "Month", "interval": 1, "startTime": "2026-11-20T06:00:00",
                                           "timeZone": "E. South America Standard Time",
-                                          "schedule": {"monthDays": list(range(20, 30)), "hours": [6], "minutes": [0]}}}}}
+                                          "schedule": {"monthDays": list(range(20, 30)), "hours": [6, 14], "minutes": [0]}}}}}
 
 
 def gravar(subpasta, nome, conteudo):
