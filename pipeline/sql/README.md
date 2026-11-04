@@ -28,6 +28,7 @@ Nomes no Synapse Studio: o mesmo do arquivo, sem a extensão, e **Publicar tudo*
 | 18 | `18_acesso_identidade_job_iqvia.sql` | Acesso da identidade do job mensal (contêiner) ao banco `iqvia`: login e usuário, leitura, criar tabelas externas, `ALTER ANY EXTERNAL DATA SOURCE` e `FILE FORMAT`. Rodado por um administrador (a automação não concede permissões). | Sim |
 | 19 | `19_mercado_mat_por_produto_bandeira_iqvia.sql` | Extrai o MAT (12 meses móveis) de valor (`RS_PC`) e volume (`QT_UNIDADE`) por bandeira e produto, do mês final contra o mesmo mês do ano anterior (aba QUERY da planilha Mercado_MAT). Troca só `@fim` (AAAAMM); os nomes das colunas de MAT seguem o mês. Só leitura. | Sim |
 | 20 | `20_mercado_ytd_por_produto_bandeira_iqvia.sql` | Extrai o acumulado do ano (YTD) de unidades e valor (`RS_PC`, "Real CPP") por bandeira e produto, do mês final contra o mesmo acumulado do ano anterior, com EAN, produto, setor NEC aberto e laboratório. Troca só `@fim` (AAAAMM). Só leitura. | Sim |
+| 21 | `21_valores_referencia_painel_iqvia.sql` | Mercado, rede Assifarma e marca própria por período (R$ `RS_PC` e unidades `QT_UNIDADE`), uma linha por período (padrão 202409 a 202609), para conferir os cartões do painel novo. Troca só o `BETWEEN`. Resultado e tabelas em `documentacao/processo-novo/painel-iqvia-valores-de-referencia.md`. Só leitura. | Sim |
 
 ## Fluxo da primeira montagem
 
