@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "404efaad8157e32252dd",
+  "position": {
+    "x": 40,
+    "y": 560,
+    "z": 8000,
+    "height": 460,
+    "width": 900,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_gold_dim_produto"
+                    }
+                  },
+                  "Property": "FORNECEDOR_MARCA_EXCLUSIVA"
+                }
+              },
+              "queryRef": "vw_gold_dim_produto.FORNECEDOR_MARCA_EXCLUSIVA",
+              "nativeQueryRef": "FORNECEDOR_MARCA_EXCLUSIVA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Mercado ME"
+                }
+              },
+              "queryRef": "Medidas.Mercado ME",
+              "nativeQueryRef": "Mercado ME"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Mercado ME % Var Ano Ant"
+                }
+              },
+              "queryRef": "Medidas.Mercado ME % Var Ano Ant",
+              "nativeQueryRef": "Mercado ME % Var Ano Ant"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fornecedores de marca exclusiva'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,17 @@
+table Tab_Comparativo
+
+	column Item
+		dataType: string
+		summarizeBy: none
+		sortByColumn: Ordem
+		sourceColumn: [Item]
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Ordem]
+
+	partition Tab_Comparativo = calculated
+		mode: import
+		source = DATATABLE("Item", STRING, "Ordem", INTEGER, {{"Mercado", 1}, {"Rede Assifarma", 2}, {"Marca Própria", 3}})

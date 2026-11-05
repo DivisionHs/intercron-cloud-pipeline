@@ -1,0 +1,101 @@
+table vw_gold_dim_geografia
+	lineageTag: ac690e67-e6ce-4919-84ed-d10371fcc691
+
+	column ID_BRICK_RPE
+		dataType: int64
+		formatString: 0
+		lineageTag: ce3309d1-a071-4170-8744-3a611afe41d8
+		summarizeBy: none
+		sourceColumn: ID_BRICK_RPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_BRICK_RPE
+		dataType: string
+		lineageTag: bef9076e-9777-4050-92b8-ac25d448bec9
+		summarizeBy: none
+		sourceColumn: CD_BRICK_RPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_BRICK_RPE
+		dataType: string
+		lineageTag: c05af4ad-00a4-4bfb-865e-8761926ea34b
+		summarizeBy: none
+		sourceColumn: DS_BRICK_RPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_ESTADO
+		dataType: string
+		lineageTag: e6ae9c50-556e-4e18-84bd-2ed0aed1bef6
+		summarizeBy: none
+		sourceColumn: CD_ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_UF
+		dataType: string
+		lineageTag: b04c3c65-0a8a-4733-af89-932c2d6c0d2d
+		summarizeBy: none
+		sourceColumn: CD_UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_ESTADO
+		dataType: string
+		lineageTag: d0c18ec7-3e74-4dc9-88f5-77251549bd2c
+		summarizeBy: none
+		sourceColumn: DS_ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_REGIAO
+		dataType: string
+		lineageTag: 26d088d5-c951-4b50-a720-f83f5b739b9c
+		summarizeBy: none
+		sourceColumn: CD_REGIAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_REGIAO
+		dataType: string
+		lineageTag: ab2d1ee2-ab1c-4311-b603-9f8e5387426e
+		summarizeBy: none
+		sourceColumn: DS_REGIAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_REGIAO_INTERMEDIARIA
+		dataType: string
+		lineageTag: 4df50177-f88f-444c-b3f6-25791509506c
+		summarizeBy: none
+		sourceColumn: CD_REGIAO_INTERMEDIARIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_REGIAO_INTERMEDIARIA
+		dataType: string
+		lineageTag: 7d996a5a-6cb1-4ef4-a7ba-412312258f35
+		summarizeBy: none
+		sourceColumn: DS_REGIAO_INTERMEDIARIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FL_AREA_TRABALHADA
+		dataType: string
+		lineageTag: 5fe0ec06-be3f-44f5-b321-690cc920893b
+		summarizeBy: none
+		sourceColumn: FL_AREA_TRABALHADA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_gold_dim_geografia = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("synapse-intercron-bi-ondemand.sql.azuresynapse.net", "iqvia"),
+				    dbo_vw_gold_dim_geografia = Fonte{[Schema="dbo",Item="vw_gold_dim_geografia"]}[Data]
+				in
+				    dbo_vw_gold_dim_geografia
+

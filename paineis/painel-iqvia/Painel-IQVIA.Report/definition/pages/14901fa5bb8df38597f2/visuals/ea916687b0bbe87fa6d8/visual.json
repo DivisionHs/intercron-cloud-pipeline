@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "ea916687b0bbe87fa6d8",
+  "position": {
+    "x": 1160,
+    "y": 250,
+    "z": 10000,
+    "height": 300,
+    "width": 720,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Ainda não é possível mostrar: top lojas por bandeira e SKU em lojas sem venda. O modelo só tem o código da loja; falta a dimensão de lojas (vw_gold_dim_pdv) para nome, bandeira e rede da loja.",
+                    "textStyle": {
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

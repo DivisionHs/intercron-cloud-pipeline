@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "fe05c35c47865c8ebed9",
+  "position": {
+    "x": 660,
+    "y": 372,
+    "z": 35000,
+    "height": 300,
+    "width": 600,
+    "tabOrder": 35000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_gold_dim_periodo"
+                    }
+                  },
+                  "Property": "DT_PERIODO"
+                }
+              },
+              "queryRef": "vw_gold_dim_periodo.DT_PERIODO",
+              "nativeQueryRef": "DT_PERIODO",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Marca Própria"
+                }
+              },
+              "queryRef": "Medidas.Marca Própria",
+              "nativeQueryRef": "Marca Própria"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Marca Própria Ano Ant"
+                }
+              },
+              "queryRef": "Medidas.Marca Própria Ano Ant",
+              "nativeQueryRef": "Marca Própria Ano Ant"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Evolução mensal: Marca própria (linha 2 = ano anterior)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

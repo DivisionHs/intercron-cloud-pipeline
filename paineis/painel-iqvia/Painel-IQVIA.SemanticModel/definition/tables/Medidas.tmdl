@@ -1,0 +1,358 @@
+table Medidas
+	lineageTag: 3ed3b1df-9d34-435a-8081-1c4d25bda563
+
+	measure 'R$ Mercado' = CALCULATE(SUM(vw_gold_vendas_mensal[RS_PC]), ALL(vw_gold_vendas_mensal[DS_REDE]), ALL(vw_gold_vendas_mensal[DS_BANDEIRA]))
+		formatString: #,0.00
+		displayFolder: 1 Base
+		lineageTag: 1cca3010-a9ca-417c-b482-731905c6ee76
+
+	measure 'R$ Rede Assifarma' = CALCULATE(SUM(vw_gold_vendas_mensal[RS_PC]), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes")
+		formatString: #,0.00
+		displayFolder: 1 Base
+		lineageTag: 69c6f6dd-fcad-4b4a-88f4-7365693a2f32
+
+	measure 'R$ Marca Própria' = CALCULATE(SUM(vw_gold_vendas_mensal[RS_PC]), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA")
+		formatString: #,0.00
+		displayFolder: 1 Base
+		lineageTag: f85885ba-e5da-4b38-9271-d0a7c82a4e74
+
+	measure 'Un Mercado' = CALCULATE(SUM(vw_gold_vendas_mensal[QT_UNIDADE]), ALL(vw_gold_vendas_mensal[DS_REDE]), ALL(vw_gold_vendas_mensal[DS_BANDEIRA]))
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 869867e6-f24f-426f-863c-b470a1bc9e90
+
+	measure 'Un Rede Assifarma' = CALCULATE(SUM(vw_gold_vendas_mensal[QT_UNIDADE]), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes")
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 8c76a741-c097-4648-af46-504a029fe6ea
+
+	measure 'Un Marca Própria' = CALCULATE(SUM(vw_gold_vendas_mensal[QT_UNIDADE]), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA")
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 39318bde-3c5b-4989-a95b-a26ddb84be32
+
+	measure Mercado = SWITCH(SELECTEDVALUE(Tab_Medidas[ID], 1), 1, [R$ Mercado], 2, [Un Mercado])
+		displayFolder: 2 Valor selecionado
+		lineageTag: 30e056e5-3c31-46ef-b2a1-1813688b094d
+		formatStringDefinition = IF(SELECTEDVALUE(Tab_Medidas[ID], 1) = 1, """R$ ""#,0.00", "#,0")
+
+	measure 'Rede Assifarma' = SWITCH(SELECTEDVALUE(Tab_Medidas[ID], 1), 1, [R$ Rede Assifarma], 2, [Un Rede Assifarma])
+		displayFolder: 2 Valor selecionado
+		lineageTag: 0a45dd4a-8b61-420d-b33e-08617101513d
+		formatStringDefinition = IF(SELECTEDVALUE(Tab_Medidas[ID], 1) = 1, """R$ ""#,0.00", "#,0")
+
+	measure 'Marca Própria' = SWITCH(SELECTEDVALUE(Tab_Medidas[ID], 1), 1, [R$ Marca Própria], 2, [Un Marca Própria])
+		displayFolder: 2 Valor selecionado
+		lineageTag: e68f2c56-43ed-4858-9fe7-1480da4d0cee
+		formatStringDefinition = IF(SELECTEDVALUE(Tab_Medidas[ID], 1) = 1, """R$ ""#,0.00", "#,0")
+
+	measure 'Mercado Ano Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -12)) RETURN CALCULATE([Mercado], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: 8efb6023-dfb7-4b6a-9bbb-ea6eefe6d7fb
+
+	measure 'Mercado Mês Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -1)) RETURN CALCULATE([Mercado], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: 606b6dda-a424-404a-89bf-c856fb2bc4c4
+
+	measure 'Mercado % Var Ano Ant' = VAR ant = [Mercado Ano Ant] RETURN IF(ISBLANK(ant) || ant = 0, BLANK(), DIVIDE([Mercado], ant) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Comparativos
+		lineageTag: 84b667b9-d454-45cc-826a-bfb0fa3535c1
+
+	measure 'Mercado % Var Mês Ant' = VAR ant = [Mercado Mês Ant] RETURN IF(ISBLANK(ant) || ant = 0, BLANK(), DIVIDE([Mercado], ant) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Comparativos
+		lineageTag: 0fe27da0-5903-485f-ace2-beb8c83937b6
+
+	measure 'Mercado Dif Ano Ant' = [Mercado] - [Mercado Ano Ant]
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: a48d0dba-49eb-4a1f-aa91-82326a22ad5d
+
+	measure 'Mercado Dif Mês Ant' = [Mercado] - [Mercado Mês Ant]
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: a0222e07-a511-4d90-acb4-a2316e2787aa
+
+	measure 'Rede Assifarma Ano Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -12)) RETURN CALCULATE([Rede Assifarma], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: 809667e4-08fc-4173-872f-eed2ff986bbd
+
+	measure 'Rede Assifarma Mês Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -1)) RETURN CALCULATE([Rede Assifarma], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: 00f89d04-f35d-4894-8dd1-234d46bdfb46
+
+	measure 'Rede Assifarma % Var Ano Ant' = VAR ant = [Rede Assifarma Ano Ant] RETURN IF(ISBLANK(ant) || ant = 0, BLANK(), DIVIDE([Rede Assifarma], ant) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Comparativos
+		lineageTag: d85ba4c6-096b-492c-8d31-1acde4fd06c0
+
+	measure 'Rede Assifarma % Var Mês Ant' = VAR ant = [Rede Assifarma Mês Ant] RETURN IF(ISBLANK(ant) || ant = 0, BLANK(), DIVIDE([Rede Assifarma], ant) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Comparativos
+		lineageTag: 207ca083-68c4-4ce1-97c5-8ff3ff7bcadc
+
+	measure 'Rede Assifarma Dif Ano Ant' = [Rede Assifarma] - [Rede Assifarma Ano Ant]
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: 76420013-1925-439d-8d17-873220f6e4dc
+
+	measure 'Rede Assifarma Dif Mês Ant' = [Rede Assifarma] - [Rede Assifarma Mês Ant]
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: 3e768867-b8ff-46b3-802b-015a797901b6
+
+	measure 'Marca Própria Ano Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -12)) RETURN CALCULATE([Marca Própria], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: 1fa43dc5-1847-486d-b2a7-6f6d8105cc0c
+
+	measure 'Marca Própria Mês Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -1)) RETURN CALCULATE([Marca Própria], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: c8000a6a-b4a7-4542-8bfe-e2f32f193e44
+
+	measure 'Marca Própria % Var Ano Ant' = VAR ant = [Marca Própria Ano Ant] RETURN IF(ISBLANK(ant) || ant = 0, BLANK(), DIVIDE([Marca Própria], ant) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Comparativos
+		lineageTag: 8187d293-3b60-4def-8551-4da6492d6390
+
+	measure 'Marca Própria % Var Mês Ant' = VAR ant = [Marca Própria Mês Ant] RETURN IF(ISBLANK(ant) || ant = 0, BLANK(), DIVIDE([Marca Própria], ant) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Comparativos
+		lineageTag: abf68557-670b-4f62-a697-aec641ca3d25
+
+	measure 'Marca Própria Dif Ano Ant' = [Marca Própria] - [Marca Própria Ano Ant]
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: 10e630cf-df94-416b-b128-331f3e445324
+
+	measure 'Marca Própria Dif Mês Ant' = [Marca Própria] - [Marca Própria Mês Ant]
+		formatString: #,0.00
+		displayFolder: 3 Comparativos
+		lineageTag: d47b9919-bab5-431a-a95b-a2d57a962a7b
+
+	measure '% Share Assifarma' = DIVIDE([Rede Assifarma], [Mercado])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Participação
+		lineageTag: 737dcafa-9989-43bd-8c78-216202905fcf
+
+	measure '% Share Assifarma Ano Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -12)) RETURN CALCULATE([% Share Assifarma], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Participação
+		lineageTag: 7408e08f-8006-49cb-8abf-005805130872
+
+	measure '% Share Assifarma Mês Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -1)) RETURN CALCULATE([% Share Assifarma], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Participação
+		lineageTag: 0a179ce5-397d-4b3c-b3ad-a8a382c0fd27
+
+	measure '% Share Assifarma Dif p.p. Ano Ant' = ([% Share Assifarma] - [% Share Assifarma Ano Ant]) * 100
+		formatString: #,0.00
+		displayFolder: 4 Participação
+		lineageTag: 8549af3c-3a7b-4d34-9c60-160a25159fa3
+
+	measure '% Share Assifarma Dif p.p. Mês Ant' = ([% Share Assifarma] - [% Share Assifarma Mês Ant]) * 100
+		formatString: #,0.00
+		displayFolder: 4 Participação
+		lineageTag: 56824e8b-fd64-46f8-9e43-fdd7ec5fc5fb
+
+	measure '% Share MP' = DIVIDE([Marca Própria], [Rede Assifarma])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Participação
+		lineageTag: 3f2ea331-6f30-46f6-a6b0-f398238a653c
+
+	measure '% Share MP Ano Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -12)) RETURN CALCULATE([% Share MP], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Participação
+		lineageTag: 61b8b877-0874-4307-b393-c0bdba494e37
+
+	measure '% Share MP Mês Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -1)) RETURN CALCULATE([% Share MP], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4 Participação
+		lineageTag: 08b58acf-36c1-4536-b4de-9b01c8d00a05
+
+	measure '% Share MP Dif p.p. Ano Ant' = ([% Share MP] - [% Share MP Ano Ant]) * 100
+		formatString: #,0.00
+		displayFolder: 4 Participação
+		lineageTag: fc5ef653-479f-407c-8fc7-f68521d6bf5f
+
+	measure '% Share MP Dif p.p. Mês Ant' = ([% Share MP] - [% Share MP Mês Ant]) * 100
+		formatString: #,0.00
+		displayFolder: 4 Participação
+		lineageTag: 5d0f5fc9-b5f2-45b5-a735-9a61b2c3ec79
+
+	measure 'Rede Assifarma S/RX' = CALCULATE([Rede Assifarma], vw_gold_dim_produto[DS_SETOR_NEC_ABERTO] <> "RX_PROMOVIDO", vw_gold_dim_produto[DS_SETOR_NEC_ABERTO] <> "RX_TRADE", vw_gold_dim_produto[DS_SETOR_NEC_ABERTO] <> "RX_GENERICO")
+		formatString: #,0.00
+		displayFolder: 5 Sem receita
+		lineageTag: 1de6314c-8122-4546-bddf-05ed6152b995
+
+	measure '% Share MP S/RX' = DIVIDE([Marca Própria], [Rede Assifarma S/RX])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 5 Sem receita
+		lineageTag: e767f9e0-d783-4a6f-90a6-778e50f7e8c5
+
+	measure '% Share MP S/RX Ano Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -12)) RETURN CALCULATE([% Share MP S/RX], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 5 Sem receita
+		lineageTag: f26b4f46-812a-49bc-b196-826e56b80dfe
+
+	measure '% Share MP S/RX Mês Ant' = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -1)) RETURN CALCULATE([% Share MP S/RX], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO]))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 5 Sem receita
+		lineageTag: a873362f-6b0d-4973-be43-ac3a3891262e
+
+	measure '% Share MP S/RX Dif p.p. Ano Ant' = ([% Share MP S/RX] - [% Share MP S/RX Ano Ant]) * 100
+		formatString: #,0.00
+		displayFolder: 5 Sem receita
+		lineageTag: 7e42e236-7143-46e9-9640-cfc0e2cb5e99
+
+	measure '% Share MP S/RX Dif p.p. Mês Ant' = ([% Share MP S/RX] - [% Share MP S/RX Mês Ant]) * 100
+		formatString: #,0.00
+		displayFolder: 5 Sem receita
+		lineageTag: 2a69b07f-60c5-401f-a40e-751510aeff96
+
+	measure Lojas = DISTINCTCOUNT(vw_gold_vendas_loja_mensal[ID_PDV])
+		formatString: 0
+		displayFolder: 6 Lojas
+		lineageTag: da3c9c35-40ca-47b0-9fbe-dab8686b6dab
+
+	measure 'Participação por rede' = DIVIDE([Rede Assifarma], CALCULATE([Rede Assifarma], REMOVEFILTERS(vw_gold_vendas_mensal[DS_REDE])))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 7 Wireframe: visão geral
+
+	measure 'Base 100' = 100
+		formatString: 0
+		displayFolder: 7 Wireframe: visão geral
+
+	measure 'Índice atual (ano anterior = 100)' = SWITCH(SELECTEDVALUE(Tab_Comparativo[Item]), "Mercado", DIVIDE([Mercado], [Mercado Ano Ant]) * 100, "Rede Assifarma", DIVIDE([Rede Assifarma], [Rede Assifarma Ano Ant]) * 100, "Marca Própria", DIVIDE([Marca Própria], [Marca Própria Ano Ant]) * 100)
+		formatString: #,0.0
+		displayFolder: 7 Wireframe: visão geral
+
+	measure 'Produtos MP com venda' = COUNTROWS(FILTER(VALUES(vw_gold_dim_produto[ID_PRODUTO]), [Marca Própria] > 0))
+		formatString: #,0
+		displayFolder: 7 Wireframe: visão geral
+
+	measure 'Oportunidades abertas' = VAR pares = COUNTROWS(FILTER(SUMMARIZE(CALCULATETABLE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA"), vw_gold_vendas_mensal[DS_REDE], vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), [v] > 0 && NOT ISBLANK(vw_gold_vendas_mensal[DS_REDE]))) VAR nRedes = COUNTROWS(FILTER(CALCULATETABLE(VALUES(vw_gold_vendas_mensal[DS_REDE]), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes"), NOT ISBLANK(vw_gold_vendas_mensal[DS_REDE]))) VAR nProd = COUNTROWS(FILTER(SUMMARIZE(CALCULATETABLE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_vendas_mensal[DS_REDE])), vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), [v] > 0)) RETURN nRedes * nProd - pares
+		formatString: #,0
+		displayFolder: 7 Wireframe: visão geral
+
+	measure 'Vende o produto MP (1 = sim)' = IF([Marca Própria] > 0, 1, 0)
+		formatString: 0
+		displayFolder: 7 Wireframe: visão geral
+
+	measure 'Ranking Laboratório' = RANKX(ALLSELECTED(vw_gold_dim_produto[DS_LABORATORIO]), [Mercado], , DESC, DENSE)
+		formatString: 0
+		displayFolder: 8 Wireframe: mercado
+
+	measure 'Ranking Categoria' = RANKX(ALLSELECTED(vw_gold_dim_produto[CATEGORIA]), [Mercado], , DESC, DENSE)
+		formatString: 0
+		displayFolder: 8 Wireframe: mercado
+
+	measure 'Mercado ME' = CALCULATE([Mercado], vw_gold_dim_produto[FL_MARCA_EXCLUSIVA] = "SIM")
+		formatString: #,0.00
+		displayFolder: 9 Wireframe: marca exclusiva
+
+	measure 'Mercado ME % Var Ano Ant' = VAR ant = VAR datas = SELECTCOLUMNS(VALUES(vw_gold_dim_periodo[DT_PERIODO]), "DT_PERIODO", EDATE(vw_gold_dim_periodo[DT_PERIODO], -12)) RETURN CALCULATE([Mercado ME], REMOVEFILTERS(vw_gold_dim_periodo), TREATAS(datas, vw_gold_dim_periodo[DT_PERIODO])) RETURN IF(ISBLANK(ant) || ant = 0, BLANK(), DIVIDE([Mercado ME], ant) - 1)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 9 Wireframe: marca exclusiva
+
+	measure 'Ranking ME' = RANKX(ALLSELECTED(vw_gold_dim_produto[DS_LABORATORIO]), [Mercado ME], , DESC, DENSE)
+		formatString: 0
+		displayFolder: 9 Wireframe: marca exclusiva
+
+	measure 'Ranking Produto MP' = VAR atual = [Marca Própria] VAR tab = CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])) RETURN IF(ISBLANK(atual), BLANK(), RANKX(tab, [v], atual, DESC, DENSE))
+		formatString: 0
+		displayFolder: 10 Wireframe: produtos
+
+	measure 'Pareto % acumulado MP' = VAR atual = [Marca Própria] VAR tab = CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])) RETURN IF(ISBLANK(atual), BLANK(), DIVIDE(SUMX(FILTER(tab, [v] >= atual), [v]), SUMX(tab, [v])))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 10 Wireframe: produtos
+
+	measure 'Venda Lojas (R$)' = SUM(vw_gold_vendas_loja_mensal[RS_PC])
+		formatString: #,0.00
+		displayFolder: 11 Wireframe: lojas
+
+	measure 'Venda por Loja (R$)' = DIVIDE([Venda Lojas (R$)], [Lojas])
+		formatString: #,0.00
+		displayFolder: 11 Wireframe: lojas
+
+	measure 'Mercado Seta Mês' = VAR v = [Mercado % Var Mês Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00%;-0.00%;0.00%") & " vs mês anterior")
+		displayFolder: 12 Setas e cores
+
+	measure 'Mercado Seta Ano' = VAR v = [Mercado % Var Ano Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00%;-0.00%;0.00%") & " vs ano anterior")
+		displayFolder: 12 Setas e cores
+
+	measure 'Mercado Cor Mês' = VAR v = [Mercado % Var Mês Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure 'Mercado Cor Ano' = VAR v = [Mercado % Var Ano Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure 'Rede Assifarma Seta Mês' = VAR v = [Rede Assifarma % Var Mês Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00%;-0.00%;0.00%") & " vs mês anterior")
+		displayFolder: 12 Setas e cores
+
+	measure 'Rede Assifarma Seta Ano' = VAR v = [Rede Assifarma % Var Ano Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00%;-0.00%;0.00%") & " vs ano anterior")
+		displayFolder: 12 Setas e cores
+
+	measure 'Rede Assifarma Cor Mês' = VAR v = [Rede Assifarma % Var Mês Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure 'Rede Assifarma Cor Ano' = VAR v = [Rede Assifarma % Var Ano Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure 'Marca Própria Seta Mês' = VAR v = [Marca Própria % Var Mês Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00%;-0.00%;0.00%") & " vs mês anterior")
+		displayFolder: 12 Setas e cores
+
+	measure 'Marca Própria Seta Ano' = VAR v = [Marca Própria % Var Ano Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00%;-0.00%;0.00%") & " vs ano anterior")
+		displayFolder: 12 Setas e cores
+
+	measure 'Marca Própria Cor Mês' = VAR v = [Marca Própria % Var Mês Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure 'Marca Própria Cor Ano' = VAR v = [Marca Própria % Var Ano Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure '% Share MP Seta Mês' = VAR v = [% Share MP Dif p.p. Mês Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00;-0.00;0.00") & " p.p. vs mês anterior")
+		displayFolder: 12 Setas e cores
+
+	measure '% Share MP Seta Ano' = VAR v = [% Share MP Dif p.p. Ano Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00;-0.00;0.00") & " p.p. vs ano anterior")
+		displayFolder: 12 Setas e cores
+
+	measure '% Share MP Cor Mês' = VAR v = [% Share MP Dif p.p. Mês Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure '% Share MP Cor Ano' = VAR v = [% Share MP Dif p.p. Ano Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure '% Share Assifarma Seta Mês' = VAR v = [% Share Assifarma Dif p.p. Mês Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00;-0.00;0.00") & " p.p. vs mês anterior")
+		displayFolder: 12 Setas e cores
+
+	measure '% Share Assifarma Seta Ano' = VAR v = [% Share Assifarma Dif p.p. Ano Ant] RETURN IF(ISBLANK(v), "sem comparação", IF(v >= 0, "▲ ", "▼ ") & FORMAT(v, "+0.00;-0.00;0.00") & " p.p. vs ano anterior")
+		displayFolder: 12 Setas e cores
+
+	measure '% Share Assifarma Cor Mês' = VAR v = [% Share Assifarma Dif p.p. Mês Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure '% Share Assifarma Cor Ano' = VAR v = [% Share Assifarma Dif p.p. Ano Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(v > 0, "#1E8E3E", IF(v < 0, "#D93025", "#6B6B6B")))
+		displayFolder: 12 Setas e cores
+
+	measure 'Oportunidades por rede' = VAR nProd = COUNTROWS(FILTER(SUMMARIZE(CALCULATETABLE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_vendas_mensal[DS_REDE])), vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), [v] > 0)) VAR vendidos = COUNTROWS(FILTER(SUMMARIZE(CALCULATETABLE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA"), vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), [v] > 0)) RETURN IF(HASONEVALUE(vw_gold_vendas_mensal[DS_REDE]) && NOT ISBLANK(SELECTEDVALUE(vw_gold_vendas_mensal[DS_REDE])) && NOT ISBLANK([Rede Assifarma]), nProd - vendidos)
+		formatString: #,0
+		displayFolder: 7 Wireframe: visão geral
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				  Origem = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Colunas Removidas" = Table.RemoveColumns(Origem,{"Coluna 1"})
+				in
+				  #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

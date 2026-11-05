@@ -1,0 +1,26 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["vw_gold_vendas_mensal","vw_gold_dim_periodo","vw_gold_dim_produto","Medidas","vw_gold_vendas_loja_mensal","vw_gold_dim_geografia"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table vw_gold_vendas_mensal
+ref table vw_gold_dim_periodo
+ref table vw_gold_dim_produto
+ref table Medidas
+ref table Tab_Medidas
+ref table Tab_Comparativo
+ref table vw_gold_vendas_loja_mensal
+ref table vw_gold_dim_geografia
+
+ref cultureInfo pt-BR
+

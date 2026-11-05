@@ -1,0 +1,119 @@
+table vw_gold_dim_periodo
+	lineageTag: fe23841c-35a2-4e32-abe0-ca7b4f9b3f5a
+
+	column ID_PERIODO
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fedbf61-3b72-401a-a97f-6d7e4b5452af
+		summarizeBy: none
+		sourceColumn: ID_PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_PERIODO
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d4dad21-1664-4479-a9b3-8f035ed5b10d
+		summarizeBy: sum
+		sourceColumn: CD_PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_PERIODO_TIPO
+		dataType: string
+		lineageTag: b5285713-9203-4cce-8b80-bbfff457a91a
+		summarizeBy: none
+		sourceColumn: CD_PERIODO_TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_PERIODO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: df65e91a-7827-4744-a358-77022176e210
+		summarizeBy: none
+		sourceColumn: DT_PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CD_ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c63a5d3-92ed-4aad-b5f3-26e72b7a753a
+		summarizeBy: sum
+		sourceColumn: CD_ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_MES
+		dataType: string
+		lineageTag: 7fffba5d-50ed-4676-bb24-3cbc88ed2f5f
+		summarizeBy: none
+		sourceColumn: DS_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_MES_ANO
+		dataType: string
+		lineageTag: 4f2b1b98-8d8d-49a5-baf6-2c3034029abe
+		summarizeBy: none
+		sourceColumn: DS_MES_ANO
+		sortByColumn: DT_PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_MAT
+		dataType: string
+		lineageTag: 19f03106-a849-418f-9b2f-b55a6a5ab079
+		summarizeBy: none
+		sourceColumn: DS_MAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_YTD
+		dataType: string
+		lineageTag: b1bd2fb2-0345-49f2-b5af-daac342e5754
+		summarizeBy: none
+		sourceColumn: DS_YTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column NR_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: c8ac8204-a2d9-4d98-8a96-0e55e4aec102
+		summarizeBy: sum
+		sourceColumn: NR_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column NR_TRIMESTRE
+		dataType: int64
+		formatString: 0
+		lineageTag: 103275d2-00ea-40d6-9485-c8c2ac4cadfc
+		summarizeBy: sum
+		sourceColumn: NR_TRIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_SEMESTRE
+		dataType: string
+		lineageTag: 716a41eb-657c-4606-9a25-dccedbb0f70c
+		summarizeBy: none
+		sourceColumn: DS_SEMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_gold_dim_periodo = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("synapse-intercron-bi-ondemand.sql.azuresynapse.net", "iqvia"),
+				    dbo_vw_gold_dim_periodo = Fonte{[Schema="dbo",Item="vw_gold_dim_periodo"]}[Data]
+				in
+				    dbo_vw_gold_dim_periodo
+
+	annotation PBI_ResultType = Table
+

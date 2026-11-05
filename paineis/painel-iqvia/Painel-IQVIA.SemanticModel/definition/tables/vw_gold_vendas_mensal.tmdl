@@ -1,0 +1,99 @@
+table vw_gold_vendas_mensal
+	lineageTag: ebd83d44-cfe3-48f8-bc4a-3c56b0235be3
+
+	column ID_PERIODO
+		dataType: int64
+		formatString: 0
+		lineageTag: f8a53410-f944-4098-b2fd-e228b9cf5c9e
+		summarizeBy: none
+		sourceColumn: ID_PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_PRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 2860cfa2-4b12-44e7-a74d-d62ae82db43b
+		summarizeBy: none
+		sourceColumn: ID_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_UF
+		dataType: string
+		lineageTag: 81c90b20-88f4-48ee-a876-f671e67a063d
+		summarizeBy: none
+		sourceColumn: CD_UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_REGIAO
+		dataType: string
+		lineageTag: d59614ee-35bf-47db-9e0c-91e8e216f0b2
+		summarizeBy: none
+		sourceColumn: DS_REGIAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_REGIAO_INTERMEDIARIA
+		dataType: string
+		lineageTag: 5acfe641-6f7d-4b20-8a37-0edc5ca67970
+		summarizeBy: none
+		sourceColumn: DS_REGIAO_INTERMEDIARIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FL_AREA_TRABALHADA
+		dataType: string
+		lineageTag: dc4f831b-9eb9-45e5-b4cd-b4093f8ce1ea
+		summarizeBy: none
+		sourceColumn: FL_AREA_TRABALHADA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_REDE
+		dataType: string
+		lineageTag: b4e13f93-e18c-441e-828a-f4181063dacb
+		summarizeBy: none
+		sourceColumn: DS_REDE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_BANDEIRA
+		dataType: string
+		lineageTag: 94d0674e-a71c-42d9-bfbf-aad809ea3d3c
+		summarizeBy: none
+		sourceColumn: DS_BANDEIRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QT_UNIDADE
+		dataType: int64
+		formatString: 0
+		lineageTag: 88e4549f-1e6d-4460-9c69-6557e32fac81
+		summarizeBy: sum
+		sourceColumn: QT_UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RS_PC
+		dataType: double
+		lineageTag: 4ed14804-a905-4569-8ed8-893b761eb92c
+		summarizeBy: sum
+		sourceColumn: RS_PC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vw_gold_vendas_mensal = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("synapse-intercron-bi-ondemand.sql.azuresynapse.net", "iqvia"),
+				    dbo_vw_gold_vendas_mensal = Fonte{[Schema="dbo",Item="vw_gold_vendas_mensal"]}[Data]
+				in
+				    dbo_vw_gold_vendas_mensal
+
+	annotation PBI_ResultType = Table
+

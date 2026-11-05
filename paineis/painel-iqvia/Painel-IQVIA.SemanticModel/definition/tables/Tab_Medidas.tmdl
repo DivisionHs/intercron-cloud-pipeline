@@ -1,0 +1,21 @@
+table Tab_Medidas
+	lineageTag: 8a0ca1a1-0077-4c69-88d4-0fe6dcaeb85a
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: d22c451f-3c14-48e2-bcb3-702d88dc32d6
+		summarizeBy: none
+		sourceColumn: [ID]
+
+	column Tipo
+		dataType: string
+		lineageTag: c787ef6c-9bf9-48f8-b525-fbd2bb856be1
+		summarizeBy: none
+		sourceColumn: [Tipo]
+		sortByColumn: ID
+
+	partition Tab_Medidas = calculated
+		mode: import
+		source = DATATABLE("ID", INTEGER, "Tipo", STRING, {{1, "R$ Faturamento"}, {2, "Unidades"}})
+

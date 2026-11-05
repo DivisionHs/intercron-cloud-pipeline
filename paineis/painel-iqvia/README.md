@@ -1,0 +1,56 @@
+# Painel IQVIA (projeto PBIP)
+
+Primeiro painel montado como **projeto Power BI (PBIP)**: tudo em arquivos de texto (modelo em TMDL, relatório em PBIR), versionável no Git e editável sem abrir o Desktop. Criado em 04/11/2026 a partir do modelo publicado `teste iqvia`, que **não foi alterado** (nem o arquivo `pipeline/teste iqvia.pbix`, que continua intacto).
+
+## Como abrir
+
+1. No Power BI Desktop: **Arquivo, Abrir relatório, Procurar**, escolher `Painel-IQVIA.pbip`.
+2. Se o Desktop recusar, ativar em **Opções, Recursos em versão prévia**: "Opção de salvar como Projeto do Power BI (.pbip)" e "Armazenar relatórios usando o formato de metadados aprimorado (PBIR)". Reiniciar.
+3. Entrar com a conta `power.bi@intercron.com.br` se pedir (fonte: Synapse serverless, banco `iqvia`).
+4. **Atualizar os dados** (o projeto não guarda dados; leva cerca de 17 min).
+
+## O que tem
+
+- **Modelo:** as 5 views da gold (`vw_gold_vendas_mensal`, `vw_gold_dim_periodo`, `vw_gold_dim_produto`, `vw_gold_dim_geografia`, `vw_gold_vendas_loja_mensal`), a tabela do seletor `Tab_Medidas` (R$ ou unidades) e a tabela `Medidas` com 44 medidas em pastas:
+  1 Base, 2 Valor selecionado, 3 Comparativos, 4 Participação, 5 Sem receita (S/RX), 6 Lojas.
+- **Páginas:** "Visão geral" (período, valor, rede; Mercado, Rede Assifarma e Marca Própria com variação contra mês e ano anterior; participações e diferença em p.p.; lojas) e "Evolução mensal" (3 gráficos de linha).
+- `DS_MES_ANO` passou a ordenar por `DT_PERIODO` (os meses aparecem em ordem cronológica).
+
+## Regras (replicam o DESEMPENHO IQVIA)
+
+- **Mercado** ignora os filtros de rede e bandeira (`ALL`). **Rede Assifarma** = bandeira diferente de "Concorrentes". **Marca própria** = laboratório ASSIFARMA dentro da rede.
+- **Share Assifarma** = rede ÷ mercado. **Share MP** = marca própria ÷ rede. **Share MP S/RX** = marca própria ÷ rede sem RX (corte só no denominador).
+- Seletor padrão: R$ (`RS_PC`). Unidades: `QT_UNIDADE`.
+- **Mudança em relação ao painel antigo:** mês anterior e ano anterior usam `EDATE` sobre `DT_PERIODO` (com `TREATAS`), em vez de `DATEADD` e `SAMEPERIODLASTYEAR`. Essas funções devolvem vazio neste modelo porque `DT_PERIODO` é mensal e não há tabela de datas contínua. A versão nova funciona com um ou vários meses selecionados.
+
+## Como foi testado
+
+- **Medidas:** consultas DAX no modelo publicado, setembro/2026 contra a nota `documentacao/processo-novo/painel-iqvia-valores-de-referencia.md`. Mercado -2,85% e +6,83%; rede -4,64% e +10,80%; marca própria -5,26% e +11,00%; share rede 3,86% e share MP 6,97%. Em R$ e em unidades.
+- **Relatório:** os 42 arquivos JSON validam nos esquemas oficiais (visual 2.13.0, página 2.1.0, relatório 3.3.0).
+- **Modelo:** o serviço do Power BI aceitou a definição TMDL completa (modelo temporário, depois apagado).
+- **Não testado:** a abertura no Desktop e o visual das páginas (não há Desktop utilizável por linha de comando aqui). **Ajustes de layout saem da primeira abertura.**
+
+## Decisões em aberto (reunião de segunda, 09/11)
+
+24 ou 25 meses no modelo (hoje carrega todos os 25 da gold), o que o cartão do mercado mostra com rede selecionada, regra do CROQUES, corte S/RX no numerador, formato para a diretoria.
+
+## Ferramentas
+
+Em `../ferramentas/`: teste das medidas por DAX, validação dos JSON e validação do TMDL no serviço. Reutilizáveis para os outros painéis.
+
+## Atualização de 04/11/2026 (noite): páginas do wireframe v0
+
+- **Correção:** os cartões da página "Visão geral" apareciam vazios porque o tamanho da fonte estava gravado como texto (`'32D'`) em vez de número (`32D`). Corrigido nos 25 cartões.
+- **Páginas acrescentadas** (as duas primeiras ficam como estavam, para comparação): "1. Visão geral (wireframe)", "2. Mercado", "3. Produtos e oportunidades", "4. Redes e marca exclusiva" e "5. Lojas". 15 medidas novas (total de 57), mais a tabela `Tab_Comparativo` (gráfico do índice).
+- **Controles das páginas novas:** acumulado do ano (`DS_YTD`), mês (`DS_MES_ANO`, padrão Set/26), 12 meses móveis (`DS_MAT`) e Valor (R$ ou unidades), sincronizados entre as páginas. Use **um seletor de período por vez**. Com "acumulado do ano" ou "12 meses móveis", o "mês anterior" é o mesmo período deslocado um mês (a comparação que faz sentido ali é contra o ano anterior). Os 8 filtros do wireframe estão na página 1 (lista suspensa, sem painel recolhível).
+- **Testado por DAX (setembro/2026):** participações por rede somam 100%; índice 106,83 / 110,80 / 111,00; acumulado do ano +10,07% (mercado), +14,13% (rede) e +18,13% (marca própria); produtos MP com venda 1.238; lojas 1.255; oportunidades abertas 5.402 (3 s; a primeira versão levava 32 s).
+- **Limites conhecidos:** a página 5 não tem top lojas por bandeira nem SKU em lojas sem venda (o modelo não tem a dimensão de lojas, `vw_gold_dim_pdv`); a rede "CONCORRENTES" aparece como opção no filtro Rede; o Pareto e as oportunidades são pesados em períodos longos (conferir tempo no Desktop); a primeira abertura pode pedir "Atualizar" por causa da tabela calculada nova.
+- **Não conferido visualmente:** nenhuma das páginas novas foi aberta no Desktop.
+
+## Correção da página 1 (04/11/2026, noite, 2ª passada)
+
+- **Cartões:** cada bloco da página "1. Visão geral (wireframe)" virou um cartão só (título, valor grande e duas linhas de variação), como no wireframe. As linhas têm seta (▲ alta, ▼ queda) e cor (verde, vermelho, cinza), vindas de medidas de texto e de cor (pasta "12 Setas e cores", 20 medidas). Os três totais (Mercado, Rede Assifarma, Marca Própria) têm formato dinâmico: "R$" quando o seletor está em R$ e sem "R$" em unidades.
+- **Corrigido:** valores cortados nos cartões pequenos, cartões de p.p. sem valor (título quebrava), subtítulos automáticos dos gráficos (agora ocultos).
+- **Canto inferior direito:** gráfico "Oportunidades por rede" (produtos da marca própria que cada rede não vende; a soma das redes dá 5.402, igual ao total), cartão do total e botão para a página 3.
+- **Validado:** setas, cores e oportunidades por rede por DAX (setembro: ▼ -2,85% mês e ▲ +6,83% ano no mercado, por exemplo); 128 JSON válidos; o serviço aceitou o TMDL (a primeira tentativa falhou por ordem das propriedades do formato dinâmico, corrigida antes de aplicar). Não conferido visualmente no Desktop.
+- **Esclarecimento do Davi:** o wireframe v0 cobre só as páginas 1 e 3; as páginas 2, 4 e 5 foram esboço e interpretação minha, a decidir (manter, simplificar ou tirar). Correção uma página por vez.

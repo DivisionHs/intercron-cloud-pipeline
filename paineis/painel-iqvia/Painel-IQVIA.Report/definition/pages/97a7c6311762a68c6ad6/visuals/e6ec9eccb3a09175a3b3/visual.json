@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "e6ec9eccb3a09175a3b3",
+  "position": {
+    "x": 40,
+    "y": 372,
+    "z": 34000,
+    "height": 300,
+    "width": 600,
+    "tabOrder": 34000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_gold_dim_periodo"
+                    }
+                  },
+                  "Property": "DT_PERIODO"
+                }
+              },
+              "queryRef": "vw_gold_dim_periodo.DT_PERIODO",
+              "nativeQueryRef": "DT_PERIODO",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Rede Assifarma"
+                }
+              },
+              "queryRef": "Medidas.Rede Assifarma",
+              "nativeQueryRef": "Rede Assifarma"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Rede Assifarma Ano Ant"
+                }
+              },
+              "queryRef": "Medidas.Rede Assifarma Ano Ant",
+              "nativeQueryRef": "Rede Assifarma Ano Ant"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Evolução mensal: Rede Assifarma (linha 2 = ano anterior)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

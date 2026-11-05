@@ -1,0 +1,215 @@
+table vw_gold_dim_produto
+	lineageTag: d732ca77-5841-4510-967f-a5ed905ccbb4
+
+	column ID_PRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 30fcb494-606a-4fd6-8f06-40475c2e75f1
+		summarizeBy: none
+		sourceColumn: ID_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_FCC
+		dataType: string
+		lineageTag: 3458fca7-c73f-4f0d-afce-94924d02f2da
+		summarizeBy: none
+		sourceColumn: CD_FCC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_EAN
+		dataType: string
+		lineageTag: b7f92a75-4f24-4b29-a9bd-c6aeaa01952e
+		summarizeBy: none
+		sourceColumn: CD_EAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_PRODUTO
+		dataType: string
+		lineageTag: 23927eb4-1a47-4969-a311-1d3e46aa46d9
+		summarizeBy: none
+		sourceColumn: DS_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_PRODUTO_LONGO
+		dataType: string
+		lineageTag: 18748b10-67f1-4960-8219-46eab83134d6
+		summarizeBy: none
+		sourceColumn: DS_PRODUTO_LONGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_MARCA
+		dataType: string
+		lineageTag: 3619ac9e-eee9-4deb-a347-3c9a34b97430
+		summarizeBy: none
+		sourceColumn: DS_MARCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_FAMILIA
+		dataType: string
+		lineageTag: ac4bcbcc-7e37-48c3-9979-ba661b72748b
+		summarizeBy: none
+		sourceColumn: DS_FAMILIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_CORPORACAO
+		dataType: string
+		lineageTag: 571a4819-ffe7-493e-a46b-ba9693862c9a
+		summarizeBy: none
+		sourceColumn: DS_CORPORACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_LABORATORIO
+		dataType: string
+		lineageTag: 92db2b08-c2de-48d6-81c5-45c8f99e748c
+		summarizeBy: none
+		sourceColumn: DS_LABORATORIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_NEC_1
+		dataType: string
+		lineageTag: 33cab2f4-aca8-46f0-8a7f-c5f09ad3a9af
+		summarizeBy: none
+		sourceColumn: DS_NEC_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_NEC_2
+		dataType: string
+		lineageTag: 7171e9ac-4d86-4fdf-9b34-707903c1d11c
+		summarizeBy: none
+		sourceColumn: DS_NEC_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_NEC_3
+		dataType: string
+		lineageTag: f5a43ccf-d0f2-45b0-a0e8-ca05f504b089
+		summarizeBy: none
+		sourceColumn: DS_NEC_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_NEC_4
+		dataType: string
+		lineageTag: 59361724-22f5-49b1-bec2-bcf26535eb3d
+		summarizeBy: none
+		sourceColumn: DS_NEC_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_SETOR_NEC_ABERTO
+		dataType: string
+		lineageTag: 58df98c8-491c-4925-8d15-7af21a15f7f5
+		summarizeBy: none
+		sourceColumn: DS_SETOR_NEC_ABERTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_AREAS_DA_FARMACIA
+		dataType: string
+		lineageTag: 18aac5b8-7288-413d-a46b-e7a1d3f19504
+		summarizeBy: none
+		sourceColumn: DS_AREAS_DA_FARMACIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FL_NOVO_PRODUTO
+		dataType: string
+		lineageTag: 1cf6dcbf-e6ba-4805-b73f-77eaeec567fe
+		summarizeBy: none
+		sourceColumn: FL_NOVO_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FL_PBM
+		dataType: string
+		lineageTag: 8646ced5-b8c6-4e5b-81d4-f7dfcb456164
+		summarizeBy: none
+		sourceColumn: FL_PBM
+
+		annotation SummarizationSetBy = Automatic
+
+	column FL_FARMACIA_POPULAR
+		dataType: string
+		lineageTag: 01329b01-ff89-4240-b484-edbd3ef2f71b
+		summarizeBy: none
+		sourceColumn: FL_FARMACIA_POPULAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column FL_CRONICO
+		dataType: string
+		lineageTag: 8e57ec60-e02a-49c3-a6b5-dc2fd96643fe
+		summarizeBy: none
+		sourceColumn: FL_CRONICO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FL_CONTROLADO
+		dataType: string
+		lineageTag: cb5986e8-cfe1-45ea-8d88-1d5e1dfe0d8d
+		summarizeBy: none
+		sourceColumn: FL_CONTROLADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FL_MARCA_EXCLUSIVA
+		dataType: string
+		lineageTag: f6d69e45-8604-48fb-adba-413f27901992
+		summarizeBy: none
+		sourceColumn: FL_MARCA_EXCLUSIVA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DS_CLASSIFICACAO
+		dataType: string
+		lineageTag: 79d8226e-cdf0-4957-a6d3-a7592c4f7aaa
+		summarizeBy: none
+		sourceColumn: DS_CLASSIFICACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 8a85b24a-4624-4556-81e7-51a6b5f23fca
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORNECEDOR_MARCA_EXCLUSIVA
+		dataType: string
+		lineageTag: bae127b7-3eb0-4330-951b-40e41c54e219
+		summarizeBy: none
+		sourceColumn: FORNECEDOR_MARCA_EXCLUSIVA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_FRALDA
+		dataType: string
+		lineageTag: cbca89b8-c1fe-4fed-875e-0a6678f4a22f
+		summarizeBy: none
+		sourceColumn: TIPO_FRALDA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_gold_dim_produto = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("synapse-intercron-bi-ondemand.sql.azuresynapse.net", "iqvia"),
+				    dbo_vw_gold_dim_produto = Fonte{[Schema="dbo",Item="vw_gold_dim_produto"]}[Data]
+				in
+				    dbo_vw_gold_dim_produto
+
+	annotation PBI_ResultType = Table
+

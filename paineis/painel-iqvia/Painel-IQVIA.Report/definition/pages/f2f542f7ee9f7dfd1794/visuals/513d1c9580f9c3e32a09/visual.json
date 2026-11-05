@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "513d1c9580f9c3e32a09",
+  "position": {
+    "x": 960,
+    "y": 560,
+    "z": 9000,
+    "height": 460,
+    "width": 920,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_gold_dim_periodo"
+                    }
+                  },
+                  "Property": "CD_ANO"
+                }
+              },
+              "queryRef": "vw_gold_dim_periodo.CD_ANO",
+              "nativeQueryRef": "CD_ANO",
+              "active": true
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_gold_dim_periodo"
+                    }
+                  },
+                  "Property": "DS_SEMESTRE"
+                }
+              },
+              "queryRef": "vw_gold_dim_periodo.DS_SEMESTRE",
+              "nativeQueryRef": "DS_SEMESTRE",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Marca Própria"
+                }
+              },
+              "queryRef": "Medidas.Marca Própria",
+              "nativeQueryRef": "Marca Própria"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Comparativo de semestre: marca própria'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,20 @@
+relationship AutoDetected_2185b875-16f5-4568-9129-f3e923f9b28f
+	fromColumn: vw_gold_vendas_mensal.ID_PERIODO
+	toColumn: vw_gold_dim_periodo.ID_PERIODO
+
+relationship cff82162-07db-bb3c-ea75-5dfe3b2fbf2c
+	fromColumn: vw_gold_vendas_mensal.ID_PRODUTO
+	toColumn: vw_gold_dim_produto.ID_PRODUTO
+
+relationship AutoDetected_b2002f4f-8d2e-43b3-8011-84e0e8857597
+	fromColumn: vw_gold_vendas_loja_mensal.ID_PERIODO
+	toColumn: vw_gold_dim_periodo.ID_PERIODO
+
+relationship AutoDetected_983d9e13-b087-4b72-893e-11fe943a7d75
+	fromColumn: vw_gold_vendas_loja_mensal.ID_PRODUTO
+	toColumn: vw_gold_dim_produto.ID_PRODUTO
+
+relationship cd52a792-616a-de43-30cf-c3a5762567a4
+	fromColumn: vw_gold_vendas_loja_mensal.ID_GEOGRAFIA_RPE
+	toColumn: vw_gold_dim_geografia.CD_BRICK_RPE
+

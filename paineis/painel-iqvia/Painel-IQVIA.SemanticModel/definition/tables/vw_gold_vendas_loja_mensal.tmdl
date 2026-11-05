@@ -1,0 +1,67 @@
+table vw_gold_vendas_loja_mensal
+	lineageTag: 61fe4c55-014b-4fd5-82ad-07f7b6952ce8
+
+	column ID_PERIODO
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c1f0cd9-ac54-4526-a29d-60518d428e40
+		summarizeBy: none
+		sourceColumn: ID_PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_PDV
+		dataType: int64
+		formatString: 0
+		lineageTag: cb8dc188-1f46-4465-ab1c-1bf5e11d8134
+		summarizeBy: sum
+		sourceColumn: ID_PDV
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_PRODUTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cfb388c-0fde-4c03-88b4-3170990b23ac
+		summarizeBy: none
+		sourceColumn: ID_PRODUTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_GEOGRAFIA_RPE
+		dataType: int64
+		formatString: 0
+		lineageTag: a5effbff-26eb-46f5-b4e9-a1e24554f6b0
+		summarizeBy: none
+		sourceColumn: ID_GEOGRAFIA_RPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column QT_UNIDADE
+		dataType: int64
+		formatString: 0
+		lineageTag: e4a27cf7-cf5d-4548-8dec-6d46847134ed
+		summarizeBy: sum
+		sourceColumn: QT_UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RS_PC
+		dataType: double
+		lineageTag: d6f4c9db-77a0-4019-acdf-7fd9060d2beb
+		summarizeBy: sum
+		sourceColumn: RS_PC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vw_gold_vendas_loja_mensal = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("synapse-intercron-bi-ondemand.sql.azuresynapse.net", "iqvia"),
+				    dbo_vw_gold_vendas_loja_mensal = Fonte{[Schema="dbo",Item="vw_gold_vendas_loja_mensal"]}[Data]
+				in
+				    dbo_vw_gold_vendas_loja_mensal
+
