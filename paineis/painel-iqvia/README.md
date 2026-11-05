@@ -54,3 +54,21 @@ Em `../ferramentas/`: teste das medidas por DAX, validação dos JSON e validaç
 - **Canto inferior direito:** gráfico "Oportunidades por rede" (produtos da marca própria que cada rede não vende; a soma das redes dá 5.402, igual ao total), cartão do total e botão para a página 3.
 - **Validado:** setas, cores e oportunidades por rede por DAX (setembro: ▼ -2,85% mês e ▲ +6,83% ano no mercado, por exemplo); 128 JSON válidos; o serviço aceitou o TMDL (a primeira tentativa falhou por ordem das propriedades do formato dinâmico, corrigida antes de aplicar). Não conferido visualmente no Desktop.
 - **Esclarecimento do Davi:** o wireframe v0 cobre só as páginas 1 e 3; as páginas 2, 4 e 5 foram esboço e interpretação minha, a decidir (manter, simplificar ou tirar). Correção uma página por vez.
+
+## Decisão de 04/11/2026 (noite): sem MCP do Power BI neste projeto
+
+- **Pedido do Davi:** não usar o MCP do Power BI (`powerbi-modeling`); manter o fluxo anterior, com edição dos arquivos do projeto (TMDL e PBIR) e as ferramentas de `../ferramentas/`.
+- **Motivo:** o MCP só altera o modelo (tabelas, medidas, DAX). Posição de cartões, bordas e filtros dos gráficos são do relatório e só mudam pelos arquivos, com o Desktop fechado. Os ajustes pendentes da página 1 são todos desse tipo, então o MCP não simplificou o fluxo. Palavras do Davi: "prefiro do jeito antigo".
+- **Registro completo:** nota `01-Projetos/Intercron/Diario-2026-11-04.md` do vault Obsidian.
+
+## Ajustes da página 1 (04/11/2026, noite, 3ª passada)
+
+- **O ajuste manual do Davi nos três últimos blocos não chegou aos arquivos:** o Desktop regravou os 44 arquivos da página às 21:17, mas sem mudança de conteúdo (a única diferença para o commit `3e92d72` era o fim de linha). A geometria foi reconstruída a partir do print dele: linhas de variação com centros 39 px distantes, ou seja, cartões de 38 px de altura (antes 34, que cortavam o texto) em y=272 e y=311; cartão principal com altura 107 para não sobrepor. Aplicado nos cinco blocos.
+- **Também aplicado:** filtro no gráfico "Participação por rede" para sumir a barra "(Em branco)" (vendas sem rede informada, 0,10% da Assifarma, dado real, só deixa de aparecer no gráfico); caixa do título sem borda; os 8 filtros com altura 72 (o rótulo "Marca" ficava cortado).
+- **Script:** `paineis/ferramentas/ajustar_pagina1.py` (edita no lugar, Desktop fechado). Validado: 128 JSON. Não conferido visualmente.
+- **MCP:** o Davi decidiu em 04/11 seguir sem o MCP do Power BI ("prefiro do jeito antigo"); o servidor continua registrado no Claude Code, sem uso.
+
+
+## Geometria final da página 1 (04/11/2026, 21h30)
+
+Ajustada à mão pelo Davi no Desktop e lida dos arquivos salvos: cartões de variação "vs mês anterior" em y=260,1 e altura 50,5; "vs ano anterior" em y=310,5 e altura 45,3; cartão do valor com altura 107; os cinco blocos iguais. O `ajustar_pagina1.py` já usa esses valores. Resumo do dia e pendências: diário de 04/11 (`documentacao/diario/2026-11-04.md`), seção "Fechamento do dia".

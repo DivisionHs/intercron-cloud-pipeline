@@ -1,17 +1,21 @@
 table Tab_Comparativo
+	lineageTag: 0e7b61d5-7af3-46d9-8796-7b80c7bee643
 
 	column Item
 		dataType: string
+		lineageTag: 67d8772e-d7c1-4398-8bc9-9e2a5fa5580a
 		summarizeBy: none
-		sortByColumn: Ordem
 		sourceColumn: [Item]
+		sortByColumn: Ordem
 
 	column Ordem
 		dataType: int64
 		formatString: 0
+		lineageTag: 10a4b7e6-9403-4ed0-a512-4a14d4391dae
 		summarizeBy: none
 		sourceColumn: [Ordem]
 
 	partition Tab_Comparativo = calculated
 		mode: import
 		source = DATATABLE("Item", STRING, "Ordem", INTEGER, {{"Mercado", 1}, {"Rede Assifarma", 2}, {"Marca Própria", 3}})
+
