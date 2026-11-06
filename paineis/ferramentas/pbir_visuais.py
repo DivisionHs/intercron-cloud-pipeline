@@ -30,10 +30,12 @@ def campo_coluna(tabela, col):
     return {"Column": {"Expression": {"SourceRef": {"Entity": tabela}}, "Property": col}}
 
 
-def proj(campo, tabela, nome, ativo=False):
+def proj(campo, tabela, nome, ativo=False, rotulo=None):
     p = {"field": campo, "queryRef": f"{tabela}.{nome}", "nativeQueryRef": nome}
     if ativo:
         p["active"] = True
+    if rotulo:
+        p["displayName"] = rotulo
     return p
 
 
@@ -41,8 +43,8 @@ def p_medida(nome):
     return proj(campo_medida(nome), "Medidas", nome)
 
 
-def p_coluna(tabela, col, ativo=False):
-    return proj(campo_coluna(tabela, col), tabela, col, ativo)
+def p_coluna(tabela, col, ativo=False, rotulo=None):
+    return proj(campo_coluna(tabela, col), tabela, col, ativo, rotulo)
 
 
 def filtro_ranking(medida, maximo):
@@ -53,6 +55,27 @@ def filtro_ranking(medida, maximo):
                                         "ComparisonKind": 4,
                                         "Left": {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": medida}},
                                         "Right": {"Literal": {"Value": f"{maximo}L"}}}}}]}}]}
+
+
+def filtro_topn(tabela, coluna, medida, n):
+    """Filtro 'N primeiros' do Power BI (tipo TopN, com subconsulta): fica so com os n valores da coluna de maior medida.
+    Formato copiado de relatorios reais do workspace."""
+    ref = lambda src: {"Column": {"Expression": {"SourceRef": {"Source": src}}, "Property": coluna}}
+    return {"filters": [{"name": secrets.token_hex(10), "field": campo_coluna(tabela, coluna), "type": "TopN", "filter": {
+        "Version": 2,
+        "From": [{"Name": "subquery", "Expression": {"Subquery": {"Query": {
+            "Version": 2,
+            "From": [{"Name": "f", "Entity": tabela, "Type": 0}, {"Name": "m", "Entity": "Medidas", "Type": 0}],
+            "Select": [dict(ref("f"), Name="field")],
+            "OrderBy": [{"Direction": 2, "Expression": {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": medida}}}],
+            "Top": n}}}, "Type": 2},
+            {"Name": "f", "Entity": tabela, "Type": 0}],
+        "Where": [{"Condition": {"In": {"Expressions": [ref("f")], "Table": {"SourceRef": {"Source": "subquery"}}}}}]}}]}
+
+
+def ordenar_por(medida, direcao="Descending"):
+    """Ordenacao do visual por uma medida (vai em query.sortDefinition)."""
+    return {"sort": [{"field": campo_medida(medida), "direction": direcao}]}
 
 
 def cor(hexa):

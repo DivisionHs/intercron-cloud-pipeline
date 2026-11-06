@@ -68,6 +68,6 @@ add(f"{n} Dif p.p. Ano Ant", f"([{n}] - [{n} Ano Ant]) * 100", PP, "5 Sem receit
 add(f"{n} Dif p.p. Mês Ant", f"([{n}] - [{n} Mês Ant]) * 100", PP, "5 Sem receita")
 
 # 6 Lojas
-add("Lojas", "DISTINCTCOUNT(vw_gold_vendas_loja_mensal[ID_PDV])", "0", "6 Lojas")
+add("Lojas", "DISTINCTCOUNT(vw_gold_vendas_loja_mensal[ID_PDV])", UN, "6 Lojas")
 
 TAB_MEDIDAS = 'DATATABLE("ID", INTEGER, "Tipo", STRING, {{1, "R$ Faturamento"}, {2, "Unidades"}})'

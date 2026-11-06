@@ -25,14 +25,16 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
 # ------------------------------------------------------------------ modelo: medidas novas
 caminho = os.path.join(SM, "tables", "Medidas.tmdl")
 t = open(caminho, encoding="utf-8").read()
-assert "'Pareto cor MP'" not in t, "as medidas da pagina 3 ja foram acrescentadas"
-marca = "\n\tpartition Medidas"
-assert marca in t, "particao da tabela Medidas nao encontrada"
-bloco = ""
-for nome, expr, fmt, pasta in m3.M3:
-    bloco += f"\n\tmeasure '{nome}' = {expr}\n" + (f"\t\tformatString: {fmt}\n" if fmt else "") + f"\t\tdisplayFolder: {pasta}\n"
-t = t.replace(marca, bloco + marca, 1)
-open(caminho, "w", encoding="utf-8", newline="\n").write(t)
+if "'Pareto cor MP'" in t:
+    print("Medidas da pagina 3 ja estao no modelo: nao repito")
+else:
+    marca = "\n\tpartition Medidas"
+    assert marca in t, "particao da tabela Medidas nao encontrada"
+    bloco = ""
+    for nome, expr, fmt, pasta in m3.M3:
+        bloco += f"\n\tmeasure '{nome}' = {expr}\n" + (f"\t\tformatString: {fmt}\n" if fmt else "") + f"\t\tdisplayFolder: {pasta}\n"
+    t = t.replace(marca, bloco + marca, 1)
+    open(caminho, "w", encoding="utf-8", newline="\n").write(t)
 
 # ------------------------------------------------------------------ localiza as paginas
 pages = os.path.join(RP, "definition", "pages")
@@ -75,28 +77,37 @@ for i, (medida, titulo) in enumerate(kpis):
     pv.cartao_bloco(pid, x, 165, 600, 115, medida, titulo, z := z + 1000, fonte=30, casas=0)
 
 # ------------------------------------------------------------------ Pareto 80/20 (esquerda)
+# Pareto = colunas ORDENADAS do maior para o menor + linha do % acumulado. Mostra os 400 maiores produtos (os 80% fecham perto do 280o);
+# colunas azul escuro ate os 80% acumulados e cinza-azulado depois; sem nomes no eixo (o nome aparece ao passar o mouse).
+N_PARETO = 400
 cor_pareto = {"solid": {"color": {"expr": pv.campo_medida("Pareto cor MP")}}}
-pv.container(pid, 40, 295, 910, 640, {"visualType": "lineClusteredColumnComboChart", "query": {"queryState": {
-    "Category": {"projections": [pv.p_coluna(PR, "DS_PRODUTO_LONGO", True)]},
-    "Y": {"projections": [pv.p_medida("Marca Própria")]},
-    "Y2": {"projections": [pv.p_medida("Pareto % acumulado MP")]}}},
-    "objects": {"dataPoint": [{"properties": {"fill": cor_pareto}}]}},
-    z := z + 1000, "Pareto 80/20: 30 maiores produtos da marca própria (linha = % acumulado)",
-    filtros=pv.filtro_ranking("Ranking Produto MP", 30))
+curinga = {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}
+pv.container(pid, 40, 295, 910, 640, {"visualType": "lineClusteredColumnComboChart", "query": {
+    "queryState": {
+        "Category": {"projections": [pv.p_coluna(PR, "DS_PRODUTO_LONGO", True, "Produto")]},
+        "Y": {"projections": [pv.p_medida("Marca Própria")]},
+        "Y2": {"projections": [pv.p_medida("Pareto % acumulado MP")]}},
+    "sortDefinition": pv.ordenar_por("Marca Própria")},
+    "objects": {"dataPoint": [{"properties": {"fill": cor_pareto}, "selector": curinga},
+                              {"properties": {"fill": pv.cor("#B5281C")}, "selector": {"metadata": "Medidas.Pareto % acumulado MP"}}],
+                "categoryAxis": [{"properties": {"show": pv.lit("false")}}],
+                "legend": [{"properties": {"show": pv.lit("false")}}]}},
+    z := z + 1000, f"Pareto 80/20 da marca própria: {N_PARETO} maiores produtos (linha = % acumulado; passe o mouse para ver o produto)",
+    filtros=pv.filtro_topn(PR, "DS_PRODUTO_LONGO", "Marca Própria", N_PARETO))
 pv.fundo_bloco(pid, 40, 945, 910, 60, z := z + 1000)
 pv.cartao_bloco(pid, 48, 945, 894, 60, "Pareto resumo MP", None, z := z + 1000, fonte=15)
-pv.texto(pid, 40, 1015, 910, 50, "Colunas azul escuro: produtos dentro dos 80% acumulados do faturamento da marca própria; azul claro: acima de 80%. "
-         "A linha mostra o percentual acumulado. O resumo acima considera todos os produtos, não só os 30 do gráfico.", 11, z := z + 1000)
+pv.texto(pid, 40, 1015, 910, 50, "Colunas azul escuro: produtos dentro dos 80% acumulados do faturamento da marca própria; cinza: acima de 80%. A linha vermelha é o "
+         "percentual acumulado. O gráfico mostra os 400 maiores produtos; o resumo acima considera todos.", 11, z := z + 1000)
 
 # ------------------------------------------------------------------ matriz produto x rede (direita)
 def cor_expr(medida):
     return {"solid": {"color": {"expr": pv.campo_medida(medida)}}}
 
 
-filtro_matriz = pv.filtro_ranking("Ranking Produto MP", 30)
-col_rede = pv.campo_coluna(FM, "DS_REDE")
+# 30 maiores produtos da marca propria (filtro N primeiros), sem CONCORRENTES e sem rede em branco
+filtro_matriz = pv.filtro_topn(PR, "DS_PRODUTO_LONGO", "Marca Própria", 30)
 filtro_matriz["filters"].append({
-    "name": pv.secrets.token_hex(10), "field": col_rede, "type": "Categorical",
+    "name": pv.secrets.token_hex(10), "field": pv.campo_coluna(FM, "DS_REDE"), "type": "Categorical",
     "filter": {"Version": 2, "From": [{"Name": "v", "Entity": FM, "Type": 0}], "Where": [
         {"Condition": {"Not": {"Expression": {"In": {"Expressions": [
             {"Column": {"Expression": {"SourceRef": {"Source": "v"}}, "Property": "DS_REDE"}}],
@@ -104,13 +115,14 @@ filtro_matriz["filters"].append({
         {"Condition": {"Not": {"Expression": {"Comparison": {"ComparisonKind": 0,
             "Left": {"Column": {"Expression": {"SourceRef": {"Source": "v"}}, "Property": "DS_REDE"}},
             "Right": {"Literal": {"Value": "null"}}}}}}}]}})
-seletor_valor = {"metadata": "Medidas.Vende MP na matriz"}
+seletor_valor = {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadata": "Medidas.Vende MP na matriz"}
 pv.container(pid, 970, 295, 910, 715, {"visualType": "pivotTable", "query": {"queryState": {
-    "Rows": {"projections": [pv.p_coluna(PR, "DS_PRODUTO_LONGO", True)]},
-    "Columns": {"projections": [pv.p_coluna(FM, "DS_REDE", True)]},
+    "Rows": {"projections": [pv.p_coluna(PR, "DS_PRODUTO_LONGO", True, "Produto")]},
+    "Columns": {"projections": [pv.p_coluna(FM, "DS_REDE", True, "Rede")]},
     "Values": {"projections": [pv.p_medida("Vende MP na matriz")]}}},
     "objects": {"values": [{"properties": {"backColor": cor_expr("Vende cor MP"), "fontColor": cor_expr("Vende cor texto MP")},
-                            "selector": seletor_valor}]}},
+                            "selector": seletor_valor}],
+                "subTotals": [{"properties": {"rowSubtotals": pv.lit("false"), "columnSubtotals": pv.lit("false")}}]}},
     z := z + 1000, "Oportunidades: produto x rede (1 = a rede vende, 0 = oportunidade)", filtros=filtro_matriz)
 pv.texto(pid, 970, 1015, 910, 50, "Azul escuro (1): a rede vende o produto no período. Azul claro (0): oportunidade, a rede ainda não vende. "
          "Mostra os 30 maiores produtos da marca própria e as redes da Assifarma (sem Concorrentes).", 11, z := z + 1000)
@@ -125,7 +137,10 @@ for nome in os.listdir(vis1):
     arq = os.path.join(vis1, nome, "visual.json")
     j = json.load(open(arq, encoding="utf-8"))
     v = j.get("visual", {})
-    if v.get("visualType") != "slicer" or "syncGroup" in v:
+    if v.get("visualType") != "slicer":
+        continue
+    if "syncGroup" in v:
+        ligados += 1 if v["syncGroup"]["groupName"] in grupo_por_coluna.values() else 0
         continue
     col = v["query"]["queryState"]["Values"]["projections"][0]["field"]["Column"]["Property"]
     if col in grupo_por_coluna:

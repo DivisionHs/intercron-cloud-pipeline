@@ -220,7 +220,7 @@ table Medidas
 		lineageTag: 2a69b07f-60c5-401f-a40e-751510aeff96
 
 	measure Lojas = DISTINCTCOUNT(vw_gold_vendas_loja_mensal[ID_PDV])
-		formatString: 0
+		formatString: #,0
 		displayFolder: 6 Lojas
 		lineageTag: da3c9c35-40ca-47b0-9fbe-dab8686b6dab
 
