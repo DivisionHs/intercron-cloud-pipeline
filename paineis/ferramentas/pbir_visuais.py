@@ -94,9 +94,9 @@ def cartao(pagina, x, y, w, h, medida, titulo, z, grande=False):
         p_medida(medida)]}}}, "objects": obj}, z, titulo)
 
 
-def cartao_bloco(pagina, x, y, w, h, medida, titulo, z, fonte=28, transparente=True):
-    """Valor principal do bloco (titulo no topo, numero grande), sem fundo proprio."""
-    obj = {"labels": [{"properties": {"fontSize": lit(f"{fonte}D"), "labelDisplayUnits": lit("0D"), "labelPrecision": lit("2D")}}],
+def cartao_bloco(pagina, x, y, w, h, medida, titulo, z, fonte=28, transparente=True, casas=2):
+    """Valor principal do bloco (titulo no topo, numero grande), sem fundo proprio. 'casas' = casas decimais do numero (0 para contagens)."""
+    obj = {"labels": [{"properties": {"fontSize": lit(f"{fonte}D"), "labelDisplayUnits": lit("0D"), "labelPrecision": lit(f"{casas}D")}}],
            "categoryLabels": [{"properties": {"show": lit("false")}}]}
     return container(pagina, x, y, w, h, {"visualType": "card", "query": {"queryState": {"Values": {"projections": [
         p_medida(medida)]}}}, "objects": obj}, z, titulo, transparente=transparente)

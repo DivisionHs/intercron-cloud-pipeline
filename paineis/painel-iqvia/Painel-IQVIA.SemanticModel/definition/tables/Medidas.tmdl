@@ -384,6 +384,26 @@ table Medidas
 		displayFolder: 7 Wireframe: visão geral
 		lineageTag: 0ec729cb-b0f6-464f-8e31-f73f79834139
 
+	measure 'Pareto cor MP' = VAR total = CALCULATE([Marca Própria], REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])) VAR antes = [Pareto % acumulado MP] - DIVIDE([Marca Própria], total) RETURN IF(ISBLANK([Pareto % acumulado MP]), BLANK(), IF(antes < 0.8, "#1F3A5F", "#A9B8CF"))
+		displayFolder: 13 Página 3: cores
+
+	measure 'Vende MP na matriz' = IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[DS_PRODUTO_LONGO]), IF([Marca Própria] > 0, 1, 0))
+		formatString: 0
+		displayFolder: 13 Página 3: cores
+
+	measure 'Vende cor MP' = IF(ISBLANK([Vende MP na matriz]), BLANK(), IF([Vende MP na matriz] = 1, "#1F3A5F", "#E3E9F2"))
+		displayFolder: 13 Página 3: cores
+
+	measure 'Vende cor texto MP' = IF(ISBLANK([Vende MP na matriz]), BLANK(), IF([Vende MP na matriz] = 1, "#FFFFFF", "#5B6B82"))
+		displayFolder: 13 Página 3: cores
+
+	measure 'Produtos até 80% da MP' = VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR total = SUMX(t, [v]) VAR comAcum = ADDCOLUMNS(t, "@acum", VAR x = [v] RETURN DIVIDE(SUMX(FILTER(t, [v] >= x), [v]), total), "@parte", DIVIDE([v], total)) VAR n80 = COUNTROWS(FILTER(comAcum, [@acum] - [@parte] < 0.8)) VAR nTot = COUNTROWS(t) RETURN IF(nTot = 0, BLANK(), n80)
+		formatString: 0
+		displayFolder: 13 Página 3: cores
+
+	measure 'Pareto resumo MP' = VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR total = SUMX(t, [v]) VAR comAcum = ADDCOLUMNS(t, "@acum", VAR x = [v] RETURN DIVIDE(SUMX(FILTER(t, [v] >= x), [v]), total), "@parte", DIVIDE([v], total)) VAR n80 = COUNTROWS(FILTER(comAcum, [@acum] - [@parte] < 0.8)) VAR nTot = COUNTROWS(t) RETURN IF(nTot = 0, BLANK(), FORMAT(n80, "#,0") & " de " & FORMAT(nTot, "#,0") & " produtos (" & FORMAT(DIVIDE(n80, nTot), "0%") & ") somam 80% da marca própria")
+		displayFolder: 13 Página 3: cores
+
 	partition Medidas = m
 		mode: import
 		source =

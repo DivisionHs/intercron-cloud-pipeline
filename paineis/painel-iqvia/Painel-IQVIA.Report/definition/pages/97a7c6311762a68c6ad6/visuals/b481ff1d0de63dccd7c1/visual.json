@@ -97,6 +97,11 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "F_MarcaExclusiva",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
   }
 }

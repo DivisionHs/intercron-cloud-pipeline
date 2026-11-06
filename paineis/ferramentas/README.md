@@ -11,3 +11,13 @@ Primeira versão (04/11/2026), feitas no painel IQVIA. Cada script tem uma funç
 | `validar_tmdl_no_servico.py` | Cria um modelo temporário só com a definição no workspace, confere que o serviço aceita e apaga |
 
 Definição do modelo publicado: `GET /v1/workspaces/{id}/semanticModels/{id}/getDefinition?format=TMDL` e `reports/{id}/getDefinition` na API do Fabric (token do `az`, recurso `https://api.fabric.microsoft.com`). Os caminhos dos scripts apontam para a pasta de trabalho da sessão; ajustar `AQUI`, `DEF` e `RAIZ` ao reutilizar.
+
+## Página 3 (06/11/2026)
+
+| Arquivo | Função |
+|---|---|
+| `medidas_pagina3.py` | Medidas de cor do Pareto e da matriz e o resumo do Pareto (6 medidas) |
+| `testar_pagina3.py` | Testa essas medidas por DAX (setembro/26), inclusive a matriz no contexto real (`SUMMARIZECOLUMNS`) |
+| `refazer_pagina3.py` | Refaz a página 3 no layout do wireframe, acrescenta as medidas ao TMDL e liga os 8 filtros entre as páginas 1 e 3 |
+
+Observação: `pbir_visuais.cartao_bloco` ganhou o parâmetro `casas` (casas decimais; 0 para contagens). Para checar uma medida de texto ou de cor, testar por DAX antes de gravar no TMDL. Em Git Bash, o `az` precisa de `MSYS_NO_PATHCONV=1` quando o argumento começa com `/`.
