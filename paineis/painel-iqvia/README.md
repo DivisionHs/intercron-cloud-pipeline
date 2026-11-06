@@ -92,3 +92,11 @@ Problemas vistos no print do Davi: colunas do Pareto em ordem alfabética (linha
 - **"Lojas"** passou a formato `#,0` (1.255).
 - **Só o trecho da cor de célula da matriz não tem exemplo em relatório real** (os relatórios do workspace não têm). Se não aparecer no Desktop, aplicar uma vez "Cor de fundo, valor do campo" na matriz e ler o arquivo salvo.
 - Validação: esquema e serviço (TMDL com 84 medidas) sem erro novo. Não conferido visualmente.
+
+## Página 3, terceira versão (06/11/2026, tarde): Pareto por faixas e matriz ajustada
+
+Print do Davi após a v2: as **cores da matriz funcionaram** (escuro = vende, claro = oportunidade) e o Pareto ficou ordenado, mas havia rolagem horizontal (só ~35 das 400 colunas visíveis, linha de acumulado parada em 35%) e a matriz cortava as redes à direita.
+- **Pareto por faixas de 5% dos produtos** (nova tabela `Tab_Faixas`, 20 linhas, ordenada por `Faixa`): cada coluna = % do faturamento da marca própria daquela faixa (produtos ordenados do maior para o menor), linha vermelha = % acumulado, azul escuro até fechar 80% e cinza depois. Sem rolagem. Setembro/26: faixa 1 = 42,2%, acumulado 60,1% / 70,8% / 77,8% / **83,0% na faixa 5**; as 20 faixas somam 100%. Medidas `Faixa MP % do total`, `Faixa MP % acumulado`, `Faixa MP cor` (a base é sempre em R$, por isso as colunas são percentuais e não mudam com o seletor R$/unidades). Medidas antigas `Pareto cor MP` e `Pareto % acumulado MP` ficam no modelo, sem uso na página.
+- **Matriz:** 20 maiores produtos (antes 30, para caber sem rolagem vertical), `columnWidth` (produto 250, valores 52) e a matriz ganhou largura (Pareto 850, matriz 970). Formato de `columnWidth` copiado de relatórios reais.
+- **Descoberta:** o eixo categórico do Power BI impõe largura mínima por coluna (`preferredCategoryWidth`), então 400 colunas sempre rolam.
+- Total: 87 medidas. Validado por DAX (soma 100%), esquema (nada novo com erro) e serviço (TMDL aceito). **Não conferido visualmente.** Primeira abertura: a tabela calculada nova pode pedir atualização.

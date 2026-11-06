@@ -404,6 +404,17 @@ table Medidas
 	measure 'Pareto resumo MP' = VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR total = SUMX(t, [v]) VAR comAcum = ADDCOLUMNS(t, "@acum", VAR x = [v] RETURN DIVIDE(SUMX(FILTER(t, [v] >= x), [v]), total), "@parte", DIVIDE([v], total)) VAR n80 = COUNTROWS(FILTER(comAcum, [@acum] - [@parte] < 0.8)) VAR nTot = COUNTROWS(t) RETURN IF(nTot = 0, BLANK(), FORMAT(n80, "#,0") & " de " & FORMAT(nTot, "#,0") & " produtos (" & FORMAT(DIVIDE(n80, nTot), "0%") & ") somam 80% da marca própria")
 		displayFolder: 13 Página 3: cores
 
+	measure 'Faixa MP % do total' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), DIVIDE(SUMX(FILTER(r, [@rk] > (faixa - 1) * n / 20 && [@rk] <= faixa * n / 20), [v]), total))
+		formatString: 0.0%
+		displayFolder: 13 Página 3: cores
+
+	measure 'Faixa MP % acumulado' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), DIVIDE(SUMX(FILTER(r, [@rk] <= faixa * n / 20), [v]), total))
+		formatString: 0.0%
+		displayFolder: 13 Página 3: cores
+
+	measure 'Faixa MP cor' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) VAR antes = DIVIDE(SUMX(FILTER(r, [@rk] <= (faixa - 1) * n / 20), [v]), total) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), IF(antes < 0.8, "#1F3A5F", "#A9B8CF"))
+		displayFolder: 13 Página 3: cores
+
 	partition Medidas = m
 		mode: import
 		source =

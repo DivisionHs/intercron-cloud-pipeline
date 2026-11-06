@@ -9,7 +9,8 @@ import medidas_pagina3 as m3
 import medidas_wireframe as mw
 from dax import rodar
 
-define = ("DEFINE\n  TABLE Tab_Medidas = " + mp.TAB_MEDIDAS + "\n  TABLE Tab_Comparativo = " + mw.TAB_COMPARATIVO + "\n")
+define = ("DEFINE\n  TABLE Tab_Medidas = " + mp.TAB_MEDIDAS + "\n  TABLE Tab_Comparativo = " + mw.TAB_COMPARATIVO
+          + "\n  TABLE Tab_Faixas = " + m3.TAB_FAIXAS + "\n")
 for nome, expr, fmt, pasta in mp.M + mw.W + m3.M3:
     define += f"  MEASURE {mp.F}[{nome}] = {expr}\n"
 
@@ -18,6 +19,9 @@ F = "vw_gold_vendas_mensal"
 D = "vw_gold_dim_periodo"
 SET = f"{D}[ID_PERIODO] = 202609"
 consultas = [
+    ("Pareto por faixas de 5%: % do total, acumulado e cor (soma dos % deve dar 100%)",
+     f"EVALUATE CALCULATETABLE(ADDCOLUMNS(VALUES(Tab_Faixas[Faixa]), \"pct\", [Faixa MP % do total], \"acum\", [Faixa MP % acumulado], \"cor\", [Faixa MP cor]), {SET}) ORDER BY [Faixa]"),
+    ("Soma dos % das 20 faixas", f"EVALUATE CALCULATETABLE(ROW(\"soma\", SUMX(VALUES(Tab_Faixas[Faixa]), [Faixa MP % do total])), {SET})"),
     ("Pareto: 30 maiores produtos MP, acumulado e cor (destacados = escuro)",
      f"EVALUATE CALCULATETABLE(TOPN(30, ADDCOLUMNS(VALUES({P}[DS_PRODUTO_LONGO]), \"mp\", [Marca Própria], \"rk\", [Ranking Produto MP], \"acum\", [Pareto % acumulado MP], \"cor\", [Pareto cor MP]), [mp], DESC), {SET}) ORDER BY [rk]"),
     ("Quantos dos 30 estao destacados (acum antes < 80%)",

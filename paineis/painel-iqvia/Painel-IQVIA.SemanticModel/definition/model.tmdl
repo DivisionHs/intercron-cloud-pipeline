@@ -21,6 +21,7 @@ ref table Tab_Medidas
 ref table vw_gold_vendas_loja_mensal
 ref table vw_gold_dim_geografia
 ref table Tab_Comparativo
+ref table Tab_Faixas
 
 ref cultureInfo pt-BR
 

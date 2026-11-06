@@ -36,3 +36,20 @@ add("Produtos até 80% da MP", _N80 + "RETURN IF(nTot = 0, BLANK(), n80)", "0", 
 add("Pareto resumo MP",
     _N80 + "RETURN IF(nTot = 0, BLANK(), FORMAT(n80, \"#,0\") & \" de \" & FORMAT(nTot, \"#,0\") & \" produtos (\" & FORMAT(DIVIDE(n80, nTot), \"0%\") & \") somam 80% da marca própria\")",
     "", PASTA)
+
+# ---- Pareto por faixas de 5% dos produtos (20 colunas, sem rolagem): produtos da marca propria ordenados do maior para o menor,
+# cada faixa mostra quanto pesa no faturamento e o acumulado. A base (TAB_MP) e sempre em R$, entao as medidas sao percentuais.
+FAIXAS = [(i, f"{(i - 1) * 5} a {i * 5}%") for i in range(1, 21)]
+TAB_FAIXAS = 'DATATABLE("Faixa", INTEGER, "Faixa de produtos", STRING, {' + ", ".join('{%d, "%s"}' % (i, r) for i, r in FAIXAS) + '})'
+_FX = (f"VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER({TAB_MP}, [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) "
+       f"VAR r = ADDCOLUMNS(t, \"@rk\", RANKX(t, [v], , DESC, SKIP)) ")
+add("Faixa MP % do total",
+    _FX + "RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), DIVIDE(SUMX(FILTER(r, [@rk] > (faixa - 1) * n / 20 && [@rk] <= faixa * n / 20), [v]), total))",
+    "0.0%", PASTA)
+add("Faixa MP % acumulado",
+    _FX + "RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), DIVIDE(SUMX(FILTER(r, [@rk] <= faixa * n / 20), [v]), total))",
+    "0.0%", PASTA)
+add("Faixa MP cor",
+    _FX + f"VAR antes = DIVIDE(SUMX(FILTER(r, [@rk] <= (faixa - 1) * n / 20), [v]), total) "
+    f"RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), IF(antes < 0.8, \"{ESCURO}\", \"{CLARO}\"))",
+    "", PASTA)
