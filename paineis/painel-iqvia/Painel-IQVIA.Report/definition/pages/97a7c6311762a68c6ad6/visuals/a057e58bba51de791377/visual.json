@@ -50,6 +50,40 @@
               "nativeQueryRef": "Crescimento vs ano anterior"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Dica valor período"
+                }
+              },
+              "queryRef": "Medidas.Dica valor período",
+              "nativeQueryRef": "Dica valor período",
+              "displayName": "Neste período"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Dica valor ano anterior"
+                }
+              },
+              "queryRef": "Medidas.Dica valor ano anterior",
+              "nativeQueryRef": "Dica valor ano anterior",
+              "displayName": "No mesmo período do ano anterior"
+            }
+          ]
         }
       }
     },
@@ -134,7 +168,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "20D"
                 }
               }
             }
@@ -160,7 +194,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },

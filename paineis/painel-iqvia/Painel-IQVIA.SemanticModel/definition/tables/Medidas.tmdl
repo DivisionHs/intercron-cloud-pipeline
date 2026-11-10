@@ -433,6 +433,21 @@ table Medidas
 		displayFolder: 14 Página 1: crescimento
 		lineageTag: 996eb60f-199f-4227-bd5b-e4f9ff9eef0e
 
+	measure 'Dica valor período' = VAR g = SELECTEDVALUE(Tab_Comparativo[Item]) VAR v = SWITCH(g, "Mercado", [Mercado], "Rede Assifarma", [Rede Assifarma], "Marca Própria", [Marca Própria]) RETURN IF(ISBLANK(v), BLANK(), IF(SELECTEDVALUE(Tab_Medidas[Tipo]) = "Unidades", "", "R$ ") & IF(ABS(v) >= 1000000000, FORMAT(v / 1000000000, "#,0.00") & " Bi", IF(ABS(v) >= 1000000, FORMAT(v / 1000000, "#,0.00") & " Mi", FORMAT(v, "#,0"))))
+		displayFolder: 14 Página 1: crescimento
+
+	measure 'Dica valor ano anterior' = VAR g = SELECTEDVALUE(Tab_Comparativo[Item]) VAR v = SWITCH(g, "Mercado", [Mercado Ano Ant], "Rede Assifarma", [Rede Assifarma Ano Ant], "Marca Própria", [Marca Própria Ano Ant]) RETURN IF(ISBLANK(v), BLANK(), IF(SELECTEDVALUE(Tab_Medidas[Tipo]) = "Unidades", "", "R$ ") & IF(ABS(v) >= 1000000000, FORMAT(v / 1000000000, "#,0.00") & " Bi", IF(ABS(v) >= 1000000, FORMAT(v / 1000000, "#,0.00") & " Mi", FORMAT(v, "#,0"))))
+		displayFolder: 14 Página 1: crescimento
+
+	measure 'Dica faixa produtos' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), FORMAT(COUNTROWS(FILTER(r, [@rk] > (faixa - 1) * n / 20 && [@rk] <= faixa * n / 20)), "#,0") & " produtos nesta faixa")
+		displayFolder: 13 Página 3: cores
+
+	measure 'Dica faixa faturamento' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) VAR rs = SUMX(FILTER(r, [@rk] > (faixa - 1) * n / 20 && [@rk] <= faixa * n / 20), [v]) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), "R$ " & IF(ABS(rs) >= 1000000000, FORMAT(rs / 1000000000, "#,0.00") & " Bi", IF(ABS(rs) >= 1000000, FORMAT(rs / 1000000, "#,0.00") & " Mi", FORMAT(rs, "#,0"))))
+		displayFolder: 13 Página 3: cores
+
+	measure 'Dica célula matriz' = IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[DS_PRODUTO_LONGO]), IF([Marca Própria] > 0, IF(SELECTEDVALUE(Tab_Medidas[Tipo]) = "Unidades", "", "R$ ") & IF(ABS([Marca Própria]) >= 1000000000, FORMAT([Marca Própria] / 1000000000, "#,0.00") & " Bi", IF(ABS([Marca Própria]) >= 1000000, FORMAT([Marca Própria] / 1000000, "#,0.00") & " Mi", FORMAT([Marca Própria], "#,0"))), "Oportunidade: a rede ainda não vende"))
+		displayFolder: 13 Página 3: cores
+
 	partition Medidas = m
 		mode: import
 		source =

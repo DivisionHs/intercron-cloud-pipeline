@@ -47,15 +47,24 @@ curinga = {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}
 j["visual"]["visualType"] = "clusteredColumnChart"
 j["visual"]["query"] = {"queryState": {
     "Category": {"projections": [pv.p_coluna("Tab_Comparativo", "Item", True, "Grupo")]},
-    "Y": {"projections": [pv.p_medida("Crescimento vs ano anterior")]}}}
+    "Y": {"projections": [pv.p_medida("Crescimento vs ano anterior")]},
+    "Tooltips": {"projections": [pv.proj(pv.campo_medida("Dica valor período"), "Medidas", "Dica valor período", False, "Neste período"),
+                                 pv.proj(pv.campo_medida("Dica valor ano anterior"), "Medidas", "Dica valor ano anterior", False, "No mesmo período do ano anterior")]}}}
 j["visual"]["objects"] = {
     "dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": pv.campo_medida("Crescimento cor")}}}}, "selector": curinga}],
-    "labels": [{"properties": {"show": pv.lit("true"), "fontSize": pv.lit("14D")}}],
+    "labels": [{"properties": {"show": pv.lit("true"), "fontSize": pv.lit("20D")}}],
     "legend": [{"properties": {"show": pv.lit("false")}}],
-    "categoryAxis": [{"properties": {"fontSize": pv.lit("12D"), "showAxisTitle": pv.lit("false")}}],
+    "categoryAxis": [{"properties": {"fontSize": pv.lit("14D"), "showAxisTitle": pv.lit("false")}}],
     "valueAxis": [{"properties": {"show": pv.lit("false"), "showAxisTitle": pv.lit("false")}}]}
 j["visual"]["visualContainerObjects"]["title"] = [{"properties": {
     "show": pv.lit("true"),
     "text": pv.lit("'Quem cresceu mais que o mercado? Crescimento contra o mesmo período do ano anterior (verde: igual ou acima do mercado; vermelho: abaixo)'")}}]
 pv.gravar_json(arq, j)
 print("Grafico trocado:", alvo[0], "| posicao mantida:", j["position"])
+
+# linha "como ler" visivel sob o titulo (so cria se ainda nao existir)
+FRASE = "Passe o mouse sobre as colunas do gráfico de crescimento para ver os valores em R$ de cada grupo."
+ja = [n for n in os.listdir(vis) if FRASE in open(os.path.join(vis, n, "visual.json"), encoding="utf-8").read()]
+if not ja:
+    pv.texto(pid1, 40, 56, 760, 28, FRASE, 12, 60000)
+    print("Linha 'como ler' criada na pagina 1")

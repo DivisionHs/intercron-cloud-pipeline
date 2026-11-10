@@ -76,6 +76,7 @@ FILTROS8 = [(FM, "DS_REDE", "Rede", "F_Rede"), (PR, "CATEGORIA", "Categoria", "F
 # ------------------------------------------------------------------ cabecalho e filtros
 z = 0
 pv.texto(pid, 40, 10, 760, 70, "3. Produtos e oportunidades", 26, z := z + 1000, True)
+pv.texto(pid, 40, 56, 760, 28, "Passe o mouse sobre uma coluna do Pareto ou sobre uma célula da matriz para ver os valores.", 12, z := z + 1000)
 pv.segmentador(pid, 820, 10, 200, 70, DP, "DS_YTD", "Acumulado do ano", z := z + 1000, unico=True, sync="YTD")
 pv.segmentador(pid, 1040, 10, 200, 70, DP, "DS_MES_ANO", "Mês", z := z + 1000, unico=True, padrao="Set/26", sync="Mes")
 pv.segmentador(pid, 1260, 10, 200, 70, DP, "DS_MAT", "12 meses móveis", z := z + 1000, unico=True, sync="MAT")
@@ -96,12 +97,13 @@ for i, (medida, titulo) in enumerate(kpis):
     pv.cartao_bloco(pid, x, 165, 600, 115, medida, titulo, z := z + 1000, fonte=30, casas=0)
 
 # ------------------------------------------------------------------ Pareto 80/20 (esquerda): 20 faixas de 5% dos produtos
-L_PARETO = 700                      # largura do Pareto; a matriz ocupa o resto
+L_PARETO = 620                      # largura do Pareto; a matriz ocupa o resto
 curinga = {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}
 pv.container(pid, 40, 295, L_PARETO, 640, {"visualType": "lineClusteredColumnComboChart", "query": {"queryState": {
     "Category": {"projections": [pv.p_coluna("Tab_Faixas", "Faixa de produtos", True)]},
     "Y": {"projections": [pv.p_medida("Faixa MP % do total")]},
-    "Y2": {"projections": [pv.p_medida("Faixa MP % acumulado")]}}},
+    "Y2": {"projections": [pv.p_medida("Faixa MP % acumulado")]},
+    "Tooltips": {"projections": [pv.p_medida("Dica faixa produtos"), pv.p_medida("Dica faixa faturamento")]}}},
     "objects": {"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": pv.campo_medida("Faixa MP cor")}}}}, "selector": curinga},
                               {"properties": {"fill": pv.cor("#B5281C")}, "selector": {"metadata": "Medidas.Faixa MP % acumulado"}}],
                 "categoryAxis": [{"properties": {"fontSize": pv.lit("8D"), "showAxisTitle": pv.lit("false")}}],
@@ -139,15 +141,16 @@ seletor_valor = {"data": [{"dataViewWildcard": {"matchingOption": 1}}], "metadat
 pv.container(pid, X_MATRIZ, 295, L_MATRIZ, 715, {"visualType": "pivotTable", "query": {"queryState": {
     "Rows": {"projections": [pv.p_coluna(PR, "DS_PRODUTO_LONGO", True, "Produto")]},
     "Columns": {"projections": [pv.p_coluna(FM, "DS_REDE", True, "Rede")]},
-    "Values": {"projections": [pv.p_medida("Vende MP na matriz")]}}},
+    "Values": {"projections": [pv.p_medida("Vende MP na matriz")]},
+    "Tooltips": {"projections": [pv.p_medida("Dica célula matriz")]}}},
     "objects": {"values": [{"properties": {"fontSize": pv.lit("8D")}}, {"properties": {"backColor": cor_expr("Vende cor MP"), "fontColor": cor_expr("Vende cor texto MP")},
                             "selector": seletor_valor}],
                 "subTotals": [{"properties": {"rowSubtotals": pv.lit("false"), "columnSubtotals": pv.lit("false")}}],
                 "rowHeaders": [{"properties": {"fontSize": pv.lit("8D")}}],
                 "columnHeaders": [{"properties": {"fontSize": pv.lit("8D")}}],
                 "grid": [{"properties": {"rowPadding": pv.lit("1D")}}],
-                "columnWidth": [{"properties": {"value": pv.lit("340D")}, "selector": {"metadata": "vw_gold_dim_produto.DS_PRODUTO_LONGO"}},
-                                {"properties": {"value": pv.lit("58D")}, "selector": {"metadata": "Medidas.Vende MP na matriz"}}]}},
+                "columnWidth": [{"properties": {"value": pv.lit("280D")}, "selector": {"metadata": "vw_gold_dim_produto.DS_PRODUTO_LONGO"}},
+                                {"properties": {"value": pv.lit("76D")}, "selector": {"metadata": "Medidas.Vende MP na matriz"}}]}},
     z := z + 1000, f"Oportunidades: {N_MATRIZ} maiores produtos da marca própria x rede (1 = a rede vende, 0 = oportunidade)", filtros=filtro_matriz)
 pv.texto(pid, X_MATRIZ, 1015, L_MATRIZ, 50, f"Azul escuro (1): a rede vende o produto no período. Azul claro (0): oportunidade, a rede ainda não vende. "
          f"Mostra os {N_MATRIZ} maiores produtos da marca própria e as redes da Assifarma (sem Concorrentes).", 11, z := z + 1000)

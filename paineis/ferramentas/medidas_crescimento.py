@@ -17,3 +17,21 @@ add("Crescimento vs ano anterior",
 add("Crescimento cor",
     f'VAR grupo = SELECTEDVALUE(Tab_Comparativo[Item]) VAR v = [Crescimento vs ano anterior] VAR m = [Mercado % Var Ano Ant] '
     f'RETURN IF(ISBLANK(v), "{CINZA}", IF(grupo = "Mercado", "{MERCADO_COR}", IF(v >= m, "{VERDE}", "{VERMELHO}")))', "")
+
+
+# ---- dicas de ferramenta (texto pronto: abreviado em Mi/Bi, com R$ quando o seletor esta em faturamento)
+PREFIXO = 'IF(SELECTEDVALUE(Tab_Medidas[Tipo]) = "Unidades", "", "R$ ")'
+
+
+def abrev(v):
+    return (f'IF(ABS({v}) >= 1000000000, FORMAT({v} / 1000000000, "#,0.00") & " Bi", '
+            f'IF(ABS({v}) >= 1000000, FORMAT({v} / 1000000, "#,0.00") & " Mi", FORMAT({v}, "#,0")))')
+
+
+_GRUPO = 'VAR g = SELECTEDVALUE(Tab_Comparativo[Item]) '
+add("Dica valor período",
+    _GRUPO + 'VAR v = SWITCH(g, "Mercado", [Mercado], "Rede Assifarma", [Rede Assifarma], "Marca Própria", [Marca Própria]) '
+    f'RETURN IF(ISBLANK(v), BLANK(), {PREFIXO} & {abrev("v")})', "")
+add("Dica valor ano anterior",
+    _GRUPO + 'VAR v = SWITCH(g, "Mercado", [Mercado Ano Ant], "Rede Assifarma", [Rede Assifarma Ano Ant], "Marca Própria", [Marca Própria Ano Ant]) '
+    f'RETURN IF(ISBLANK(v), BLANK(), {PREFIXO} & {abrev("v")})', "")

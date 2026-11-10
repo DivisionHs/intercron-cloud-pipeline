@@ -21,6 +21,10 @@ SET = f"{D}[ID_PERIODO] = 202609"
 consultas = [
     ("Pareto por faixas de 5%: % do total, acumulado e cor (soma dos % deve dar 100%)",
      f"EVALUATE CALCULATETABLE(ADDCOLUMNS(VALUES(Tab_Faixas[Faixa]), \"pct\", [Faixa MP % do total], \"acum\", [Faixa MP % acumulado], \"cor\", [Faixa MP cor]), {SET}) ORDER BY [Faixa]"),
+    ("Dicas do Pareto (3 primeiras faixas)",
+     f"EVALUATE CALCULATETABLE(TOPN(3, ADDCOLUMNS(VALUES(Tab_Faixas[Faixa]), \"produtos\", [Dica faixa produtos], \"rs\", [Dica faixa faturamento]), [Faixa], ASC), {SET}) ORDER BY [Faixa]"),
+    ("Dica da celula da matriz (2 produtos x 3 redes)",
+     f"EVALUATE SUMMARIZECOLUMNS({P}[DS_PRODUTO_LONGO], {F}[DS_REDE], TOPN(2, FILTER(VALUES({P}[DS_PRODUTO_LONGO]), [Marca Própria] > 0), [Marca Própria], DESC), TOPN(3, FILTER(VALUES({F}[DS_REDE]), {F}[DS_REDE] <> \"CONCORRENTES\" && NOT ISBLANK({F}[DS_REDE])), {F}[DS_REDE], ASC), FILTER(VALUES({D}[ID_PERIODO]), {D}[ID_PERIODO] = 202609), \"dica\", [Dica célula matriz]) ORDER BY [DS_PRODUTO_LONGO], [DS_REDE]"),
     ("Soma dos % das 20 faixas", f"EVALUATE CALCULATETABLE(ROW(\"soma\", SUMX(VALUES(Tab_Faixas[Faixa]), [Faixa MP % do total])), {SET})"),
     ("Pareto: 30 maiores produtos MP, acumulado e cor (destacados = escuro)",
      f"EVALUATE CALCULATETABLE(TOPN(30, ADDCOLUMNS(VALUES({P}[DS_PRODUTO_LONGO]), \"mp\", [Marca Própria], \"rk\", [Ranking Produto MP], \"acum\", [Pareto % acumulado MP], \"cor\", [Pareto cor MP]), [mp], DESC), {SET}) ORDER BY [rk]"),

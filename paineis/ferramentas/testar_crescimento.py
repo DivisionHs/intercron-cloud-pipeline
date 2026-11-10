@@ -13,3 +13,8 @@ for titulo, filtro in [("Mes set/26 (esperado +6,83% / +10,80% / +11,00%)", f"{D
     print("---", titulo)
     if rows is None: print("ERRO:", str(err)[:900]); continue
     for r in rows: print("  " + " | ".join(f"{k.split('[')[-1].rstrip(']')}={round(v, 4) if isinstance(v, float) else v}" for k, v in r.items()))
+rows, err = rodar(define + f"EVALUATE CALCULATETABLE(ADDCOLUMNS(VALUES(Tab_Comparativo[Item]), \"atual\", [Dica valor período], \"anterior\", [Dica valor ano anterior]), {D}[ID_PERIODO] = 202609) ORDER BY [Item]", 10)
+print("--- Dicas do grafico (set/26)")
+if rows is None: print("ERRO:", str(err)[:900])
+else:
+    for r in rows: print("  " + " | ".join(f"{k.split('[')[-1].rstrip(']')}={v}" for k, v in r.items()))

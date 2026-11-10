@@ -53,3 +53,15 @@ add("Faixa MP cor",
     _FX + f"VAR antes = DIVIDE(SUMX(FILTER(r, [@rk] <= (faixa - 1) * n / 20), [v]), total) "
     f"RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), IF(antes < 0.8, \"{ESCURO}\", \"{CLARO}\"))",
     "", PASTA)
+
+
+# ---- dicas de ferramenta da pagina 3 (texto pronto)
+from medidas_crescimento import PREFIXO, abrev
+_BANDA = "FILTER(r, [@rk] > (faixa - 1) * n / 20 && [@rk] <= faixa * n / 20)"
+add("Dica faixa produtos",
+    _FX + f"RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), FORMAT(COUNTROWS({_BANDA}), \"#,0\") & \" produtos nesta faixa\")", "", PASTA)
+add("Dica faixa faturamento",
+    _FX + f"VAR rs = SUMX({_BANDA}, [v]) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), \"R$ \" & {abrev('rs')})", "", PASTA)
+add("Dica célula matriz",
+    "IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[DS_PRODUTO_LONGO]), "
+    f"IF([Marca Própria] > 0, {PREFIXO} & {abrev('[Marca Própria]')}, \"Oportunidade: a rede ainda não vende\"))", "", PASTA)
