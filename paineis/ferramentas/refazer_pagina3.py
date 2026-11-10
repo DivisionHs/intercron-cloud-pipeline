@@ -96,7 +96,7 @@ for i, (medida, titulo) in enumerate(kpis):
     pv.cartao_bloco(pid, x, 165, 600, 115, medida, titulo, z := z + 1000, fonte=30, casas=0)
 
 # ------------------------------------------------------------------ Pareto 80/20 (esquerda): 20 faixas de 5% dos produtos
-L_PARETO = 850                      # largura do Pareto; a matriz ocupa o resto
+L_PARETO = 700                      # largura do Pareto; a matriz ocupa o resto
 curinga = {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}
 pv.container(pid, 40, 295, L_PARETO, 640, {"visualType": "lineClusteredColumnComboChart", "query": {"queryState": {
     "Category": {"projections": [pv.p_coluna("Tab_Faixas", "Faixa de produtos", True)]},
@@ -105,6 +105,7 @@ pv.container(pid, 40, 295, L_PARETO, 640, {"visualType": "lineClusteredColumnCom
     "objects": {"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": pv.campo_medida("Faixa MP cor")}}}}, "selector": curinga},
                               {"properties": {"fill": pv.cor("#B5281C")}, "selector": {"metadata": "Medidas.Faixa MP % acumulado"}}],
                 "categoryAxis": [{"properties": {"fontSize": pv.lit("8D"), "showAxisTitle": pv.lit("false")}}],
+                "valueAxis": [{"properties": {"secStart": pv.lit("0D"), "secEnd": pv.lit("1D"), "showAxisTitle": pv.lit("false")}}],
                 "legend": [{"properties": {"show": pv.lit("false")}}],
                 "labels": [{"properties": {"show": pv.lit("true"), "fontSize": pv.lit("8D")}}]}},
     z := z + 1000, "Pareto 80/20: faixas de 5% dos produtos da marca própria, do maior para o menor (colunas = % do faturamento; linha = % acumulado)")
@@ -139,11 +140,14 @@ pv.container(pid, X_MATRIZ, 295, L_MATRIZ, 715, {"visualType": "pivotTable", "qu
     "Rows": {"projections": [pv.p_coluna(PR, "DS_PRODUTO_LONGO", True, "Produto")]},
     "Columns": {"projections": [pv.p_coluna(FM, "DS_REDE", True, "Rede")]},
     "Values": {"projections": [pv.p_medida("Vende MP na matriz")]}}},
-    "objects": {"values": [{"properties": {"backColor": cor_expr("Vende cor MP"), "fontColor": cor_expr("Vende cor texto MP")},
+    "objects": {"values": [{"properties": {"fontSize": pv.lit("8D")}}, {"properties": {"backColor": cor_expr("Vende cor MP"), "fontColor": cor_expr("Vende cor texto MP")},
                             "selector": seletor_valor}],
                 "subTotals": [{"properties": {"rowSubtotals": pv.lit("false"), "columnSubtotals": pv.lit("false")}}],
-                "columnWidth": [{"properties": {"value": pv.lit("250D")}, "selector": {"metadata": "vw_gold_dim_produto.DS_PRODUTO_LONGO"}},
-                                {"properties": {"value": pv.lit("52D")}, "selector": {"metadata": "Medidas.Vende MP na matriz"}}]}},
+                "rowHeaders": [{"properties": {"fontSize": pv.lit("8D")}}],
+                "columnHeaders": [{"properties": {"fontSize": pv.lit("8D")}}],
+                "grid": [{"properties": {"rowPadding": pv.lit("1D")}}],
+                "columnWidth": [{"properties": {"value": pv.lit("340D")}, "selector": {"metadata": "vw_gold_dim_produto.DS_PRODUTO_LONGO"}},
+                                {"properties": {"value": pv.lit("58D")}, "selector": {"metadata": "Medidas.Vende MP na matriz"}}]}},
     z := z + 1000, f"Oportunidades: {N_MATRIZ} maiores produtos da marca própria x rede (1 = a rede vende, 0 = oportunidade)", filtros=filtro_matriz)
 pv.texto(pid, X_MATRIZ, 1015, L_MATRIZ, 50, f"Azul escuro (1): a rede vende o produto no período. Azul claro (0): oportunidade, a rede ainda não vende. "
          f"Mostra os {N_MATRIZ} maiores produtos da marca própria e as redes da Assifarma (sem Concorrentes).", 11, z := z + 1000)

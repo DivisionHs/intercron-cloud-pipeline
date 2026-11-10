@@ -28,7 +28,8 @@
               },
               "queryRef": "Tab_Comparativo.Item",
               "nativeQueryRef": "Item",
-              "active": true
+              "active": true,
+              "displayName": "Grupo"
             }
           ]
         },
@@ -42,25 +43,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Base 100"
+                  "Property": "Crescimento vs ano anterior"
                 }
               },
-              "queryRef": "Medidas.Base 100",
-              "nativeQueryRef": "Base 100"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Índice atual (ano anterior = 100)"
-                }
-              },
-              "queryRef": "Medidas.Índice atual (ano anterior = 100)",
-              "nativeQueryRef": "Índice atual (ano anterior = 100)"
+              "queryRef": "Medidas.Crescimento vs ano anterior",
+              "nativeQueryRef": "Crescimento vs ano anterior"
             }
           ]
         }
@@ -80,7 +67,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rede e marca própria contra o mercado (índice: mesmo período do ano anterior = 100)'"
+                  "Value": "'Quem cresceu mais que o mercado? Crescimento contra o mesmo período do ano anterior (verde: igual ou acima do mercado; vermelho: abaixo)'"
                 }
               }
             }
@@ -101,6 +88,112 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Crescimento cor"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

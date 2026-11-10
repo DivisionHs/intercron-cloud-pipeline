@@ -415,6 +415,13 @@ table Medidas
 	measure 'Faixa MP cor' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) VAR antes = DIVIDE(SUMX(FILTER(r, [@rk] <= (faixa - 1) * n / 20), [v]), total) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), IF(antes < 0.8, "#1F3A5F", "#A9B8CF"))
 		displayFolder: 13 Página 3: cores
 
+	measure 'Crescimento vs ano anterior' = SWITCH(SELECTEDVALUE(Tab_Comparativo[Item]), "Mercado", [Mercado % Var Ano Ant], "Rede Assifarma", [Rede Assifarma % Var Ano Ant], "Marca Própria", [Marca Própria % Var Ano Ant])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 14 Página 1: crescimento
+
+	measure 'Crescimento cor' = VAR grupo = SELECTEDVALUE(Tab_Comparativo[Item]) VAR v = [Crescimento vs ano anterior] VAR m = [Mercado % Var Ano Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(grupo = "Mercado", "#6B7C93", IF(v >= m, "#1E8E3E", "#D93025")))
+		displayFolder: 14 Página 1: crescimento
+
 	partition Medidas = m
 		mode: import
 		source =
