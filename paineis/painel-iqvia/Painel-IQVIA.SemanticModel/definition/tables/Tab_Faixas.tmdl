@@ -1,17 +1,21 @@
 table Tab_Faixas
+	lineageTag: 9ea0c79a-2f4b-4896-846e-6015fef38b20
 
 	column Faixa
 		dataType: int64
 		formatString: 0
+		lineageTag: c6aa46fb-035c-45c2-927a-8c289d5df29d
 		summarizeBy: none
 		sourceColumn: [Faixa]
 
 	column 'Faixa de produtos'
 		dataType: string
+		lineageTag: 8a2652bb-a238-4fac-aff9-f46ffc274fea
 		summarizeBy: none
-		sortByColumn: Faixa
 		sourceColumn: [Faixa de produtos]
+		sortByColumn: Faixa
 
 	partition Tab_Faixas = calculated
 		mode: import
 		source = DATATABLE("Faixa", INTEGER, "Faixa de produtos", STRING, {{1, "0 a 5%"}, {2, "5 a 10%"}, {3, "10 a 15%"}, {4, "15 a 20%"}, {5, "20 a 25%"}, {6, "25 a 30%"}, {7, "30 a 35%"}, {8, "35 a 40%"}, {9, "40 a 45%"}, {10, "45 a 50%"}, {11, "50 a 55%"}, {12, "55 a 60%"}, {13, "60 a 65%"}, {14, "65 a 70%"}, {15, "70 a 75%"}, {16, "75 a 80%"}, {17, "80 a 85%"}, {18, "85 a 90%"}, {19, "90 a 95%"}, {20, "95 a 100%"}})
+

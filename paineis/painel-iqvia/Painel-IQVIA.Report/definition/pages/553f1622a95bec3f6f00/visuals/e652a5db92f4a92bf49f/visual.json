@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "e652a5db92f4a92bf49f",
   "position": {
     "x": 40,
@@ -162,6 +162,62 @@
             }
           ]
         }
+      },
+      {
+        "name": "8d5984cfc6ebdc8e5d8b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_gold_dim_produto"
+              }
+            },
+            "Property": "DS_LABORATORIO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ed2fff801131b630c332",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_gold_dim_produto"
+              }
+            },
+            "Property": "DS_MARCA"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "79a0c95f065069091039",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Mercado"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "44171808e2810c14939b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Mercado % Var Ano Ant"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

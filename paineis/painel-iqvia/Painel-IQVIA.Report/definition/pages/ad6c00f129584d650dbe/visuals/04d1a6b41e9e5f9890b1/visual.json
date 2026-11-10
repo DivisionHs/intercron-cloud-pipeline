@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "04d1a6b41e9e5f9890b1",
   "position": {
-    "x": 40,
-    "y": 295,
+    "x": 40.107816711590296,
+    "y": 294.98652291105122,
     "z": 21000,
-    "height": 640,
-    "width": 700,
+    "height": 640.43126684636115,
+    "width": 698.65229110512132,
     "tabOrder": 21000
   },
   "visual": {
@@ -163,6 +163,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "secShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -197,6 +204,20 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Faixa MP % acumulado"
           }
         }
       ]

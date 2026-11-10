@@ -1,2 +1,74 @@
 cultureInfo pt-BR
 
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "tab_comparativo.item": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tab_Comparativo",
+			          "ConceptualProperty": "Item"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Grupo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_gold_dim_produto.ds_produto_longo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_gold_dim_produto",
+			          "ConceptualProperty": "DS_PRODUTO_LONGO"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Produto": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vw_gold_vendas_mensal.ds_rede": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "vw_gold_vendas_mensal",
+			          "ConceptualProperty": "DS_REDE"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rede": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

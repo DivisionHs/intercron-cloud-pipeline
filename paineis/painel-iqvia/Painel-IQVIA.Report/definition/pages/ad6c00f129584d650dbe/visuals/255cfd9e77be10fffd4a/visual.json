@@ -1,38 +1,18 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "255cfd9e77be10fffd4a",
   "position": {
-    "x": 760,
-    "y": 295,
+    "x": 759.46091644204853,
+    "y": 294.98652291105122,
     "z": 25000,
-    "height": 715,
-    "width": 1120,
+    "height": 709.00269541778971,
+    "width": 1120.431266846361,
     "tabOrder": 25000
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "vw_gold_dim_produto"
-                    }
-                  },
-                  "Property": "DS_PRODUTO_LONGO"
-                }
-              },
-              "queryRef": "vw_gold_dim_produto.DS_PRODUTO_LONGO",
-              "nativeQueryRef": "DS_PRODUTO_LONGO",
-              "active": true,
-              "displayName": "Produto"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -50,6 +30,26 @@
               "nativeQueryRef": "DS_REDE",
               "active": true,
               "displayName": "Rede"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_gold_dim_produto"
+                    }
+                  },
+                  "Property": "DS_PRODUTO_LONGO"
+                }
+              },
+              "queryRef": "vw_gold_dim_produto.DS_PRODUTO_LONGO",
+              "nativeQueryRef": "DS_PRODUTO_LONGO",
+              "active": true,
+              "displayName": "Produto"
             }
           ]
         },
@@ -220,6 +220,413 @@
           "selector": {
             "metadata": "Medidas.Vende MP na matriz"
           }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "41.30334902537177D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'VALE VERDE'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.74931410349284D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'REDEPHARMA (NELFARMA)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82.58217900506752D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'REDEPHARMA (DROGAVISTA)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81.28838011006397D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'DROGAFARMA'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64.46407198144402D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'DROGARIA CRISTINA'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.81943143448426D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'FARMACIAS SAO PAULO'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "55.41240220999289D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'ROSARIO'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "45.06201104996447D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'MINAS BRASIL'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "55.41240220999289D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'INDIANA'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "51.53099671740998D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'DROGAL'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "51.530987909813746D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'DROGA LIDER'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -245,6 +652,19 @@
         }
       ],
       "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
         {
           "properties": {
             "show": {
@@ -361,7 +781,8 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       },
       {
         "name": "867f92d1154e9c03a40d",
@@ -445,6 +866,34 @@
             }
           ]
         }
+      },
+      {
+        "name": "c7026176817514a16ea5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vw_gold_dim_produto"
+              }
+            },
+            "Property": "DS_PRODUTO_LONGO"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "45fc100516ae47b311a6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Vende MP na matriz"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

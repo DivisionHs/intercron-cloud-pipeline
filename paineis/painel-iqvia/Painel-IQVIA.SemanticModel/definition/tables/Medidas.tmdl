@@ -386,41 +386,52 @@ table Medidas
 
 	measure 'Pareto cor MP' = VAR total = CALCULATE([Marca Própria], REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])) VAR antes = [Pareto % acumulado MP] - DIVIDE([Marca Própria], total) RETURN IF(ISBLANK([Pareto % acumulado MP]), BLANK(), IF(antes < 0.8, "#1F3A5F", "#A9B8CF"))
 		displayFolder: 13 Página 3: cores
+		lineageTag: 056c4d48-fe7c-40b0-98b4-f3a3e1ec2a7b
 
 	measure 'Vende MP na matriz' = IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[DS_PRODUTO_LONGO]), IF([Marca Própria] > 0, 1, 0))
 		formatString: 0
 		displayFolder: 13 Página 3: cores
+		lineageTag: 16d798ed-569c-43ef-bf2b-cca37a3c30fd
 
 	measure 'Vende cor MP' = IF(ISBLANK([Vende MP na matriz]), BLANK(), IF([Vende MP na matriz] = 1, "#1F3A5F", "#E3E9F2"))
 		displayFolder: 13 Página 3: cores
+		lineageTag: 9290b060-3bb7-433a-8370-db34b52f838d
 
 	measure 'Vende cor texto MP' = IF(ISBLANK([Vende MP na matriz]), BLANK(), IF([Vende MP na matriz] = 1, "#FFFFFF", "#5B6B82"))
 		displayFolder: 13 Página 3: cores
+		lineageTag: 5ad68014-14fd-4b61-80cb-24904735d19b
 
 	measure 'Produtos até 80% da MP' = VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR total = SUMX(t, [v]) VAR comAcum = ADDCOLUMNS(t, "@acum", VAR x = [v] RETURN DIVIDE(SUMX(FILTER(t, [v] >= x), [v]), total), "@parte", DIVIDE([v], total)) VAR n80 = COUNTROWS(FILTER(comAcum, [@acum] - [@parte] < 0.8)) VAR nTot = COUNTROWS(t) RETURN IF(nTot = 0, BLANK(), n80)
 		formatString: 0
 		displayFolder: 13 Página 3: cores
+		lineageTag: 75fe96b6-e2a8-44f9-a898-f9c7db2ff3f4
 
 	measure 'Pareto resumo MP' = VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR total = SUMX(t, [v]) VAR comAcum = ADDCOLUMNS(t, "@acum", VAR x = [v] RETURN DIVIDE(SUMX(FILTER(t, [v] >= x), [v]), total), "@parte", DIVIDE([v], total)) VAR n80 = COUNTROWS(FILTER(comAcum, [@acum] - [@parte] < 0.8)) VAR nTot = COUNTROWS(t) RETURN IF(nTot = 0, BLANK(), FORMAT(n80, "#,0") & " de " & FORMAT(nTot, "#,0") & " produtos (" & FORMAT(DIVIDE(n80, nTot), "0%") & ") somam 80% da marca própria")
 		displayFolder: 13 Página 3: cores
+		lineageTag: 129286bd-3bf8-4d47-9b5c-1fe785deeb47
 
 	measure 'Faixa MP % do total' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), DIVIDE(SUMX(FILTER(r, [@rk] > (faixa - 1) * n / 20 && [@rk] <= faixa * n / 20), [v]), total))
 		formatString: 0.0%
 		displayFolder: 13 Página 3: cores
+		lineageTag: b20749ba-4228-4f11-9cbe-1dcde5192fb2
 
 	measure 'Faixa MP % acumulado' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), DIVIDE(SUMX(FILTER(r, [@rk] <= faixa * n / 20), [v]), total))
 		formatString: 0.0%
 		displayFolder: 13 Página 3: cores
+		lineageTag: 508198ab-e33d-4c6e-9e08-ac3757078b7d
 
 	measure 'Faixa MP cor' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) VAR antes = DIVIDE(SUMX(FILTER(r, [@rk] <= (faixa - 1) * n / 20), [v]), total) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), IF(antes < 0.8, "#1F3A5F", "#A9B8CF"))
 		displayFolder: 13 Página 3: cores
+		lineageTag: 8f7c86e9-7c42-4e5a-a2ae-7a0ddf49d780
 
 	measure 'Crescimento vs ano anterior' = SWITCH(SELECTEDVALUE(Tab_Comparativo[Item]), "Mercado", [Mercado % Var Ano Ant], "Rede Assifarma", [Rede Assifarma % Var Ano Ant], "Marca Própria", [Marca Própria % Var Ano Ant])
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 14 Página 1: crescimento
+		lineageTag: 37fe4531-b222-41f3-861b-4391d1a1804a
 
 	measure 'Crescimento cor' = VAR grupo = SELECTEDVALUE(Tab_Comparativo[Item]) VAR v = [Crescimento vs ano anterior] VAR m = [Mercado % Var Ano Ant] RETURN IF(ISBLANK(v), "#6B6B6B", IF(grupo = "Mercado", "#6B7C93", IF(v >= m, "#1E8E3E", "#D93025")))
 		displayFolder: 14 Página 1: crescimento
+		lineageTag: 996eb60f-199f-4227-bd5b-e4f9ff9eef0e
 
 	partition Medidas = m
 		mode: import
