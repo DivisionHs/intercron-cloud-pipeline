@@ -22,8 +22,8 @@ add("Pareto cor MP",
     "", PASTA)
 # Celula da matriz produto x rede: so existe quando produto e rede estao em escopo (os totais ficam em branco, para nao mostrar "1" enganoso)
 add("Vende MP na matriz",
-    "IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[DS_PRODUTO_LONGO]), IF([Marca Própria] > 0, 1, 0))",
-    "0", PASTA)
+    "IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[Produto curto]), IF([Marca Própria] > 0, 1, 0))",
+    ";;;", PASTA)
 add("Vende cor MP", f"IF(ISBLANK([Vende MP na matriz]), BLANK(), IF([Vende MP na matriz] = 1, \"{ESCURO}\", \"{CELULA_CLARA}\"))", "", PASTA)
 add("Vende cor texto MP", "IF(ISBLANK([Vende MP na matriz]), BLANK(), IF([Vende MP na matriz] = 1, \"#FFFFFF\", \"#5B6B82\"))", "", PASTA)
 
@@ -63,5 +63,5 @@ add("Dica faixa produtos",
 add("Dica faixa faturamento",
     _FX + f"VAR rs = SUMX({_BANDA}, [v]) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), \"R$ \" & {abrev('rs')})", "", PASTA)
 add("Dica célula matriz",
-    "IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[DS_PRODUTO_LONGO]), "
+    "IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[Produto curto]), "
     f"IF([Marca Própria] > 0, {PREFIXO} & {abrev('[Marca Própria]')}, \"Oportunidade: a rede ainda não vende\"))", "", PASTA)

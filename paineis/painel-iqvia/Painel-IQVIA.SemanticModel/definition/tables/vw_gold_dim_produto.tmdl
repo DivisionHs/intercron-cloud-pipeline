@@ -202,6 +202,11 @@ table vw_gold_dim_produto
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Produto curto' = TRIM(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(" " & vw_gold_dim_produto[DS_PRODUTO_LONGO] & " ", ".0 ", " "), " ROUPA INTIMA ", " ROUPA INT. "), " PAPEL HIGIENICO ", " PAPEL HIG. "), " SORO FISIOLOGICO ", " SORO FISIOL. "), " PACOTE ECONOMICO ", " PAC. ECON. "), " PACOTAO ", " PAC. "), " CAPSULAS ", " CAPS "), " COMPRIMIDO ", " CPR "), " EFERVESCENTE ", " EFERV. "), " LIQUIDO ", " LIQ. "), " TOPICO ", " TOP. "), " FRALDA ", " FR. "), " GERIATRICA ", " GERIAT. "), " CONFORT ", " CONF. "), " TAMANHO ", " TAM. "), " ADULTO ", " AD. "), " UNISSEX ", " UNISS. "), " DESCARTAVEL ", " DESC. "), " VITAMINA ", " VIT. "), " LARANJA ", " LAR. "), " COLAGENO ", " COLAG. "), " HIALURONICO ", " HIALUR. "), " MAGNESIO ", " MAG. "), " SOFTGEL ", " SOFTG. "), " EXTRA GRANDE ", " EXTRA G "), " GRANDE ", " G "))
+		dataType: string
+		lineageTag: 8502916d-42e6-4758-8cb8-ef2e0bc90aed
+		summarizeBy: none
+
 	partition vw_gold_dim_produto = m
 		mode: import
 		source =

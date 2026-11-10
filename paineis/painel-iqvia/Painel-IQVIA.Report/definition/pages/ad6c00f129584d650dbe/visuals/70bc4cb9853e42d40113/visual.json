@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "70bc4cb9853e42d40113",
+  "position": {
+    "x": 38.81401617250674,
+    "y": 1010.4582210242587,
+    "z": 24000,
+    "height": 64.6900269541779,
+    "width": 699.94609164420478,
+    "tabOrder": 24000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cada coluna reúne 5% dos produtos da marca própria (da faixa dos maiores, à esquerda, para a dos menores). Azul escuro: faixas que fecham os primeiros 80% do faturamento; cinza: o restante. A linha vermelha é o percentual acumulado.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

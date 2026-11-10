@@ -388,8 +388,8 @@ table Medidas
 		displayFolder: 13 Página 3: cores
 		lineageTag: 056c4d48-fe7c-40b0-98b4-f3a3e1ec2a7b
 
-	measure 'Vende MP na matriz' = IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[DS_PRODUTO_LONGO]), IF([Marca Própria] > 0, 1, 0))
-		formatString: 0
+	measure 'Vende MP na matriz' = IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[Produto curto]), IF([Marca Própria] > 0, 1, 0))
+		formatString: ;;;
 		displayFolder: 13 Página 3: cores
 		lineageTag: 16d798ed-569c-43ef-bf2b-cca37a3c30fd
 
@@ -445,7 +445,7 @@ table Medidas
 	measure 'Dica faixa faturamento' = VAR faixa = SELECTEDVALUE(Tab_Faixas[Faixa]) VAR t = FILTER(CALCULATETABLE(SUMMARIZE(vw_gold_vendas_mensal, vw_gold_vendas_mensal[ID_PRODUTO], "v", SUM(vw_gold_vendas_mensal[RS_PC])), vw_gold_vendas_mensal[DS_BANDEIRA] <> "Concorrentes", vw_gold_dim_produto[DS_LABORATORIO] = "ASSIFARMA", REMOVEFILTERS(vw_gold_dim_produto[DS_PRODUTO_LONGO])), [v] > 0) VAR n = COUNTROWS(t) VAR total = SUMX(t, [v]) VAR r = ADDCOLUMNS(t, "@rk", RANKX(t, [v], , DESC, SKIP)) VAR rs = SUMX(FILTER(r, [@rk] > (faixa - 1) * n / 20 && [@rk] <= faixa * n / 20), [v]) RETURN IF(OR(ISBLANK(faixa), n = 0), BLANK(), "R$ " & IF(ABS(rs) >= 1000000000, FORMAT(rs / 1000000000, "#,0.00") & " Bi", IF(ABS(rs) >= 1000000, FORMAT(rs / 1000000, "#,0.00") & " Mi", FORMAT(rs, "#,0"))))
 		displayFolder: 13 Página 3: cores
 
-	measure 'Dica célula matriz' = IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[DS_PRODUTO_LONGO]), IF([Marca Própria] > 0, IF(SELECTEDVALUE(Tab_Medidas[Tipo]) = "Unidades", "", "R$ ") & IF(ABS([Marca Própria]) >= 1000000000, FORMAT([Marca Própria] / 1000000000, "#,0.00") & " Bi", IF(ABS([Marca Própria]) >= 1000000, FORMAT([Marca Própria] / 1000000, "#,0.00") & " Mi", FORMAT([Marca Própria], "#,0"))), "Oportunidade: a rede ainda não vende"))
+	measure 'Dica célula matriz' = IF(ISINSCOPE(vw_gold_vendas_mensal[DS_REDE]) && ISINSCOPE(vw_gold_dim_produto[Produto curto]), IF([Marca Própria] > 0, IF(SELECTEDVALUE(Tab_Medidas[Tipo]) = "Unidades", "", "R$ ") & IF(ABS([Marca Própria]) >= 1000000000, FORMAT([Marca Própria] / 1000000000, "#,0.00") & " Bi", IF(ABS([Marca Própria]) >= 1000000, FORMAT([Marca Própria] / 1000000, "#,0.00") & " Mi", FORMAT([Marca Própria], "#,0"))), "Oportunidade: a rede ainda não vende"))
 		displayFolder: 13 Página 3: cores
 
 	partition Medidas = m

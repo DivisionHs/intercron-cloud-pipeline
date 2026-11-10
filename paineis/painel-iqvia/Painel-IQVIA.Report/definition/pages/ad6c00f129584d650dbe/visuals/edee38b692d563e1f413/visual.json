@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "edee38b692d563e1f413",
+  "position": {
+    "x": 759.4609164420485,
+    "y": 1010.4582210242587,
+    "z": 26000,
+    "height": 64.6900269541779,
+    "width": 1120.431266846361,
+    "tabOrder": 26000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Azul escuro: a rede vende o produto no período. Azul claro: oportunidade, a rede ainda não vende. Mostra os 20 maiores produtos da marca própria e as redes da Assifarma (sem Concorrentes).",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
