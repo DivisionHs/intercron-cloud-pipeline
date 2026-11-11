@@ -112,7 +112,7 @@ table Medidas
 		displayFolder: 4 Conferência
 		lineageTag: 0cf98a80-5695-4db3-9572-16abd149bb2d
 
-	measure 'Diferença painel x relatório' = [Vendas R$] - [Venda conferida (relatório)]
+	measure 'Diferença painel x relatório' = ROUND ( [Vendas R$] - [Venda conferida (relatório)], 2 )
 		formatString: #,0.00;-#,0.00;0.00
 		displayFolder: 4 Conferência
 		lineageTag: 25bdf6a0-74db-44b8-91a7-abd86420b833
