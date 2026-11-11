@@ -1,0 +1,65 @@
+table ft_VENDA_REDES
+	lineageTag: fdd0dad3-6da6-43e3-a757-17604d07615d
+
+	column Arquivo
+		dataType: string
+		lineageTag: ea287a39-b266-4e6b-8f41-f216014eca4b
+		summarizeBy: none
+		sourceColumn: Arquivo
+
+	column Produto
+		dataType: string
+		lineageTag: 495e392a-de04-4724-a734-0684472b237b
+		summarizeBy: none
+		sourceColumn: Produto
+
+	column EAN
+		dataType: string
+		lineageTag: 43b5fb91-3fda-45ee-8d06-3adfca6c6f73
+		summarizeBy: none
+		sourceColumn: EAN
+
+	column Venda
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d11520b7-8d1f-4d8e-b765-62ca6b635cdc
+		summarizeBy: none
+		sourceColumn: Venda
+
+	column Volume
+		dataType: double
+		formatString: #,0
+		lineageTag: e7038444-4346-45a9-8ab6-f9e3c80332c4
+		summarizeBy: none
+		sourceColumn: Volume
+
+	column 'Código'
+		dataType: string
+		lineageTag: 305b1939-a002-4e21-821f-2fc40263e20a
+		summarizeBy: none
+		sourceColumn: Código
+
+	column Domingo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c35873e9-0ab2-43cf-be31-30b3579d0da9
+		summarizeBy: none
+		sourceColumn: Domingo
+
+	partition ft_VENDA_REDES = m
+		mode: import
+		source =
+				let
+				    Arquivos = Folder.Files(PastaDemo & "\Aprovados"),
+				    Xlsx = Table.SelectRows(Arquivos, each [Extension] = ".xlsx" and not Text.StartsWith([Name], "~$")),
+				    ComDados = Table.AddColumn(Xlsx, "Dados", each Table.PromoteHeaders(Excel.Workbook([Content], null, true){[Item = "MODELO", Kind = "Sheet"]}[Data], [PromoteAllScalars = true])),
+				    Base = Table.SelectColumns(ComDados, {"Name", "Dados"}),
+				    Expandido = Table.ExpandTableColumn(Base, "Dados", {"Descrição", "EAN", "Venda (R$)", "Volume (unid)"}),
+				    ComCodigo = Table.AddColumn(Expandido, "Código", each Text.BeforeDelimiter([Name], "_", {0, RelativePosition.FromEnd}), type text),
+				    ComDomingo = Table.AddColumn(ComCodigo, "Domingo", each Date.FromText(Text.AfterDelimiter(Text.BeforeDelimiter([Name], ".", {0, RelativePosition.FromEnd}), "_", {0, RelativePosition.FromEnd}), [Format = "yyyy-MM-dd", Culture = "en-US"]), type date),
+				    Renomeado = Table.RenameColumns(ComDomingo, {{"Name", "Arquivo"}, {"Descrição", "Produto"}, {"Venda (R$)", "Venda"}, {"Volume (unid)", "Volume"}}),
+				    Tipos = Table.TransformColumnTypes(Renomeado, {{"Arquivo", type text}, {"Produto", type text}, {"EAN", type text}, {"Venda", type number}, {"Volume", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

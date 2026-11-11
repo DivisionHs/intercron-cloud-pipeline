@@ -1,0 +1,4 @@
+expression PastaDemo = "C:\Users\davih\Meu Drive\Mind\01-Projetos\Intercron\Campanha-de-Vendas-Base-Nova\Demo" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 8f979aab-3a52-4d81-9396-8768cc9e142f
+
+	annotation PBI_ResultType = Text

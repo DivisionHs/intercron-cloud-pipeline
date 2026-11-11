@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "83a2ac39904d0caaa1d5",
+  "position": {
+    "x": 40,
+    "y": 690,
+    "z": 3100,
+    "height": 350,
+    "width": 1840,
+    "tabOrder": 3100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Detalhe"
+                    }
+                  },
+                  "Property": "Código"
+                }
+              },
+              "queryRef": "Validacao_Detalhe.Código",
+              "nativeQueryRef": "Código",
+              "displayName": "Rede"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Detalhe"
+                    }
+                  },
+                  "Property": "Arquivo"
+                }
+              },
+              "queryRef": "Validacao_Detalhe.Arquivo",
+              "nativeQueryRef": "Arquivo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Detalhe"
+                    }
+                  },
+                  "Property": "Gravidade"
+                }
+              },
+              "queryRef": "Validacao_Detalhe.Gravidade",
+              "nativeQueryRef": "Gravidade"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Detalhe"
+                    }
+                  },
+                  "Property": "Assunto"
+                }
+              },
+              "queryRef": "Validacao_Detalhe.Assunto",
+              "nativeQueryRef": "Assunto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Detalhe"
+                    }
+                  },
+                  "Property": "Detalhe"
+                }
+              },
+              "queryRef": "Validacao_Detalhe.Detalhe",
+              "nativeQueryRef": "Detalhe"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'O que o relatório encontrou'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

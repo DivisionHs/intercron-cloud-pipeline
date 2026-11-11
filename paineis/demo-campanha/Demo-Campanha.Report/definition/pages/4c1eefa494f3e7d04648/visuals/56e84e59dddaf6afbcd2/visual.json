@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "56e84e59dddaf6afbcd2",
+  "position": {
+    "x": 1330,
+    "y": 620,
+    "z": 3300,
+    "height": 300,
+    "width": 550,
+    "tabOrder": 3300
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Aprovado: validado e no painel. Reprovado: o arquivo está na pasta Entrada, esperando a rede corrigir e reenviar. Não enviado: nenhum arquivo da semana chegou.",
+                    "textStyle": {
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

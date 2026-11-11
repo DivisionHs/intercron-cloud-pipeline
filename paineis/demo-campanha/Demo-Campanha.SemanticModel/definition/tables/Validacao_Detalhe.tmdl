@@ -1,0 +1,46 @@
+table Validacao_Detalhe
+	lineageTag: 9909cb40-9047-4591-9818-c26afce06252
+
+	column 'Código'
+		dataType: string
+		lineageTag: 64ee648d-6b00-4ff2-a2f1-3a276781e0d3
+		summarizeBy: none
+		sourceColumn: Código
+
+	column Arquivo
+		dataType: string
+		lineageTag: 1270aea7-ec8a-474f-9c66-408d66372d0f
+		summarizeBy: none
+		sourceColumn: Arquivo
+
+	column Gravidade
+		dataType: string
+		lineageTag: c0f634ed-4cad-4984-a604-51924092d937
+		summarizeBy: none
+		sourceColumn: Gravidade
+
+	column Assunto
+		dataType: string
+		lineageTag: 467cf76f-96eb-4f0f-84ad-85d53be477f9
+		summarizeBy: none
+		sourceColumn: Assunto
+
+	column Detalhe
+		dataType: string
+		lineageTag: 9c11f2da-91bc-4ec0-9980-dbaf43a5eeef
+		summarizeBy: none
+		sourceColumn: Detalhe
+
+	partition Validacao_Detalhe = m
+		mode: import
+		source =
+				let
+				    Arquivos = Table.SelectRows(Folder.Files(PastaDemo & "\Relatorio"), each [Extension] = ".xlsx" and not Text.StartsWith([Name], "~$")),
+				    MaisRecente = Table.FirstN(Table.Sort(Arquivos, {{"Date modified", Order.Descending}}), 1),
+				    Aba = Excel.Workbook(MaisRecente{0}[Content], true, true){[Item = "DETALHE", Kind = "Sheet"]}[Data],
+				    Renomeado = Table.RenameColumns(Aba, {{"Rede", "Código"}}),
+				    Tipos = Table.TransformColumnTypes(Renomeado, {{"Código", type text}, {"Arquivo", type text}, {"Gravidade", type text}, {"Assunto", type text}, {"Detalhe", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

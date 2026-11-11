@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "aa7a671711d8b92b1593",
+  "position": {
+    "x": 530,
+    "y": 250,
+    "z": 2012,
+    "height": 260,
+    "width": 390,
+    "tabOrder": 2012
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "O script gera o relatório: Aprovado, Atenção ou Reprovado, com a linha de cada problema. O que está bom vai para Aprovados.",
+                    "textStyle": {
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

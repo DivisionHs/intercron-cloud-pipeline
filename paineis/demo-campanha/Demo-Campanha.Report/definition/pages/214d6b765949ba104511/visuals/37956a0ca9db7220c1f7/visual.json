@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "37956a0ca9db7220c1f7",
+  "position": {
+    "x": 995,
+    "y": 250,
+    "z": 2022,
+    "height": 260,
+    "width": 390,
+    "tabOrder": 2022
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Confere o painel contra o relatório: a venda tem de ser igual, rede a rede, e nenhuma semana pode faltar.",
+                    "textStyle": {
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

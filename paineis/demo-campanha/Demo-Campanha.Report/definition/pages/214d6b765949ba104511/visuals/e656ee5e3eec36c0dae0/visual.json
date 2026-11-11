@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "e656ee5e3eec36c0dae0",
+  "position": {
+    "x": 1460,
+    "y": 250,
+    "z": 2032,
+    "height": 260,
+    "width": 390,
+    "tabOrder": 2032
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lê só a pasta Aprovados. O calendário de domingo a sábado e a lista oficial de redes são os mesmos para todos os painéis.",
+                    "textStyle": {
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

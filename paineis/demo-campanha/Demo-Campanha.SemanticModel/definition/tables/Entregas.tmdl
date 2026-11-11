@@ -1,0 +1,38 @@
+table Entregas
+	lineageTag: b32134ef-e98a-4085-ba0f-d6718fffa727
+
+	column Domingo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 862a239f-ea81-4a21-b86a-f095f121e5c6
+		summarizeBy: none
+		sourceColumn: [Domingo]
+
+	column 'Código'
+		dataType: string
+		lineageTag: 51d306f9-5a3b-4950-afdd-dc7b159c2b45
+		summarizeBy: none
+		sourceColumn: [Código]
+
+	column Status
+		dataType: string
+		lineageTag: 236e540a-96a0-4f41-9f9a-3f96e8273fdd
+		summarizeBy: none
+		sourceColumn: [Status]
+
+	partition Entregas = calculated
+		mode: import
+		source =
+			VAR semanas = FILTER ( SELECTCOLUMNS ( Dim_Semana, "Domingo", Dim_Semana[Domingo] ),
+			    [Domingo] >= MIN ( ft_VENDA_REDES[Domingo] ) && [Domingo] <= MAX ( ft_VENDA_REDES[Domingo] ) )
+			VAR redes = SELECTCOLUMNS ( dim_Redes, "Código", dim_Redes[Código do arquivo] )
+			RETURN
+			    ADDCOLUMNS (
+			        CROSSJOIN ( semanas, redes ),
+			        "Status",
+			            VAR d = [Domingo]
+			            VAR c = [Código]
+			            RETURN
+			                IF ( COUNTROWS ( FILTER ( ft_VENDA_REDES, ft_VENDA_REDES[Domingo] = d && ft_VENDA_REDES[Código] = c ) ) > 0, "Aprovado",
+			                    IF ( COUNTROWS ( FILTER ( ft_ENTRADA, ft_ENTRADA[Domingo] = d && ft_ENTRADA[Código] = c ) ) > 0, "Reprovado", "Não enviado" ) )
+			    )

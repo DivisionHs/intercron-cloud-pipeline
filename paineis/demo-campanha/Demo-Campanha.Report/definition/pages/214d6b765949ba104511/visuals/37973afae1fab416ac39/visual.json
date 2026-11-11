@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "37973afae1fab416ac39",
+  "position": {
+    "x": 40,
+    "y": 700,
+    "z": 3000,
+    "height": 80,
+    "width": 1840,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Nesta demonstração: 11 redes, 10 semanas fechadas (30/08 a 01/11/2026). Quatro arquivos foram reprovados e duas semanas não chegaram, de propósito, para mostrar como o processo reage.",
+                    "textStyle": {
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,44 @@
+table ft_ENTRADA
+	lineageTag: 54d14020-fe9a-4b5d-a16f-0a60d78961de
+
+	column Arquivo
+		dataType: string
+		lineageTag: 121f3b29-b6da-44ba-964a-b577521c63d8
+		summarizeBy: none
+		sourceColumn: Arquivo
+
+	column 'Código'
+		dataType: string
+		lineageTag: e30876d3-8483-400d-9b42-a41588afe55e
+		summarizeBy: none
+		sourceColumn: Código
+
+	column 'Data no nome'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 61b3c57b-f2dc-4244-a06d-a6d9e43f447e
+		summarizeBy: none
+		sourceColumn: Data no nome
+
+	column Domingo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4020fc28-986e-4f57-aa7e-79645e650fdc
+		summarizeBy: none
+		sourceColumn: Domingo
+
+	partition ft_ENTRADA = m
+		mode: import
+		source =
+				let
+				    Arquivos = Folder.Files(PastaDemo & "\Entrada"),
+				    Xlsx = Table.SelectRows(Arquivos, each [Extension] = ".xlsx" and not Text.StartsWith([Name], "~$")),
+				    ComCodigo = Table.AddColumn(Xlsx, "Código", each Text.BeforeDelimiter([Name], "_", {0, RelativePosition.FromEnd}), type text),
+				    ComData = Table.AddColumn(ComCodigo, "Data no nome", each Date.FromText(Text.AfterDelimiter(Text.BeforeDelimiter([Name], ".", {0, RelativePosition.FromEnd}), "_", {0, RelativePosition.FromEnd}), [Format = "yyyy-MM-dd", Culture = "en-US"]), type date),
+				    ComDomingo = Table.AddColumn(ComData, "Domingo", each Date.StartOfWeek([Data no nome], Day.Sunday), type date),
+				    Selecionado = Table.SelectColumns(ComDomingo, {"Name", "Código", "Data no nome", "Domingo"}),
+				    Renomeado = Table.RenameColumns(Selecionado, {{"Name", "Arquivo"}})
+				in
+				    Renomeado
+
+	annotation PBI_ResultType = Table

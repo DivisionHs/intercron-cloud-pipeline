@@ -10,7 +10,7 @@ import urllib.request
 
 AZ = r"C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd"
 WS = "afda4a7c-48cd-48ba-9f36-28d1e28f439b"
-SM = os.path.join(os.environ.get("PBIP_RAIZ", r"C:\intercron-cloud-pipeline\paineis\painel-iqvia"), "Painel-IQVIA.SemanticModel")
+SM = os.environ.get("PBIP_SM") or os.path.join(os.environ.get("PBIP_RAIZ", r"C:\intercron-cloud-pipeline\paineis\painel-iqvia"), "Painel-IQVIA.SemanticModel")
 NOME = "zz-validacao-tmdl-temporario"
 if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")

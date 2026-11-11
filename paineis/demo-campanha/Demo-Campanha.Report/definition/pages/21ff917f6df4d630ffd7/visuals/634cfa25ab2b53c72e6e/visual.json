@@ -1,0 +1,225 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "634cfa25ab2b53c72e6e",
+  "position": {
+    "x": 40,
+    "y": 270,
+    "z": 3000,
+    "height": 400,
+    "width": 1840,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Resumo"
+                    }
+                  },
+                  "Property": "Código"
+                }
+              },
+              "queryRef": "Validacao_Resumo.Código",
+              "nativeQueryRef": "Código",
+              "displayName": "Rede"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Resumo"
+                    }
+                  },
+                  "Property": "Arquivo"
+                }
+              },
+              "queryRef": "Validacao_Resumo.Arquivo",
+              "nativeQueryRef": "Arquivo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Resumo"
+                    }
+                  },
+                  "Property": "Domingo"
+                }
+              },
+              "queryRef": "Validacao_Resumo.Domingo",
+              "nativeQueryRef": "Domingo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Resumo"
+                    }
+                  },
+                  "Property": "Linhas"
+                }
+              },
+              "queryRef": "Validacao_Resumo.Linhas",
+              "nativeQueryRef": "Linhas"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Resumo"
+                    }
+                  },
+                  "Property": "Situação"
+                }
+              },
+              "queryRef": "Validacao_Resumo.Situação",
+              "nativeQueryRef": "Situação"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Resumo"
+                    }
+                  },
+                  "Property": "Erros"
+                }
+              },
+              "queryRef": "Validacao_Resumo.Erros",
+              "nativeQueryRef": "Erros"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Validacao_Resumo"
+                    }
+                  },
+                  "Property": "Avisos"
+                }
+              },
+              "queryRef": "Validacao_Resumo.Avisos",
+              "nativeQueryRef": "Avisos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Validacao_Resumo"
+                  }
+                },
+                "Property": "Domingo"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Situação cor fundo"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Situação cor texto"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Validacao_Resumo.Situação"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Arquivos validados'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

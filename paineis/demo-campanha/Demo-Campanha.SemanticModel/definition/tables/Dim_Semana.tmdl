@@ -1,0 +1,118 @@
+table Dim_Semana
+	lineageTag: fdbe372f-6403-45fe-ab72-7a13378b8821
+
+	column Domingo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5b15c6c8-97ce-44f8-a2e9-6711831088cf
+		summarizeBy: none
+		sourceColumn: [Domingo]
+
+	column 'Sábado'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c064ee61-0c43-49e1-a831-924238c0aac8
+		summarizeBy: none
+		sourceColumn: [Sábado]
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 300f247f-6d23-4066-8fa2-6815ed562691
+		summarizeBy: none
+		sourceColumn: [Ano]
+
+	column 'Mês nº'
+		dataType: int64
+		formatString: 0
+		lineageTag: f0178d87-43fc-4cfd-8e9c-10e7957ca7a7
+		summarizeBy: none
+		sourceColumn: [Mês nº]
+
+	column 'Semana do ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f59be4b-8e08-411f-8844-24fd3e5fa75d
+		summarizeBy: none
+		sourceColumn: [Semana do ano]
+
+	column 'Semana do mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: 43a41310-5e62-474e-b771-2b7348eb4d75
+		summarizeBy: none
+		sourceColumn: [Semana do mês]
+
+	column Mês
+		dataType: string
+		lineageTag: 8b02db0e-752a-4b72-9cb4-a43dc96f1856
+		summarizeBy: none
+		sourceColumn: [Mês]
+		sortByColumn: 'Mês nº'
+
+	column 'Mês abrev'
+		dataType: string
+		lineageTag: b8d762e3-045d-4ae4-aebe-0c762e12626d
+		summarizeBy: none
+		sourceColumn: [Mês abrev]
+
+	column Semana
+		dataType: string
+		lineageTag: c65c9000-b01e-4490-8918-1cd2215d1675
+		summarizeBy: none
+		sourceColumn: [Semana]
+		sortByColumn: 'Ordem semana'
+
+	column 'Período'
+		dataType: string
+		lineageTag: ecb5a56c-41ad-41e4-a32c-9e17b300c0be
+		summarizeBy: none
+		sourceColumn: [Período]
+
+	column 'Mês e ano'
+		dataType: string
+		lineageTag: 6c30862d-382e-49dd-82d5-36cf20a9256e
+		summarizeBy: none
+		sourceColumn: [Mês e ano]
+		sortByColumn: 'Ordem mês'
+
+	column 'Ordem semana'
+		dataType: int64
+		formatString: 0
+		lineageTag: 952795a0-2fcf-4260-a97c-af32ae0540a4
+		summarizeBy: none
+		sourceColumn: [Ordem semana]
+
+	column 'Ordem mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ea4e4e3-26fb-403e-972f-f2bc2d265263
+		summarizeBy: none
+		sourceColumn: [Ordem mês]
+
+	partition Dim_Semana = calculated
+		mode: import
+		source =
+			VAR inicio = DATE ( 2025, 1, 1 )
+			VAR fim = DATE ( 2027, 12, 31 )
+			VAR dom0 = inicio - ( WEEKDAY ( inicio, 1 ) - 1 )
+			VAR n = INT ( ( fim - dom0 ) / 7 ) + 1
+			VAR base = SELECTCOLUMNS ( GENERATESERIES ( 0, n - 1 ), "Domingo", dom0 + [Value] * 7 )
+			VAR t1 = ADDCOLUMNS ( base, "Sábado", [Domingo] + 6 )
+			VAR t2 = ADDCOLUMNS ( t1, "Ano", YEAR ( [Sábado] ), "Mês nº", MONTH ( [Sábado] ) )
+			VAR t3 = ADDCOLUMNS (
+			    t2,
+			    "Semana do ano", INT ( ( [Sábado] - DATE ( [Ano], 1, 1 ) ) / 7 ) + 1,
+			    "Semana do mês", INT ( ( DAY ( [Sábado] ) - 1 ) / 7 ) + 1,
+			    "Mês", SWITCH ( [Mês nº], 1, "Janeiro", 2, "Fevereiro", 3, "Março", 4, "Abril", 5, "Maio", 6, "Junho", 7, "Julho", 8, "Agosto", 9, "Setembro", 10, "Outubro", 11, "Novembro", 12, "Dezembro" ),
+			    "Mês abrev", SWITCH ( [Mês nº], 1, "Jan", 2, "Fev", 3, "Mar", 4, "Abr", 5, "Mai", 6, "Jun", 7, "Jul", 8, "Ago", 9, "Set", 10, "Out", 11, "Nov", 12, "Dez" )
+			)
+			RETURN
+			    ADDCOLUMNS (
+			        t3,
+			        "Semana", "S" & FORMAT ( [Semana do ano], "00" ) & "/" & [Ano],
+			        "Período", FORMAT ( [Domingo], "dd/mm" ) & " a " & FORMAT ( [Sábado], "dd/mm" ),
+			        "Mês e ano", [Mês abrev] & "/" & RIGHT ( [Ano], 2 ),
+			        "Ordem semana", [Ano] * 100 + [Semana do ano],
+			        "Ordem mês", [Ano] * 100 + [Mês nº]
+			    )

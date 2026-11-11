@@ -1,0 +1,69 @@
+table Validacao_Resumo
+	lineageTag: 49b5446f-26e4-4540-b7d4-a750d819f845
+
+	column 'Código'
+		dataType: string
+		lineageTag: 2d9ddaa2-aaba-468a-bab7-1222861cc789
+		summarizeBy: none
+		sourceColumn: Código
+
+	column Arquivo
+		dataType: string
+		lineageTag: cc1d3a77-d585-4822-ada6-dfc4b6f53392
+		summarizeBy: none
+		sourceColumn: Arquivo
+
+	column Domingo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 457ff970-6f23-4659-9258-9a18fa698914
+		summarizeBy: none
+		sourceColumn: Domingo
+
+	column Linhas
+		dataType: int64
+		formatString: 0
+		lineageTag: 27643e28-33ce-4f0e-a173-3ef7fced3409
+		summarizeBy: none
+		sourceColumn: Linhas
+
+	column 'Venda total'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c0cdef3d-04f1-40da-891d-86516bee032e
+		summarizeBy: none
+		sourceColumn: Venda total
+
+	column 'Situação'
+		dataType: string
+		lineageTag: 02aad478-2029-47b2-a68b-bdbcc41dc5cd
+		summarizeBy: none
+		sourceColumn: Situação
+
+	column Erros
+		dataType: int64
+		formatString: 0
+		lineageTag: eaf3c7fb-057b-483a-999d-e89fd5530d2d
+		summarizeBy: none
+		sourceColumn: Erros
+
+	column Avisos
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ca9a2f5-d59d-4252-a8b4-48080110a264
+		summarizeBy: none
+		sourceColumn: Avisos
+
+	partition Validacao_Resumo = m
+		mode: import
+		source =
+				let
+				    Arquivos = Table.SelectRows(Folder.Files(PastaDemo & "\Relatorio"), each [Extension] = ".xlsx" and not Text.StartsWith([Name], "~$")),
+				    MaisRecente = Table.FirstN(Table.Sort(Arquivos, {{"Date modified", Order.Descending}}), 1),
+				    Aba = Excel.Workbook(MaisRecente{0}[Content], true, true){[Item = "RESUMO", Kind = "Sheet"]}[Data],
+				    Renomeado = Table.RenameColumns(Aba, {{"Rede", "Código"}, {"Semana (domingo)", "Domingo"}, {"Venda total (R$)", "Venda total"}}),
+				    Tipos = Table.TransformColumnTypes(Renomeado, {{"Código", type text}, {"Arquivo", type text}, {"Domingo", type date}, {"Linhas", Int64.Type}, {"Venda total", type number}, {"Situação", type text}, {"Erros", Int64.Type}, {"Avisos", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

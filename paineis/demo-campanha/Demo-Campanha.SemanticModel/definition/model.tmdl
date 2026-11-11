@@ -1,0 +1,26 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["PastaDemo","ft_VENDA_REDES","ft_ENTRADA","Validacao_Resumo","Validacao_Detalhe","dim_Redes"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table ft_VENDA_REDES
+ref table ft_ENTRADA
+ref table Validacao_Resumo
+ref table Validacao_Detalhe
+ref table dim_Redes
+ref table Dim_Semana
+ref table Entregas
+ref table Medidas
+ref expression PastaDemo
+
+ref cultureInfo pt-BR

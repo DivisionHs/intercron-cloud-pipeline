@@ -1,0 +1,145 @@
+table Medidas
+	lineageTag: a2695694-3407-4e37-bddb-f41cedf68b56
+
+	measure 'Vendas R$' = SUM ( ft_VENDA_REDES[Venda] )
+		formatString: #,0.00
+		displayFolder: 1 Vendas
+		lineageTag: 924f9776-5f7a-4c54-97ce-e4db226bc093
+
+	measure 'Volume (unid)' = SUM ( ft_VENDA_REDES[Volume] )
+		formatString: #,0
+		displayFolder: 1 Vendas
+		lineageTag: db77b90c-553f-4ef7-b605-26c5871b027d
+
+	measure 'Produtos vendidos' = DISTINCTCOUNT ( ft_VENDA_REDES[EAN] )
+		formatString: #,0
+		displayFolder: 1 Vendas
+		lineageTag: 9cf7e864-5c3b-4862-b920-583d9dda82f3
+
+	measure 'Vendas R$ semana anterior' = VAR d = MAX ( Dim_Semana[Domingo] ) RETURN CALCULATE ( [Vendas R$], REMOVEFILTERS ( Dim_Semana ), Dim_Semana[Domingo] = d - 7 )
+		formatString: #,0.00
+		displayFolder: 1 Vendas
+		lineageTag: 51340d16-fe22-4f64-bc6f-e37a1218c2f3
+
+	measure 'Variação vs semana anterior %' = DIVIDE ( [Vendas R$] - [Vendas R$ semana anterior], [Vendas R$ semana anterior] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Vendas
+		lineageTag: 78545c31-289b-4d16-9108-64e03d993795
+
+	measure 'Variação texto' = VAR v = [Variação vs semana anterior %] RETURN IF ( ISBLANK ( v ), "Sem semana anterior", IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs semana anterior" )
+		displayFolder: 1 Vendas
+		lineageTag: d41365d2-2bb3-477c-87ed-d5dd419af76c
+
+	measure 'Variação cor' = VAR v = [Variação vs semana anterior %] RETURN IF ( ISBLANK ( v ), "#6B6B6B", IF ( v >= 0, "#1E8E3E", "#D93025" ) )
+		displayFolder: 1 Vendas
+		lineageTag: 78ea1759-6c26-4135-a99e-4b7074583849
+
+	measure 'Rótulo semana selecionada' = VAR d = MAX ( Dim_Semana[Domingo] ) RETURN MAXX ( FILTER ( ALL ( Dim_Semana ), Dim_Semana[Domingo] = d ), [Semana] & " (" & [Período] & ")" )
+		displayFolder: 1 Vendas
+		lineageTag: a322f9aa-5d3a-4604-ba0f-3fc4f03c2ce8
+
+	measure 'Redes esperadas' = COUNTROWS ( Entregas )
+		formatString: 0
+		displayFolder: 2 Entregas
+		lineageTag: a6f36348-b364-4ab4-a65f-3b563e25e0f4
+
+	measure 'Redes com arquivo aprovado' = CALCULATE ( COUNTROWS ( Entregas ), Entregas[Status] = "Aprovado" )
+		formatString: 0
+		displayFolder: 2 Entregas
+		lineageTag: 100d0140-7232-4f35-bf01-46ff9a15a329
+
+	measure 'Entregas reprovadas' = CALCULATE ( COUNTROWS ( Entregas ), Entregas[Status] = "Reprovado" )
+		formatString: 0
+		displayFolder: 2 Entregas
+		lineageTag: aeafc29a-defc-45ce-871a-c6773db669a1
+
+	measure 'Entregas não enviadas' = CALCULATE ( COUNTROWS ( Entregas ), Entregas[Status] = "Não enviado" )
+		formatString: 0
+		displayFolder: 2 Entregas
+		lineageTag: e81314a2-8dcd-4aad-8bd7-cc0eada1d103
+
+	measure 'Redes pendentes' = [Redes esperadas] - [Redes com arquivo aprovado]
+		formatString: 0
+		displayFolder: 2 Entregas
+		lineageTag: 637d3bd0-c2b1-47cd-928a-3cec83dad84f
+
+	measure 'Entrega texto' = [Redes com arquivo aprovado] & " de " & [Redes esperadas] & " redes"
+		displayFolder: 2 Entregas
+		lineageTag: 84b2f755-21fc-46e0-9368-666ab93bddf2
+
+	measure '% de entrega' = DIVIDE ( [Redes com arquivo aprovado], [Redes esperadas] )
+		formatString: 0%
+		displayFolder: 2 Entregas
+		lineageTag: 13e93a53-e910-46dc-bf01-5068cadb4448
+
+	measure 'Status da entrega' = SELECTEDVALUE ( Entregas[Status] )
+		displayFolder: 2 Entregas
+		lineageTag: 2fd8b054-db90-48ed-9ea7-deed7921ce32
+
+	measure 'Status cor fundo' = SWITCH ( SELECTEDVALUE ( Entregas[Status] ), "Aprovado", "#C6EFCE", "Reprovado", "#FFC7CE", "Não enviado", "#FFEB9C" )
+		displayFolder: 2 Entregas
+		lineageTag: 495d60d9-1750-4dcb-8b08-493f705894dc
+
+	measure 'Status cor texto' = SWITCH ( SELECTEDVALUE ( Entregas[Status] ), "Aprovado", "#1E6B3A", "Reprovado", "#9C1C28", "Não enviado", "#7A5B00" )
+		displayFolder: 2 Entregas
+		lineageTag: c2497d84-1068-4b53-9afc-e8cd4728cfd2
+
+	measure 'Arquivos aprovados' = CALCULATE ( COUNTROWS ( Validacao_Resumo ), Validacao_Resumo[Situação] = "APROVADO" )
+		formatString: 0
+		displayFolder: 3 Validação
+		lineageTag: 9b440a6b-4830-4a77-8b4d-d097bbc9366a
+
+	measure 'Arquivos com atenção' = CALCULATE ( COUNTROWS ( Validacao_Resumo ), Validacao_Resumo[Situação] = "ATENÇÃO" )
+		formatString: 0
+		displayFolder: 3 Validação
+		lineageTag: bf78f670-c209-43be-9d1a-518490c414da
+
+	measure 'Arquivos reprovados' = CALCULATE ( COUNTROWS ( Validacao_Resumo ), Validacao_Resumo[Situação] = "REPROVADO" )
+		formatString: 0
+		displayFolder: 3 Validação
+		lineageTag: c016b9c2-ad8e-4e69-bc36-4f192ef17934
+
+	measure 'Situação cor fundo' = SWITCH ( SELECTEDVALUE ( Validacao_Resumo[Situação] ), "APROVADO", "#C6EFCE", "ATENÇÃO", "#FFEB9C", "REPROVADO", "#FFC7CE" )
+		displayFolder: 3 Validação
+		lineageTag: 0b1b688c-5979-4a12-890c-cf9440f4355d
+
+	measure 'Situação cor texto' = SWITCH ( SELECTEDVALUE ( Validacao_Resumo[Situação] ), "APROVADO", "#1E6B3A", "ATENÇÃO", "#7A5B00", "REPROVADO", "#9C1C28" )
+		displayFolder: 3 Validação
+		lineageTag: 5cbb6023-a812-43d3-b188-bad51ba9327e
+
+	measure 'Venda conferida (relatório)' = CALCULATE ( SUM ( Validacao_Resumo[Venda total] ), Validacao_Resumo[Situação] <> "REPROVADO" )
+		formatString: #,0.00
+		displayFolder: 4 Conferência
+		lineageTag: 0cf98a80-5695-4db3-9572-16abd149bb2d
+
+	measure 'Diferença painel x relatório' = [Vendas R$] - [Venda conferida (relatório)]
+		formatString: #,0.00;-#,0.00;0.00
+		displayFolder: 4 Conferência
+		lineageTag: 25bdf6a0-74db-44b8-91a7-abd86420b833
+
+	measure 'Conferência texto' = IF ( ISBLANK ( [Venda conferida (relatório)] ), "Sem arquivo aprovado", IF ( ABS ( [Diferença painel x relatório] ) < 0.01, "Confere", "Divergente" ) )
+		displayFolder: 4 Conferência
+		lineageTag: 18b86854-d4f4-4b2d-968d-df7ad275968d
+
+	measure 'Conferência cor fundo' = SWITCH ( [Conferência texto], "Confere", "#C6EFCE", "Divergente", "#FFC7CE", "#EEEEEE" )
+		displayFolder: 4 Conferência
+		lineageTag: 27de949c-df28-4abc-ab4e-03d5d1b5d514
+
+	measure 'Conferência cor texto' = SWITCH ( [Conferência texto], "Confere", "#1E6B3A", "Divergente", "#9C1C28", "#5B6B82" )
+		displayFolder: 4 Conferência
+		lineageTag: e206d16e-d5f6-4ac9-8e58-fcaeda890d81
+
+	column Coluna
+		dataType: string
+		isHidden
+		lineageTag: ee3b957a-bdc3-4c79-a608-8fc0503545a9
+		summarizeBy: none
+		sourceColumn: Coluna
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = #table({"Coluna"}, {})
+				in
+				    Fonte

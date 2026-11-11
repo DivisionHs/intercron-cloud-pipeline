@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "4c1eefa494f3e7d04648",
+  "displayName": "2. Quem enviou",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}
