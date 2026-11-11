@@ -89,7 +89,7 @@ table Medidas
 		displayFolder: 3 Validação
 		lineageTag: 9b440a6b-4830-4a77-8b4d-d097bbc9366a
 
-	measure 'Arquivos com atenção' = CALCULATE ( COUNTROWS ( Validacao_Resumo ), Validacao_Resumo[Situação] = "ATENÇÃO" )
+	measure 'Arquivos com atenção' = CALCULATE ( COUNTROWS ( Validacao_Resumo ), Validacao_Resumo[Situação] = "ATENÇÃO", Validacao_Resumo[Arquivo] <> "(sem arquivo)" )
 		formatString: 0
 		displayFolder: 3 Validação
 		lineageTag: bf78f670-c209-43be-9d1a-518490c414da
