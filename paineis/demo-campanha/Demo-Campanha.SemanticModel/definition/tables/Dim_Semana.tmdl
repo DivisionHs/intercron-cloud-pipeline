@@ -8,7 +8,7 @@ table Dim_Semana
 		summarizeBy: none
 		sourceColumn: [Domingo]
 
-	column 'Sábado'
+	column Sábado
 		dataType: dateTime
 		formatString: dd/mm/yyyy
 		lineageTag: c064ee61-0c43-49e1-a831-924238c0aac8
@@ -63,7 +63,7 @@ table Dim_Semana
 		sourceColumn: [Semana]
 		sortByColumn: 'Ordem semana'
 
-	column 'Período'
+	column Período
 		dataType: string
 		lineageTag: ecb5a56c-41ad-41e4-a32c-9e17b300c0be
 		summarizeBy: none
@@ -93,26 +93,27 @@ table Dim_Semana
 	partition Dim_Semana = calculated
 		mode: import
 		source =
-			VAR inicio = DATE ( 2025, 1, 1 )
-			VAR fim = DATE ( 2027, 12, 31 )
-			VAR dom0 = inicio - ( WEEKDAY ( inicio, 1 ) - 1 )
-			VAR n = INT ( ( fim - dom0 ) / 7 ) + 1
-			VAR base = SELECTCOLUMNS ( GENERATESERIES ( 0, n - 1 ), "Domingo", dom0 + [Value] * 7 )
-			VAR t1 = ADDCOLUMNS ( base, "Sábado", [Domingo] + 6 )
-			VAR t2 = ADDCOLUMNS ( t1, "Ano", YEAR ( [Sábado] ), "Mês nº", MONTH ( [Sábado] ) )
-			VAR t3 = ADDCOLUMNS (
-			    t2,
-			    "Semana do ano", INT ( ( [Sábado] - DATE ( [Ano], 1, 1 ) ) / 7 ) + 1,
-			    "Semana do mês", INT ( ( DAY ( [Sábado] ) - 1 ) / 7 ) + 1,
-			    "Mês", SWITCH ( [Mês nº], 1, "Janeiro", 2, "Fevereiro", 3, "Março", 4, "Abril", 5, "Maio", 6, "Junho", 7, "Julho", 8, "Agosto", 9, "Setembro", 10, "Outubro", 11, "Novembro", 12, "Dezembro" ),
-			    "Mês abrev", SWITCH ( [Mês nº], 1, "Jan", 2, "Fev", 3, "Mar", 4, "Abr", 5, "Mai", 6, "Jun", 7, "Jul", 8, "Ago", 9, "Set", 10, "Out", 11, "Nov", 12, "Dez" )
-			)
-			RETURN
-			    ADDCOLUMNS (
-			        t3,
-			        "Semana", "S" & FORMAT ( [Semana do ano], "00" ) & "/" & [Ano],
-			        "Período", FORMAT ( [Domingo], "dd/mm" ) & " a " & FORMAT ( [Sábado], "dd/mm" ),
-			        "Mês e ano", [Mês abrev] & "/" & RIGHT ( [Ano], 2 ),
-			        "Ordem semana", [Ano] * 100 + [Semana do ano],
-			        "Ordem mês", [Ano] * 100 + [Mês nº]
-			    )
+				VAR inicio = DATE ( 2025, 1, 1 )
+				VAR fim = DATE ( 2027, 12, 31 )
+				VAR dom0 = inicio - ( WEEKDAY ( inicio, 1 ) - 1 )
+				VAR n = INT ( ( fim - dom0 ) / 7 ) + 1
+				VAR base = SELECTCOLUMNS ( GENERATESERIES ( 0, n - 1 ), "Domingo", dom0 + [Value] * 7 )
+				VAR t1 = ADDCOLUMNS ( base, "Sábado", [Domingo] + 6 )
+				VAR t2 = ADDCOLUMNS ( t1, "Ano", YEAR ( [Sábado] ), "Mês nº", MONTH ( [Sábado] ) )
+				VAR t3 = ADDCOLUMNS (
+				    t2,
+				    "Semana do ano", INT ( ( [Sábado] - DATE ( [Ano], 1, 1 ) ) / 7 ) + 1,
+				    "Semana do mês", INT ( ( DAY ( [Sábado] ) - 1 ) / 7 ) + 1,
+				    "Mês", SWITCH ( [Mês nº], 1, "Janeiro", 2, "Fevereiro", 3, "Março", 4, "Abril", 5, "Maio", 6, "Junho", 7, "Julho", 8, "Agosto", 9, "Setembro", 10, "Outubro", 11, "Novembro", 12, "Dezembro" ),
+				    "Mês abrev", SWITCH ( [Mês nº], 1, "Jan", 2, "Fev", 3, "Mar", 4, "Abr", 5, "Mai", 6, "Jun", 7, "Jul", 8, "Ago", 9, "Set", 10, "Out", 11, "Nov", 12, "Dez" )
+				)
+				RETURN
+				    ADDCOLUMNS (
+				        t3,
+				        "Semana", "S" & FORMAT ( [Semana do ano], "00" ) & "/" & [Ano],
+				        "Período", FORMAT ( [Domingo], "dd/mm" ) & " a " & FORMAT ( [Sábado], "dd/mm" ),
+				        "Mês e ano", [Mês abrev] & "/" & RIGHT ( [Ano], 2 ),
+				        "Ordem semana", [Ano] * 100 + [Semana do ano],
+				        "Ordem mês", [Ano] * 100 + [Mês nº]
+				    )
+

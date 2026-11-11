@@ -143,3 +143,4 @@ table Medidas
 				    Fonte = #table({"Coluna"}, {})
 				in
 				    Fonte
+

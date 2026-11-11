@@ -1,5 +1,5 @@
 relationship 11d83c81-3bef-4860-9c6b-00dc8e00d261
-	fromColumn: ft_VENDA_REDES.'Código'
+	fromColumn: ft_VENDA_REDES.Código
 	toColumn: dim_Redes.'Código do arquivo'
 
 relationship a123b968-b759-41d5-b625-d029125f135b
@@ -7,7 +7,7 @@ relationship a123b968-b759-41d5-b625-d029125f135b
 	toColumn: Dim_Semana.Domingo
 
 relationship 752b0e9f-57e6-4be1-8d8d-25f52a88f1f3
-	fromColumn: Entregas.'Código'
+	fromColumn: Entregas.Código
 	toColumn: dim_Redes.'Código do arquivo'
 
 relationship 3eea95a3-5962-42bb-b019-9c3d019b88db
@@ -15,7 +15,7 @@ relationship 3eea95a3-5962-42bb-b019-9c3d019b88db
 	toColumn: Dim_Semana.Domingo
 
 relationship a5ead2b1-4d03-4b09-b7a2-3a4cf8d21c8e
-	fromColumn: Validacao_Resumo.'Código'
+	fromColumn: Validacao_Resumo.Código
 	toColumn: dim_Redes.'Código do arquivo'
 
 relationship ebab6cfc-bb97-4f63-9e0b-4dc7e497ca5b
@@ -23,5 +23,6 @@ relationship ebab6cfc-bb97-4f63-9e0b-4dc7e497ca5b
 	toColumn: Dim_Semana.Domingo
 
 relationship a9fdae11-d81f-417f-ac85-8d2a85b944ad
-	fromColumn: Validacao_Detalhe.'Código'
+	fromColumn: Validacao_Detalhe.Código
 	toColumn: dim_Redes.'Código do arquivo'
+

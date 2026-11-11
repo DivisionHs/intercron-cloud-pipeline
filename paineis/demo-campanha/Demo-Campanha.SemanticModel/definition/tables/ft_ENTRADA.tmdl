@@ -7,7 +7,7 @@ table ft_ENTRADA
 		summarizeBy: none
 		sourceColumn: Arquivo
 
-	column 'Código'
+	column Código
 		dataType: string
 		lineageTag: e30876d3-8483-400d-9b42-a41588afe55e
 		summarizeBy: none
@@ -20,12 +20,16 @@ table ft_ENTRADA
 		summarizeBy: none
 		sourceColumn: Data no nome
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Domingo
 		dataType: dateTime
 		formatString: dd/mm/yyyy
 		lineageTag: 4020fc28-986e-4f57-aa7e-79645e650fdc
 		summarizeBy: none
 		sourceColumn: Domingo
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition ft_ENTRADA = m
 		mode: import
@@ -42,3 +46,4 @@ table ft_ENTRADA
 				    Renomeado
 
 	annotation PBI_ResultType = Table
+

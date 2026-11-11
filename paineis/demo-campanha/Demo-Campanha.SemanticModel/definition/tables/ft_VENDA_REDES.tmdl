@@ -33,7 +33,7 @@ table ft_VENDA_REDES
 		summarizeBy: none
 		sourceColumn: Volume
 
-	column 'Código'
+	column Código
 		dataType: string
 		lineageTag: 305b1939-a002-4e21-821f-2fc40263e20a
 		summarizeBy: none
@@ -45,6 +45,8 @@ table ft_VENDA_REDES
 		lineageTag: c35873e9-0ab2-43cf-be31-30b3579d0da9
 		summarizeBy: none
 		sourceColumn: Domingo
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition ft_VENDA_REDES = m
 		mode: import
@@ -63,3 +65,4 @@ table ft_VENDA_REDES
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

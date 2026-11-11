@@ -1,7 +1,7 @@
 table Validacao_Detalhe
 	lineageTag: 9909cb40-9047-4591-9818-c26afce06252
 
-	column 'Código'
+	column Código
 		dataType: string
 		lineageTag: 64ee648d-6b00-4ff2-a2f1-3a276781e0d3
 		summarizeBy: none
@@ -44,3 +44,4 @@ table Validacao_Detalhe
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

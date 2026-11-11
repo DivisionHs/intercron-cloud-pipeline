@@ -30,3 +30,4 @@ table dim_Redes
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

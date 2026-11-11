@@ -1,7 +1,7 @@
 table Validacao_Resumo
 	lineageTag: 49b5446f-26e4-4540-b7d4-a750d819f845
 
-	column 'Código'
+	column Código
 		dataType: string
 		lineageTag: 2d9ddaa2-aaba-468a-bab7-1222861cc789
 		summarizeBy: none
@@ -20,6 +20,8 @@ table Validacao_Resumo
 		summarizeBy: none
 		sourceColumn: Domingo
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Linhas
 		dataType: int64
 		formatString: 0
@@ -34,7 +36,7 @@ table Validacao_Resumo
 		summarizeBy: none
 		sourceColumn: Venda total
 
-	column 'Situação'
+	column Situação
 		dataType: string
 		lineageTag: 02aad478-2029-47b2-a68b-bdbcc41dc5cd
 		summarizeBy: none
@@ -67,3 +69,4 @@ table Validacao_Resumo
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

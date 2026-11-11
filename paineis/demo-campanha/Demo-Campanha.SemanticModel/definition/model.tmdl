@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["PastaDemo","ft_VENDA_REDES","ft_ENTRADA","Validacao_Resumo","Validacao_Detalhe","dim_Redes"]
+annotation PBI_QueryOrder = ["PastaDemo","ft_VENDA_REDES","ft_ENTRADA","Validacao_Resumo","Validacao_Detalhe","dim_Redes","Medidas"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -21,6 +21,6 @@ ref table dim_Redes
 ref table Dim_Semana
 ref table Entregas
 ref table Medidas
-ref expression PastaDemo
 
 ref cultureInfo pt-BR
+
