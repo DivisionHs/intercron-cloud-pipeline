@@ -21,3 +21,7 @@ Definição do modelo publicado: `GET /v1/workspaces/{id}/semanticModels/{id}/ge
 | `refazer_pagina3.py` | Refaz a página 3 no layout do wireframe, acrescenta as medidas ao TMDL e liga os 8 filtros entre as páginas 1 e 3 |
 
 Observação: `pbir_visuais.cartao_bloco` ganhou o parâmetro `casas` (casas decimais; 0 para contagens). Para checar uma medida de texto ou de cor, testar por DAX antes de gravar no TMDL. Em Git Bash, o `az` precisa de `MSYS_NO_PATHCONV=1` quando o argumento começa com `/`.
+
+## Conversão para PBIP e migração do Acompanhamento Semanal (16/11/2026)
+- `pbix_para_pbip.py <pbix> <pasta_extraida_pbi_tools> <saida> <nome>`: converte um `.pbix` (relatório em PBIR) em projeto PBIP, sem alterar o arquivo. Extrair antes com `pbi-tools extract ... -modelSerialization Raw` em caminho curto.
+- `migrar_acompanhamento_semanal_sharepoint.py <pasta_do_pbip> <nome>`: troca as fontes locais do PBIP do Acompanhamento Semanal pelo SharePoint e refaz `ft_PRECOS` e `ft_CUSTOS`; guarda o modelo anterior em `_backup_modelo_caminho_local/`.

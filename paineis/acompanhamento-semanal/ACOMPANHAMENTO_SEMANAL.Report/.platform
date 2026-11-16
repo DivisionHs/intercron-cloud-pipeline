@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ACOMPANHAMENTO_SEMANAL"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1de68ce4-f7b8-4c08-94e6-08b4e2a6e4e7"
+  }
+}
