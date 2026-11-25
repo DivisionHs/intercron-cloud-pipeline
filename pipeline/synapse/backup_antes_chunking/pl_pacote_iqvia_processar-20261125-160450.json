@@ -1,0 +1,528 @@
+{
+  "id": "/subscriptions/a4c15772-6a59-4ae9-a866-f08c23abcee7/resourceGroups/Rg-intercron-bi/providers/Microsoft.Synapse/workspaces/synapse-intercron-bi/pipelines/pl_pacote_iqvia_processar",
+  "name": "pl_pacote_iqvia_processar",
+  "type": "Microsoft.Synapse/workspaces/pipelines",
+  "properties": {
+    "activities": [
+      {
+        "name": "cp_ftp_zip",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.03:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "inputs": [
+          {
+            "referenceName": "ds_ftp_iqvia_pasta",
+            "type": "DatasetReference",
+            "parameters": {}
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_bronze_entrada_zip",
+            "type": "DatasetReference",
+            "parameters": {
+              "periodo": {
+                "value": "@pipeline().parameters.periodo",
+                "type": "Expression"
+              }
+            }
+          }
+        ],
+        "typeProperties": {
+          "enableStaging": false,
+          "source": {
+            "type": "BinarySource",
+            "formatSettings": {
+              "type": "BinaryReadSettings"
+            },
+            "storeSettings": {
+              "type": "SftpReadSettings",
+              "recursive": false,
+              "wildcardFileName": {
+                "value": "@pipeline().parameters.zip",
+                "type": "Expression"
+              },
+              "disableChunking": false,
+              "deleteFilesAfterCompletion": false
+            }
+          },
+          "sink": {
+            "type": "BinarySink",
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            }
+          }
+        }
+      },
+      {
+        "name": "tam_ftp",
+        "type": "GetMetadata",
+        "dependsOn": [
+          {
+            "activity": "cp_ftp_zip",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "dataset": {
+            "referenceName": "ds_ftp_iqvia_arquivo",
+            "type": "DatasetReference",
+            "parameters": {
+              "arquivo": {
+                "value": "@pipeline().parameters.zip",
+                "type": "Expression"
+              }
+            }
+          },
+          "fieldList": [
+            "size"
+          ],
+          "storeSettings": {
+            "type": "SftpReadSettings",
+            "disableChunking": false
+          },
+          "formatSettings": {
+            "type": "BinaryReadSettings"
+          }
+        }
+      },
+      {
+        "name": "tam_lake",
+        "type": "GetMetadata",
+        "dependsOn": [
+          {
+            "activity": "tam_ftp",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "dataset": {
+            "referenceName": "ds_bronze_zip_arquivo",
+            "type": "DatasetReference",
+            "parameters": {
+              "periodo": {
+                "value": "@pipeline().parameters.periodo",
+                "type": "Expression"
+              },
+              "arquivo": {
+                "value": "@pipeline().parameters.zip",
+                "type": "Expression"
+              }
+            }
+          },
+          "fieldList": [
+            "size"
+          ],
+          "storeSettings": {
+            "type": "AzureBlobFSReadSettings",
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {
+            "type": "BinaryReadSettings"
+          }
+        }
+      },
+      {
+        "name": "confere_tamanho",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "tam_lake",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(activity('tam_ftp').output.size, activity('tam_lake').output.size)",
+            "type": "Expression"
+          },
+          "ifFalseActivities": [
+            {
+              "name": "tamanho_diferente",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": "O ZIP no lake tem tamanho diferente do ZIP no FTP; a copia nao foi aceita.",
+                "errorCode": "ZIP_TAMANHO"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "cp_zip_para_txt",
+        "type": "Copy",
+        "dependsOn": [
+          {
+            "activity": "confere_tamanho",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "inputs": [
+          {
+            "referenceName": "ds_bronze_entrada_zip_origem",
+            "type": "DatasetReference",
+            "parameters": {
+              "periodo": {
+                "value": "@pipeline().parameters.periodo",
+                "type": "Expression"
+              }
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_bronze_entrada_txt",
+            "type": "DatasetReference",
+            "parameters": {
+              "periodo": {
+                "value": "@pipeline().parameters.periodo",
+                "type": "Expression"
+              }
+            }
+          }
+        ],
+        "typeProperties": {
+          "enableStaging": false,
+          "source": {
+            "type": "BinarySource",
+            "formatSettings": {
+              "type": "BinaryReadSettings",
+              "compressionProperties": {
+                "type": "ZipDeflateReadSettings",
+                "preserveZipFileNameAsFolder": false
+              }
+            },
+            "storeSettings": {
+              "type": "AzureBlobFSReadSettings",
+              "recursive": false,
+              "wildcardFileName": "*.zip",
+              "deleteFilesAfterCompletion": false
+            }
+          },
+          "sink": {
+            "type": "BinarySink",
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            }
+          }
+        }
+      },
+      {
+        "name": "grava_parametros",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "cp_zip_para_txt",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "url": "https://stintercronbi.blob.core.windows.net/bronze/iqvia/robo/job_parametros.json",
+          "method": "PUT",
+          "authentication": {
+            "type": "MSI",
+            "resource": "https://storage.azure.com/"
+          },
+          "body": {
+            "value": "@concat('{\"periodo\":\"', pipeline().parameters.periodo, '\",\"publicar\":true,\"memoria_gb\":6,\"threads\":4,\"paralelo_gold\":2}')",
+            "type": "Expression"
+          },
+          "headers": {
+            "x-ms-blob-type": "BlockBlob",
+            "x-ms-version": "2021-08-06",
+            "Content-Type": "application/json"
+          }
+        }
+      },
+      {
+        "name": "fim_anterior_job",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "grava_parametros",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "url": "https://management.azure.com/subscriptions/a4c15772-6a59-4ae9-a866-f08c23abcee7/resourceGroups/Rg-intercron-bi/providers/Microsoft.ContainerInstance/containerGroups/aci-iqvia-job?api-version=2023-05-01",
+          "method": "GET",
+          "authentication": {
+            "type": "MSI",
+            "resource": "https://management.azure.com/"
+          }
+        }
+      },
+      {
+        "name": "set_fim_anterior",
+        "type": "SetVariable",
+        "dependsOn": [
+          {
+            "activity": "fim_anterior_job",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "fim_anterior",
+          "value": {
+            "value": "@if(contains(activity('fim_anterior_job').output.properties.containers[0].properties.instanceView.currentState, 'finishTime'), string(coalesce(activity('fim_anterior_job').output.properties.containers[0].properties.instanceView.currentState.finishTime, '')), '')",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "inicia_job",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "set_fim_anterior",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "url": "https://management.azure.com/subscriptions/a4c15772-6a59-4ae9-a866-f08c23abcee7/resourceGroups/Rg-intercron-bi/providers/Microsoft.ContainerInstance/containerGroups/aci-iqvia-job/start?api-version=2023-05-01",
+          "method": "POST",
+          "authentication": {
+            "type": "MSI",
+            "resource": "https://management.azure.com/"
+          },
+          "body": "{}"
+        }
+      },
+      {
+        "name": "aguarda_job",
+        "type": "Until",
+        "dependsOn": [
+          {
+            "activity": "inicia_job",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@and(equals(variables('estado_job'), 'Terminated'), not(equals(variables('fim_job'), variables('fim_anterior'))))",
+            "type": "Expression"
+          },
+          "timeout": "0.02:30:00",
+          "activities": [
+            {
+              "name": "espera_60s",
+              "type": "Wait",
+              "dependsOn": [],
+              "typeProperties": {
+                "waitTimeInSeconds": 60
+              }
+            },
+            {
+              "name": "consulta_job",
+              "type": "WebActivity",
+              "dependsOn": [
+                {
+                  "activity": "espera_60s",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "timeout": "0.00:05:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "typeProperties": {
+                "url": "https://management.azure.com/subscriptions/a4c15772-6a59-4ae9-a866-f08c23abcee7/resourceGroups/Rg-intercron-bi/providers/Microsoft.ContainerInstance/containerGroups/aci-iqvia-job?api-version=2023-05-01",
+                "method": "GET",
+                "authentication": {
+                  "type": "MSI",
+                  "resource": "https://management.azure.com/"
+                }
+              }
+            },
+            {
+              "name": "set_estado",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "consulta_job",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "variableName": "estado_job",
+                "value": {
+                  "value": "@string(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.state)",
+                  "type": "Expression"
+                }
+              }
+            },
+            {
+              "name": "set_fim",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "set_estado",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "variableName": "fim_job",
+                "value": {
+                  "value": "@if(contains(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState, 'finishTime'), string(coalesce(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.finishTime, '')), '')",
+                  "type": "Expression"
+                }
+              }
+            },
+            {
+              "name": "set_codigo",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "set_fim",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "variableName": "codigo_job",
+                "value": {
+                  "value": "@if(contains(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState, 'exitCode'), string(coalesce(activity('consulta_job').output.properties.containers[0].properties.instanceView.currentState.exitCode, -1)), '-1')",
+                  "type": "Expression"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "confere_job",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "aguarda_job",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(variables('codigo_job'), '0')",
+            "type": "Expression"
+          },
+          "ifFalseActivities": [
+            {
+              "name": "job_com_erro",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": "O job do contêiner terminou com erro; veja bronze/iqvia/logs/<periodo>/.",
+                "errorCode": "JOB_ERRO"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "annotations": [
+      "iqvia",
+      "mensal"
+    ],
+    "parameters": {
+      "periodo": {
+        "type": "string"
+      },
+      "zip": {
+        "type": "string"
+      }
+    },
+    "variables": {
+      "fim_anterior": {
+        "type": "String"
+      },
+      "estado_job": {
+        "type": "String"
+      },
+      "fim_job": {
+        "type": "String"
+      },
+      "codigo_job": {
+        "type": "String"
+      }
+    },
+    "lastPublishTime": "2026-11-25T11:37:17Z"
+  },
+  "etag": "4900ac37-0000-0b00-0000-6b06c86d0000"
+}

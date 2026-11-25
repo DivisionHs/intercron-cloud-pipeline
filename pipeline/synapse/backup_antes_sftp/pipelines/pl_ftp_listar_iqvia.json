@@ -1,0 +1,47 @@
+{
+  "id": "/subscriptions/a4c15772-6a59-4ae9-a866-f08c23abcee7/resourceGroups/Rg-intercron-bi/providers/Microsoft.Synapse/workspaces/synapse-intercron-bi/pipelines/pl_ftp_listar_iqvia",
+  "name": "pl_ftp_listar_iqvia",
+  "type": "Microsoft.Synapse/workspaces/pipelines",
+  "properties": {
+    "activities": [
+      {
+        "name": "Get Metadata1",
+        "type": "GetMetadata",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "dataset": {
+            "referenceName": "ds_ftp_iqvia_pasta",
+            "type": "DatasetReference",
+            "parameters": {}
+          },
+          "fieldList": [
+            "childItems"
+          ],
+          "storeSettings": {
+            "type": "FtpReadSettings",
+            "enablePartitionDiscovery": false,
+            "useBinaryTransfer": true,
+            "disableChunking": false
+          },
+          "formatSettings": {
+            "type": "BinaryReadSettings"
+          }
+        }
+      }
+    ],
+    "policy": {
+      "elapsedTimeMetric": {}
+    },
+    "annotations": [],
+    "lastPublishTime": "2026-10-30T01:38:26Z"
+  },
+  "etag": "9506f25f-0000-0b00-0000-6ae3f5120000"
+}

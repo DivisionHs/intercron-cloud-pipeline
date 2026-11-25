@@ -42,7 +42,7 @@ def dep(*nomes, cond="Succeeded"):
 
 
 def get_metadata(nome, dataset, campos, depende=(), ftp=False):
-    store = ({"type": "FtpReadSettings", "useBinaryTransfer": True, "disableChunking": False}
+    store = ({"type": "SftpReadSettings", "disableChunking": False}
              if ftp else {"type": "AzureBlobFSReadSettings", "enablePartitionDiscovery": False})
     return {"name": nome, "type": "GetMetadata", "dependsOn": dep(*depende), "policy": politica("0.00:10:00", 1),
             "typeProperties": {"dataset": dataset, "fieldList": campos, "storeSettings": store,
@@ -80,9 +80,9 @@ def pipeline(nome, atividades, parametros=None, variaveis=None):
 def datasets():
     return {
         "ds_ftp_iqvia_arquivo": {"properties": {
-            "type": "Binary", "linkedServiceName": {"referenceName": "ls_ftp_iqvia", "type": "LinkedServiceReference"},
+            "type": "Binary", "linkedServiceName": {"referenceName": "ls_sftp_iqvia", "type": "LinkedServiceReference"},
             "parameters": {"arquivo": {"type": "string"}},
-            "typeProperties": {"location": {"type": "FtpServerLocation", "fileName": expr("@dataset().arquivo")}}}},
+            "typeProperties": {"location": {"type": "SftpLocation", "fileName": expr("@dataset().arquivo")}}}},
         "ds_bronze_zip_arquivo": {"properties": {
             "type": "Binary", "linkedServiceName": {"referenceName": LS_LAKE, "type": "LinkedServiceReference"},
             "parameters": {"periodo": {"type": "string"}, "arquivo": {"type": "string"}},
@@ -116,8 +116,8 @@ def pl_processar():
                  "outputs": [ds_ref("ds_bronze_entrada_zip", periodo=P)],
                  "typeProperties": {"enableStaging": False,
                                     "source": {"type": "BinarySource", "formatSettings": {"type": "BinaryReadSettings"},
-                                               "storeSettings": {"type": "FtpReadSettings", "recursive": False,
-                                                                 "wildcardFileName": expr(Z), "useBinaryTransfer": True,
+                                               "storeSettings": {"type": "SftpReadSettings", "recursive": False,
+                                                                 "wildcardFileName": expr(Z),
                                                                  "disableChunking": False, "deleteFilesAfterCompletion": False}},
                                     "sink": {"type": "BinarySink", "storeSettings": {"type": "AzureBlobFSWriteSettings"}}}}
     descompacta = {"name": "cp_zip_para_txt", "type": "Copy", "dependsOn": dep("confere_tamanho"), "policy": politica("0.02:00:00", 1),

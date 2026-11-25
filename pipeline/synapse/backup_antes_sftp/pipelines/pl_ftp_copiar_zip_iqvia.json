@@ -1,0 +1,65 @@
+{
+  "id": "/subscriptions/a4c15772-6a59-4ae9-a866-f08c23abcee7/resourceGroups/Rg-intercron-bi/providers/Microsoft.Synapse/workspaces/synapse-intercron-bi/pipelines/pl_ftp_copiar_zip_iqvia",
+  "name": "pl_ftp_copiar_zip_iqvia",
+  "type": "Microsoft.Synapse/workspaces/pipelines",
+  "properties": {
+    "activities": [
+      {
+        "name": "cp_ftp_zip_para_entrada",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "source": {
+            "type": "BinarySource",
+            "storeSettings": {
+              "type": "FtpReadSettings",
+              "recursive": false,
+              "wildcardFileName": "RPE_117_FF_PCP_VAREJO_M_ASSIFARMA_*.zip",
+              "useBinaryTransfer": true,
+              "deleteFilesAfterCompletion": false,
+              "disableChunking": false
+            },
+            "formatSettings": {
+              "type": "BinaryReadSettings"
+            }
+          },
+          "sink": {
+            "type": "BinarySink",
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            }
+          },
+          "enableStaging": false
+        },
+        "inputs": [
+          {
+            "referenceName": "ds_ftp_iqvia_pasta",
+            "type": "DatasetReference",
+            "parameters": {}
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_bronze_entrada_zip",
+            "type": "DatasetReference",
+            "parameters": {}
+          }
+        ]
+      }
+    ],
+    "policy": {
+      "elapsedTimeMetric": {}
+    },
+    "annotations": [],
+    "lastPublishTime": "2026-11-02T22:00:50Z"
+  },
+  "etag": "5403bdc3-0000-0b00-0000-6ae908120000"
+}

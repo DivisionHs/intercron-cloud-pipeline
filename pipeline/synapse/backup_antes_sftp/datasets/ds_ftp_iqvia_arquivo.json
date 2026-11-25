@@ -1,0 +1,27 @@
+{
+  "id": "/subscriptions/a4c15772-6a59-4ae9-a866-f08c23abcee7/resourceGroups/Rg-intercron-bi/providers/Microsoft.Synapse/workspaces/synapse-intercron-bi/datasets/ds_ftp_iqvia_arquivo",
+  "name": "ds_ftp_iqvia_arquivo",
+  "type": "Microsoft.Synapse/workspaces/datasets",
+  "properties": {
+    "type": "Binary",
+    "linkedServiceName": {
+      "referenceName": "ls_ftp_iqvia",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "arquivo": {
+        "type": "string"
+      }
+    },
+    "typeProperties": {
+      "location": {
+        "type": "FtpServerLocation",
+        "fileName": {
+          "value": "@dataset().arquivo",
+          "type": "Expression"
+        }
+      }
+    }
+  },
+  "etag": "5c03937b-0000-0b00-0000-6ae93be60000"
+}
