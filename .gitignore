@@ -21,3 +21,6 @@ __pycache__/
 
 # Painel antigo da Intercron (pbix com dados, modelo e definicao do relatorio): produto do cliente
 documentacao/processo-antigo/DESEMPENHO IQVIA/
+
+# Copias de linked services do Synapse feitas antes de trocas (trazem usuario, host e credencial criptografada do IQVIA)
+pipeline/synapse/backup_antes_ir/
