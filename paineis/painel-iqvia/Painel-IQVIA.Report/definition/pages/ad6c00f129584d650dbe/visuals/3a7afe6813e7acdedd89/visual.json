@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "3a7afe6813e7acdedd89",
   "position": {
-    "x": 1700,
-    "y": 10,
+    "x": 1700.0539083557951,
+    "y": 27.169811320754715,
     "z": 6000,
-    "height": 70,
-    "width": 180,
+    "height": 34.932614555256066,
+    "width": 179.83827493261455,
     "tabOrder": 6000
   },
   "visual": {
@@ -21,11 +21,12 @@
                   {
                     "value": "←  Página 1",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "fontSize": "14pt"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               }
             ]
           }

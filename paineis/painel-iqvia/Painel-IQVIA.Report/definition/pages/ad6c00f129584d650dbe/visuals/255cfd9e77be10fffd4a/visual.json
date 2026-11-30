@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "255cfd9e77be10fffd4a",
   "position": {
-    "x": 759.4609164420485,
-    "y": 294.9865229110512,
+    "x": 759.46091644204853,
+    "y": 294.98652291105122,
     "z": 25000,
-    "height": 709.0026954177897,
+    "height": 709.00269541778971,
     "width": 1120.431266846361,
     "tabOrder": 25000
   },
@@ -53,24 +53,6 @@
             }
           ]
         },
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Vende MP na matriz"
-                }
-              },
-              "queryRef": "Medidas.Vende MP na matriz",
-              "nativeQueryRef": "Vende MP na matriz"
-            }
-          ]
-        },
         "Tooltips": {
           "projections": [
             {
@@ -102,6 +84,24 @@
               "queryRef": "Medidas.Dica célula matriz",
               "nativeQueryRef": "Dica célula matriz",
               "displayName": "Faturamento do produto na rede"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Vende MP na matriz"
+                }
+              },
+              "queryRef": "Medidas.Vende MP na matriz",
+              "nativeQueryRef": "Vende MP na matriz"
             }
           ]
         }
@@ -260,7 +260,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "41.30334902537177D"
+                  "Value": "50.170042965359244D"
                 }
               }
             }
@@ -630,7 +630,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "51.530987909813746D"
+                  "Value": "59.36677359486526D"
                 }
               }
             }
@@ -654,6 +654,43 @@
                     "Right": {
                       "Literal": {
                         "Value": "'DROGA LIDER'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70.93798895003553D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "vw_gold_vendas_mensal"
+                          }
+                        },
+                        "Property": "DS_REDE"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'DROGARIA MODERNA'"
                       }
                     }
                   }
@@ -900,34 +937,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "c7026176817514a16ea5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "vw_gold_dim_produto"
-              }
-            },
-            "Property": "DS_PRODUTO_LONGO"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "45fc100516ae47b311a6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Medidas"
-              }
-            },
-            "Property": "Vende MP na matriz"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

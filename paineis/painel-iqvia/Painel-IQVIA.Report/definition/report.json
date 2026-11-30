@@ -39,6 +39,9 @@
       }
     ]
   },
+  "publicCustomVisuals": [
+    "TableHeatMap1443716069308"
+  ],
   "resourcePackages": [
     {
       "name": "SharedResources",

@@ -4,5 +4,6 @@
   "displayName": "4. Redes e marca exclusiva",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visibility": "HiddenInViewMode"
 }
