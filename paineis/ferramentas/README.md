@@ -25,3 +25,10 @@ Observação: `pbir_visuais.cartao_bloco` ganhou o parâmetro `casas` (casas dec
 ## Conversão para PBIP e migração do Acompanhamento Semanal (16/11/2026)
 - `pbix_para_pbip.py <pbix> <pasta_extraida_pbi_tools> <saida> <nome>`: converte um `.pbix` (relatório em PBIR) em projeto PBIP, sem alterar o arquivo. Extrair antes com `pbi-tools extract ... -modelSerialization Raw` em caminho curto.
 - `migrar_acompanhamento_semanal_sharepoint.py <pasta_do_pbip> <nome>`: troca as fontes locais do PBIP do Acompanhamento Semanal pelo SharePoint e refaz `ft_PRECOS` e `ft_CUSTOS`; guarda o modelo anterior em `_backup_modelo_caminho_local/`.
+
+## PBIP unificado (20/11/2026)
+| Arquivo | Função |
+|---|---|
+| `gerar_pbip_unificado.py` | Gera `unificado-redes-campanha` (Desempenho das Redes + Campanha de Vendas em um PBIP, 3 páginas, modelo TMDL a partir dos .xlsx da base nova). Validar com `PBIP_RAIZ` e `PBIP_NOME` em `validar_pbip.py` |
+
+`gerar_pbip_unificado.py` (20/11/2026): ajustes após as três aberturas pelo Davi (botões com caixa de texto e botão transparente, medidas de meses fechados, rótulo de campanha, barras ordenadas). Rodar apaga e recria a pasta do projeto (README do projeto é restaurado à mão).
