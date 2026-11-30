@@ -32,3 +32,20 @@ Observação: `pbir_visuais.cartao_bloco` ganhou o parâmetro `casas` (casas dec
 | `gerar_pbip_unificado.py` | Gera `unificado-redes-campanha` (Desempenho das Redes + Campanha de Vendas em um PBIP, 3 páginas, modelo TMDL a partir dos .xlsx da base nova). Validar com `PBIP_RAIZ` e `PBIP_NOME` em `validar_pbip.py` |
 
 `gerar_pbip_unificado.py` (20/11/2026): ajustes após as três aberturas pelo Davi (botões com caixa de texto e botão transparente, medidas de meses fechados, rótulo de campanha, barras ordenadas). Rodar apaga e recria a pasta do projeto (README do projeto é restaurado à mão).
+
+## Wireframes do Painel IQVIA (25/11 a 30/11/2026)
+| Arquivo | Função |
+|---|---|
+| `gerar_wireframe_iqvia_v1.js` a `_v5.js`, `_alt_p1a3.js`, `_p3_v1.js` | Versões anteriores do deck (histórico) |
+| `gerar_wireframe_iqvia_v6.js` | Versão atual: 5 páginas de painel, slide de nome do painel, "Para decidir na reunião" e "Encerramento" do deck. A página de fechamento dentro do painel é melhoria futura (código em `Mind/01-Projetos/Intercron/Wireframes/Ideia-futura-pagina-de-fechamento-no-painel/pagina6-fechamento-no-painel.js.txt`). Saídas: `node gerar_wireframe_iqvia_v6.js <arquivo.pptx>`; com `COM_ESTUDO=1` gera a versão de trabalho (matriz de cobertura, colunas não usadas, mapeamento nativo). Precisa de pptxgenjs 3.12 em `NODE_PATH` |
+| `medidas_painel.py`, `medidas_wireframe.py`, `dax.py`, `cruzar_lojas.py` | Consultas de leitura ao modelo publicado (medidas definidas inline) e o cruzamento do código da loja IQVIA com a `dim_loja` do Campanha (95,7%). As consultas DAX usadas nos números estão em `Mind/01-Projetos/Intercron/Wireframes/consultas-dax-v6/` |
+
+Documentação completa: `Mind/01-Projetos/Intercron/Painel-Mercado-e-Marca-Propria-Decisoes-e-Estado-2026-11-30.md`.
+
+## Wireframe do painel unificado, Desempenho das Redes + Campanha de Vendas (30/11/2026)
+| Arquivo | Função |
+|---|---|
+| `gerar_wireframe_unificado_v5.js` | Deck v5: padrão do painel, cinco páginas com dados reais, pastas hoje e a partir de 2027, acesso das redes, decisões e próximos passos. `node gerar_wireframe_unificado_v5.js <arquivo.pptx>`; com `COM_ESTUDO=1` acrescenta o slide interno do visual nativo de cada elemento. Só visuais nativos do Power BI. Lê os números de `Mind/01-Projetos/Intercron/Base-Nova-Build/wireframe_v5/*.json` (fora do Git). Precisa de pptxgenjs 3.12 em `NODE_PATH` |
+| Scripts `12` e `13` da base nova (em `Mind/01-Projetos/Intercron/Base-Nova-Build/scripts/`) | Geram esses JSON, somente leitura da `BASE_CAMPANHAS.xlsx` no OneDrive da Intercron. Precisam de `openpyxl` |
+
+Documentação: `Mind/01-Projetos/Intercron/Painel-Unificado-Novas-Telas-v5-Proposta-2026-11-30.md`.
