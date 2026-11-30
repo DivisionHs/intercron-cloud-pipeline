@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DESEMPENHO_REDES"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c7c90fe0-9196-4ac9-98a9-4dcbca6a2fab"
+  }
+}
