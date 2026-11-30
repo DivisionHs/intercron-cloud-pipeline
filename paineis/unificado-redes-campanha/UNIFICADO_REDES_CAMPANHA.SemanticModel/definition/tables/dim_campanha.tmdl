@@ -1,0 +1,94 @@
+table dim_campanha
+	lineageTag: dc3cc64e-1f13-40c8-bbef-1d03926fbb94
+
+	column id_campanha
+		dataType: string
+		lineageTag: 1f7b812a-8bef-4ff4-8194-6940aefd4b12
+		summarizeBy: none
+		sourceColumn: id_campanha
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 2ec2bd2e-9f0d-474e-978a-9b111055d2a6
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column rotulo
+		dataType: string
+		lineageTag: d3babeca-d9c9-4639-aaa0-8ffb3bbcc95d
+		summarizeBy: none
+		sourceColumn: rotulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 7ff3a727-9526-4713-9912-cd0ccd11525a
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column inicio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 71630f56-fb8d-403a-9a27-1215b791a4bb
+		summarizeBy: none
+		sourceColumn: inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fim
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 362a66e7-b8bc-4788-975e-389e417573b5
+		summarizeBy: none
+		sourceColumn: fim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column meses
+		dataType: int64
+		formatString: 0
+		lineageTag: bfbd637c-414c-42de-b6de-9f69e58e1064
+		summarizeBy: none
+		sourceColumn: meses
+
+		annotation SummarizationSetBy = Automatic
+
+	column fonte_dos_meses
+		dataType: string
+		lineageTag: 9db9bf0f-2071-45a5-b7b6-e6da019f277a
+		summarizeBy: none
+		sourceColumn: fonte_dos_meses
+
+		annotation SummarizationSetBy = Automatic
+
+	column alerta
+		dataType: string
+		lineageTag: e84460b3-b445-49cf-bad9-32c7eafb8ef4
+		summarizeBy: none
+		sourceColumn: alerta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_campanha = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaBase & "BASE_REDES_CAMPANHAS.xlsx"), null, true),
+				    Aba = Fonte{[Item="dim_campanha", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"id_campanha", type text}, {"nome", type text}, {"rotulo", type text}, {"tipo", type text}, {"inicio", type date}, {"fim", type date}, {"meses", Int64.Type}, {"fonte_dos_meses", type text}, {"alerta", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "ab7a5515562cbd9906ce",
+  "position": {
+    "x": 300,
+    "y": 1030,
+    "z": 2120,
+    "height": 40,
+    "width": 1600,
+    "tabOrder": 2120
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Campanha pela marcação da venda atual. A 20ª campanha não tem meta; datas das campanhas derivadas dos meses marcados, a confirmar.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

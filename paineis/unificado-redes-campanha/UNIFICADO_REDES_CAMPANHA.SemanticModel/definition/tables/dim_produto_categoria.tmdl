@@ -1,0 +1,39 @@
+table dim_produto_categoria
+	lineageTag: 912bf4b1-7eae-473a-96aa-8ac662455dee
+
+	column ean
+		dataType: string
+		lineageTag: ee535e56-7af6-4f0b-b650-ced1c23f9c47
+		summarizeBy: none
+		sourceColumn: ean
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: a694cb7f-5b9f-4757-93b5-dce7bf60ccc5
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column alerta
+		dataType: string
+		lineageTag: c145bf59-41ed-4405-b659-dc4dcb0d6358
+		summarizeBy: none
+		sourceColumn: alerta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_produto_categoria = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaBase & "BASE_REDES_CAMPANHAS.xlsx"), null, true),
+				    Aba = Fonte{[Item="dim_produto_categoria", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"ean", type text}, {"categoria", type text}, {"alerta", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

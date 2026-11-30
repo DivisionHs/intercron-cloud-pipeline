@@ -1,0 +1,110 @@
+table Medidas
+	lineageTag: aae96b95-36c1-44fc-921f-50410b8ba96e
+
+	measure 'Venda R$' = SUM(fato_venda_ponte[venda_rs])
+		formatString: #,0.00
+		displayFolder: 1 Venda
+		lineageTag: 67af6ac6-fad5-4835-9f5a-1fe79cb0cd7e
+
+	measure 'Venda R$ sem cópias' = CALCULATE(SUM(fato_venda_ponte[venda_rs]), fato_venda_ponte[copia_exata] = "NAO")
+		formatString: #,0.00
+		displayFolder: 1 Venda
+		lineageTag: ef78feeb-8168-4a84-aff4-cfa308c4d15e
+
+	measure 'Volume (un)' = SUM(fato_venda_ponte[volume_unid])
+		formatString: #,0
+		displayFolder: 1 Venda
+		lineageTag: 9c8d202e-aafa-461a-96af-465a038fe52c
+
+	measure 'Linhas de venda' = COUNTROWS(fato_venda_ponte)
+		formatString: #,0
+		displayFolder: 1 Venda
+		lineageTag: fbbb17b5-1efa-487e-b53b-d700124a381c
+
+	measure 'Venda R$ ano anterior' = CALCULATE([Venda R$], REMOVEFILTERS(dim_calendario), TREATAS(SELECTCOLUMNS(VALUES(dim_calendario[ano_mes]), "ano_mes", EDATE([ano_mes], -12)), dim_calendario[ano_mes]))
+		formatString: #,0.00
+		displayFolder: 2 Comparativo
+		lineageTag: 14924e5c-abf9-4c03-9890-21acf84696c9
+
+	measure 'Último mês com venda' = CALCULATE(MAX(fato_venda_ponte[ano_mes]), REMOVEFILTERS())
+		formatString: mmm/yy
+		displayFolder: 2 Comparativo
+		lineageTag: 306245ab-8e15-4789-89b2-3357992f92b3
+
+	measure 'Venda R$ (meses fechados)' = VAR ultimo = [Último mês com venda] RETURN SUMX(VALUES(dim_calendario[ano_mes]), IF(dim_calendario[ano_mes] < ultimo, [Venda R$]))
+		formatString: #,0.00
+		displayFolder: 2 Comparativo
+		lineageTag: 9ee03fc2-b5d3-4794-b70e-bcf9c541b5e2
+
+	measure 'Venda R$ comparável (ano atual)' = VAR ultimo = [Último mês com venda] RETURN SUMX(VALUES(dim_calendario[ano_mes]), VAR ant = [Venda R$ ano anterior] VAR cur = [Venda R$] RETURN IF(dim_calendario[ano_mes] < ultimo && NOT ISBLANK(cur) && NOT ISBLANK(ant) && ant <> 0, cur))
+		formatString: #,0.00
+		displayFolder: 2 Comparativo
+		lineageTag: 93bb018d-0d3b-4c4a-b8e2-97bf9b3a0e69
+
+	measure 'Venda R$ ano anterior (meses comparáveis)' = VAR ultimo = [Último mês com venda] RETURN SUMX(VALUES(dim_calendario[ano_mes]), VAR ant = [Venda R$ ano anterior] VAR cur = [Venda R$] RETURN IF(dim_calendario[ano_mes] < ultimo && NOT ISBLANK(cur) && NOT ISBLANK(ant) && ant <> 0, ant))
+		formatString: #,0.00
+		displayFolder: 2 Comparativo
+		lineageTag: fbb3c2cc-27d2-4558-81a1-177448581948
+
+	measure 'Venda % Var Ano Ant' = DIVIDE([Venda R$ comparável (ano atual)] - [Venda R$ ano anterior (meses comparáveis)], [Venda R$ ano anterior (meses comparáveis)])
+		formatString: 0.0%
+		displayFolder: 2 Comparativo
+		lineageTag: 26a2b188-0203-4e17-a7ed-7d3e78989c8a
+
+	measure 'Meta R$' = SUM(fato_meta_mensal[meta_rs])
+		formatString: #,0.00
+		displayFolder: 3 Meta
+		lineageTag: 3ead34b4-fdd2-4228-bf44-ecaa774823da
+
+	measure 'Meta R$ (meses fechados)' = VAR ultimo = [Último mês com venda] RETURN SUMX(VALUES(dim_calendario[ano_mes]), IF(dim_calendario[ano_mes] < ultimo && NOT ISBLANK([Venda R$]), [Meta R$]))
+		formatString: #,0.00
+		displayFolder: 3 Meta
+		lineageTag: bd9bd2d5-c43e-4684-9a20-1b0409fd8b33
+
+	measure '% Atingimento da meta' = DIVIDE([Venda R$ (meses fechados)], [Meta R$ (meses fechados)])
+		formatString: 0.0%
+		displayFolder: 3 Meta
+		lineageTag: 7f308408-98c7-4db4-8d6f-72baf102ad49
+
+	measure 'Meta de share' = AVERAGE(ref_meta_share[meta_share])
+		formatString: 0.0%
+		displayFolder: 3 Meta
+		lineageTag: b144f408-0163-48d0-92d9-3f1f46b9fcd1
+
+	measure 'Lojas ativas' = CALCULATE(COUNTROWS(dim_loja), dim_loja[situacao_final] = "ATIVA")
+		formatString: #,0
+		displayFolder: 4 Lojas
+		lineageTag: 4049918b-b9fe-42ae-ac6e-83242636252f
+
+	measure 'Meses fechados com venda' = VAR ultimo = [Último mês com venda] RETURN SUMX(VALUES(dim_calendario[ano_mes]), IF(dim_calendario[ano_mes] < ultimo && NOT ISBLANK([Venda R$]), 1))
+		formatString: 0
+		displayFolder: 4 Lojas
+		lineageTag: e38721a9-deef-4deb-89ef-1358d4c893d8
+
+	measure 'Venda R$ por loja ativa por mês' = DIVIDE([Venda R$ (meses fechados)], [Meses fechados com venda] * [Lojas ativas])
+		formatString: #,0.00
+		displayFolder: 4 Lojas
+		lineageTag: 1d7a2571-a599-40c4-b044-3ce26e7c8072
+
+	measure 'Venda em campanha R$' = CALCULATE([Venda R$], fato_venda_ponte[em_campanha_vendas] = "SIM")
+		formatString: #,0.00
+		displayFolder: 5 Campanha
+		lineageTag: 51a95732-c227-49e7-ab13-58ba9f8a4b66
+
+	measure '% Venda em campanha' = DIVIDE([Venda em campanha R$], [Venda R$])
+		formatString: 0.0%
+		displayFolder: 5 Campanha
+		lineageTag: 49941514-aaa2-47c2-b03e-1482a47d2b47
+
+	column Value
+		dataType: int64
+		isHidden
+		lineageTag: 09792649-1726-4e48-bc4b-ca8d03fc9daf
+		summarizeBy: sum
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = {0}

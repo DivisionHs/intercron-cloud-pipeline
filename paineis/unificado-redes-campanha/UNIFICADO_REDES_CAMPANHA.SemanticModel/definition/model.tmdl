@@ -1,0 +1,30 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_rede", "dim_bandeira", "dim_loja", "dim_produto_categoria", "dim_campanha", "ref_meta_share", "fato_meta_mensal", "fato_venda_ponte", "dim_calendario", "Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref expression PastaBase
+ref expression PastaVenda
+
+ref table dim_rede
+ref table dim_bandeira
+ref table dim_loja
+ref table dim_produto_categoria
+ref table dim_campanha
+ref table ref_meta_share
+ref table fato_meta_mensal
+ref table fato_venda_ponte
+ref table dim_calendario
+ref table Medidas
+
+ref cultureInfo pt-BR

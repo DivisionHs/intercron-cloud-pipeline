@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "4a4e3fdf7eaa53be8486",
+  "position": {
+    "x": 300,
+    "y": 1030,
+    "z": 2220,
+    "height": 40,
+    "width": 1600,
+    "tabOrder": 2220
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Venda atual em ponte (regra antiga de semana, jan/2025 a nov/2026). Meta mensal: 2026 é a soma das semanas. O último mês com venda (nov/2026, semanas 1 e 2) é parcial: fica fora do atingimento, da variação e da média por loja. Cópias exatas ainda somadas.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,60 @@
+table dim_calendario
+	lineageTag: 019ce3c3-e2ea-424b-b625-7a96c9a343c2
+
+	column ano_mes
+		dataType: dateTime
+		formatString: mmm/yy
+		lineageTag: 79642379-7323-4273-a934-7b9336407cf3
+		summarizeBy: none
+		sourceColumn: [ano_mes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: c639a805-f337-45c2-80de-ed411db93aad
+		summarizeBy: none
+		sourceColumn: [ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: f4c7ab1e-9fd6-47b7-b140-4b57f1d611b5
+		summarizeBy: none
+		sourceColumn: [mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_nome
+		dataType: string
+		lineageTag: 8d1d1513-bbfd-43b8-b6e5-5ffba68d751b
+		summarizeBy: none
+		sortByColumn: mes
+		sourceColumn: [mes_nome]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes_rotulo
+		dataType: string
+		lineageTag: c35c8cb5-dd6d-48af-af29-589e0d3f677a
+		summarizeBy: none
+		sortByColumn: ano_mes
+		sourceColumn: [ano_mes_rotulo]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_calendario = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    SELECTCOLUMNS(GENERATESERIES(0, 47, 1), "ano_mes", EDATE(DATE(2023, 1, 1), [Value])),
+				    "ano", YEAR([ano_mes]),
+				    "mes", MONTH([ano_mes]),
+				    "mes_nome", FORMAT([ano_mes], "mmm"),
+				    "ano_mes_rotulo", FORMAT([ano_mes], "yyyy-mm")
+				)

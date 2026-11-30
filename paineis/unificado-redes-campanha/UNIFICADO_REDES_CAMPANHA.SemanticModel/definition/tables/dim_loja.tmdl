@@ -1,0 +1,245 @@
+table dim_loja
+	lineageTag: 1858929d-08e3-4582-bdab-ccfe7baeb56a
+
+	column cnpj
+		dataType: string
+		lineageTag: e7c8635d-5de0-48a0-b2ab-10bc96bcff59
+		summarizeBy: none
+		sourceColumn: cnpj
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_bandeira
+		dataType: string
+		lineageTag: 7d76b0d0-2e7b-4dbd-ab6f-ae0cbedc912e
+		summarizeBy: none
+		sourceColumn: codigo_bandeira
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_rede
+		dataType: string
+		lineageTag: 70f72776-a691-4610-8f58-1c60a91c2a35
+		summarizeBy: none
+		sourceColumn: codigo_rede
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_fantasia
+		dataType: string
+		lineageTag: 6b86940e-76f6-442c-bb81-8ebe573e354c
+		summarizeBy: none
+		sourceColumn: nome_fantasia
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_unidade
+		dataType: string
+		lineageTag: d6a55f7b-212d-4c87-9668-c8b1a25aec83
+		summarizeBy: none
+		sourceColumn: tipo_unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_final
+		dataType: string
+		lineageTag: 31073747-1f1c-4df3-bfed-f78c29f22f08
+		summarizeBy: none
+		sourceColumn: situacao_final
+
+		annotation SummarizationSetBy = Automatic
+
+	column conta_como_loja
+		dataType: string
+		lineageTag: d2fda42c-47ef-41bd-8f98-fc90148b3ad1
+		summarizeBy: none
+		sourceColumn: conta_como_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_receita
+		dataType: string
+		lineageTag: da616c24-6789-472d-9269-87facae799c0
+		summarizeBy: none
+		sourceColumn: situacao_receita
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_situacao_receita
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c6bc2438-82cb-4deb-a89d-99ad8bedff76
+		summarizeBy: none
+		sourceColumn: data_situacao_receita
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column motivo_situacao_receita
+		dataType: string
+		lineageTag: 7a718db8-bd0b-445c-80d9-7af3cbc0fc4c
+		summarizeBy: none
+		sourceColumn: motivo_situacao_receita
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnae_principal
+		dataType: string
+		lineageTag: 1c80b27f-0751-414a-9ef7-389605c3c1a0
+		summarizeBy: none
+		sourceColumn: cnae_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnae_descricao
+		dataType: string
+		lineageTag: 65b91dd5-19e4-4a0e-b5ea-48ef5c619264
+		summarizeBy: none
+		sourceColumn: cnae_descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_inicio_atividade
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7bb8ba3d-6d29-46bd-b8dc-31ed7ec3d2c1
+		summarizeBy: none
+		sourceColumn: data_inicio_atividade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column endereco
+		dataType: string
+		lineageTag: 48c284a2-da55-4519-b53e-ba512ee8d212
+		summarizeBy: none
+		sourceColumn: endereco
+
+		annotation SummarizationSetBy = Automatic
+
+	column bairro
+		dataType: string
+		lineageTag: 9463c6b1-5a1e-4a42-b487-377ec02479a4
+		summarizeBy: none
+		sourceColumn: bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: aa31d0e1-b7b1-40e5-bad6-8b99f8c3d881
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: ca6621bc-6686-4819-a2aa-56f7086e4018
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_pdv_assifarma
+		dataType: string
+		lineageTag: cf9ca9f2-5afe-45de-ad59-472a9dfa3865
+		summarizeBy: none
+		sourceColumn: id_pdv_assifarma
+
+		annotation SummarizationSetBy = Automatic
+
+	column ds_pdv_assifarma
+		dataType: string
+		lineageTag: 9faa164a-9430-4bd2-88fb-28801d5d8af4
+		summarizeBy: none
+		sourceColumn: ds_pdv_assifarma
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_planilha_thiago
+		dataType: string
+		lineageTag: 0b434ef8-8192-4f23-9bee-e7b00372188d
+		summarizeBy: none
+		sourceColumn: situacao_planilha_thiago
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_planilha_thiago
+		dataType: string
+		lineageTag: 69141948-20ad-4677-b52f-469be84d6cab
+		summarizeBy: none
+		sourceColumn: tipo_planilha_thiago
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_cadastro_bd_lojas
+		dataType: string
+		lineageTag: 79e802b6-b244-4ed7-bc5e-cde0c228a810
+		summarizeBy: none
+		sourceColumn: no_cadastro_bd_lojas
+
+		annotation SummarizationSetBy = Automatic
+
+	column na_lista_assifarma
+		dataType: string
+		lineageTag: e82004c5-14eb-4046-99e1-171b61a40175
+		summarizeBy: none
+		sourceColumn: na_lista_assifarma
+
+		annotation SummarizationSetBy = Automatic
+
+	column na_planilha_thiago
+		dataType: string
+		lineageTag: 543ba059-82be-4367-844e-40e3c718f278
+		summarizeBy: none
+		sourceColumn: na_planilha_thiago
+
+		annotation SummarizationSetBy = Automatic
+
+	column nas_pendencias
+		dataType: string
+		lineageTag: 8585da7c-a7cb-447f-afd7-8a972f2e53c5
+		summarizeBy: none
+		sourceColumn: nas_pendencias
+
+		annotation SummarizationSetBy = Automatic
+
+	column so_na_receita
+		dataType: string
+		lineageTag: 9aba62e1-5b11-4e2d-b0c4-3430ae62ec47
+		summarizeBy: none
+		sourceColumn: so_na_receita
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnpj_valido
+		dataType: string
+		lineageTag: bcaf74ab-0ea5-4d6f-a8a1-9f13c7966fae
+		summarizeBy: none
+		sourceColumn: cnpj_valido
+
+		annotation SummarizationSetBy = Automatic
+
+	column alerta
+		dataType: string
+		lineageTag: cfa9b3bf-0447-41fa-8a58-a8139fcbee16
+		summarizeBy: none
+		sourceColumn: alerta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_loja = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaBase & "BASE_REDES_CAMPANHAS.xlsx"), null, true),
+				    Aba = Fonte{[Item="dim_loja", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"cnpj", type text}, {"codigo_bandeira", type text}, {"codigo_rede", type text}, {"nome_fantasia", type text}, {"tipo_unidade", type text}, {"situacao_final", type text}, {"conta_como_loja", type text}, {"situacao_receita", type text}, {"data_situacao_receita", type date}, {"motivo_situacao_receita", type text}, {"cnae_principal", type text}, {"cnae_descricao", type text}, {"data_inicio_atividade", type date}, {"endereco", type text}, {"bairro", type text}, {"cidade", type text}, {"uf", type text}, {"id_pdv_assifarma", type text}, {"ds_pdv_assifarma", type text}, {"situacao_planilha_thiago", type text}, {"tipo_planilha_thiago", type text}, {"no_cadastro_bd_lojas", type text}, {"na_lista_assifarma", type text}, {"na_planilha_thiago", type text}, {"nas_pendencias", type text}, {"so_na_receita", type text}, {"cnpj_valido", type text}, {"alerta", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

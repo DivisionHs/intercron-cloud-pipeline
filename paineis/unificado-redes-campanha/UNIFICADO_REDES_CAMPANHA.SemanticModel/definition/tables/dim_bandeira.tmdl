@@ -1,0 +1,105 @@
+table dim_bandeira
+	lineageTag: 47586e9f-2059-4bb3-beac-4bdd9ec8f2db
+
+	column id_bandeira
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e4fcba6-4b30-4ce4-838c-9654b420083b
+		summarizeBy: none
+		sourceColumn: id_bandeira
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_bandeira
+		dataType: string
+		lineageTag: 329d380a-328d-4b14-9469-ac6d094ad612
+		summarizeBy: none
+		sourceColumn: codigo_bandeira
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_rede
+		dataType: string
+		lineageTag: 8ac9f71a-8760-4ce8-9c57-82feab4d950c
+		summarizeBy: none
+		sourceColumn: codigo_rede
+
+		annotation SummarizationSetBy = Automatic
+
+	column bandeira
+		dataType: string
+		lineageTag: b30658f7-b98e-4f3f-a259-d82d51d79f73
+		summarizeBy: none
+		sourceColumn: bandeira
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_no_painel
+		dataType: string
+		lineageTag: 32728d66-9878-4a8c-8f81-3463f4de77ce
+		summarizeBy: none
+		sourceColumn: situacao_no_painel
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_na_venda
+		dataType: string
+		lineageTag: 2750164e-b7fa-472e-9f99-d3f98cf90cc8
+		summarizeBy: none
+		sourceColumn: nome_na_venda
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_na_meta
+		dataType: string
+		lineageTag: 41fe9528-13b7-4dd0-a166-53b82b59ef04
+		summarizeBy: none
+		sourceColumn: nome_na_meta
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_no_cadastro_lojas
+		dataType: string
+		lineageTag: 27ab625c-6e4e-4290-91c0-2015d41efb96
+		summarizeBy: none
+		sourceColumn: nome_no_cadastro_lojas
+
+		annotation SummarizationSetBy = Automatic
+
+	column logo_url
+		dataType: string
+		lineageTag: 9bcd36d1-e5af-4b02-bd87-8cca6eec1c14
+		summarizeBy: none
+		sourceColumn: logo_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column lojas_ativas_dim_loja
+		dataType: int64
+		formatString: 0
+		lineageTag: 42aed9e9-4359-41a3-9079-5bdc393cbc9a
+		summarizeBy: none
+		sourceColumn: lojas_ativas_dim_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column observacao
+		dataType: string
+		lineageTag: 4d91c685-ac1f-4933-9d47-baba61e699d2
+		summarizeBy: none
+		sourceColumn: observacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_bandeira = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaBase & "BASE_REDES_CAMPANHAS.xlsx"), null, true),
+				    Aba = Fonte{[Item="dim_bandeira", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"id_bandeira", Int64.Type}, {"codigo_bandeira", type text}, {"codigo_rede", type text}, {"bandeira", type text}, {"situacao_no_painel", type text}, {"nome_na_venda", type text}, {"nome_na_meta", type text}, {"nome_no_cadastro_lojas", type text}, {"logo_url", type text}, {"lojas_ativas_dim_loja", Int64.Type}, {"observacao", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

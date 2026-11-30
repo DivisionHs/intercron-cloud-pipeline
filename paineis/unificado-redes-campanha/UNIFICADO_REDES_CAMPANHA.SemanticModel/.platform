@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Unificado Redes e Campanha"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7baaec63-550d-4eb2-9196-f2142e643f4d"
+  }
+}

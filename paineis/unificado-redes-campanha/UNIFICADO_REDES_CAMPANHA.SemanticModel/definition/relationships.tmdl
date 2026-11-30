@@ -1,0 +1,35 @@
+relationship d2345155-3bc6-486b-8eca-68e5bf5482d7
+	fromColumn: dim_bandeira.codigo_rede
+	toColumn: dim_rede.codigo_rede
+
+relationship 4852f3df-5df6-47ea-9ef2-6562aa262fcb
+	fromColumn: dim_loja.codigo_bandeira
+	toColumn: dim_bandeira.codigo_bandeira
+
+relationship 57ef59f1-e366-4bd2-b527-c7b4ac8e66a8
+	fromColumn: fato_venda_ponte.codigo_bandeira
+	toColumn: dim_bandeira.codigo_bandeira
+
+relationship eca5282f-2d47-488a-9627-2a3988c262ef
+	fromColumn: fato_venda_ponte.ean
+	toColumn: dim_produto_categoria.ean
+
+relationship f9baeba4-d66c-4800-a368-75f3d926bc84
+	fromColumn: fato_venda_ponte.id_campanha
+	toColumn: dim_campanha.id_campanha
+
+relationship a78b3c03-f2bb-48e3-8681-cf0122b4483d
+	fromColumn: fato_venda_ponte.ano_mes
+	toColumn: dim_calendario.ano_mes
+
+relationship 31b7836e-cf11-4d9b-aa3f-0992f7c88400
+	fromColumn: fato_meta_mensal.codigo_rede
+	toColumn: dim_rede.codigo_rede
+
+relationship bbe6b05b-5a5e-411b-ab41-6df8dfe9a9f3
+	fromColumn: fato_meta_mensal.ano_mes
+	toColumn: dim_calendario.ano_mes
+
+relationship edc4e720-b5e2-4277-aac2-9c46e25782d7
+	fromColumn: ref_meta_share.codigo_rede
+	toColumn: dim_rede.codigo_rede

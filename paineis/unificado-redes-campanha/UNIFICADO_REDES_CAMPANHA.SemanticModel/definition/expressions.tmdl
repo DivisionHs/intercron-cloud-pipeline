@@ -1,0 +1,9 @@
+expression PastaBase = "C:\Users\davih\Meu Drive\Mind\01-Projetos\Intercron\Base-Nova-Build\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9219e713-cdb3-487c-9c2b-a988b5c24295
+
+	annotation PBI_ResultType = Text
+
+expression PastaVenda = "C:\Users\davih\Intercron-Base-Nova\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c1bcc9e3-5810-4947-af25-8a01189337fd
+
+	annotation PBI_ResultType = Text

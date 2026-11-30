@@ -1,0 +1,56 @@
+table ref_meta_share
+	lineageTag: c0aaa197-7134-4636-9a26-a2a734c3c88d
+
+	column codigo_rede
+		dataType: string
+		lineageTag: c9a278f6-2e21-4775-8500-62ac1773173b
+		summarizeBy: none
+		sourceColumn: codigo_rede
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_share
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 649eb137-6578-4d45-a609-d00e965b31aa
+		summarizeBy: none
+		sourceColumn: meta_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_referencia
+		dataType: string
+		lineageTag: d58aa7c7-fa0e-4c17-b5d5-f0ac2c1370bd
+		summarizeBy: none
+		sourceColumn: ano_referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: 2f8f2bf0-e07c-4aa6-96f4-ceb12f3a245e
+		summarizeBy: none
+		sourceColumn: origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column alerta
+		dataType: string
+		lineageTag: 75f82168-ee07-4ba1-9616-217b347ee630
+		summarizeBy: none
+		sourceColumn: alerta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ref_meta_share = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaBase & "BASE_REDES_CAMPANHAS.xlsx"), null, true),
+				    Aba = Fonte{[Item="ref_meta_share", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"codigo_rede", type text}, {"meta_share", type number}, {"ano_referencia", type text}, {"origem", type text}, {"alerta", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

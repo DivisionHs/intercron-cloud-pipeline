@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "a2e85dc2ca77ddecd789",
+  "position": {
+    "x": 300,
+    "y": 1030,
+    "z": 1620,
+    "height": 40,
+    "width": 1600,
+    "tabOrder": 1620
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Loja ativa = ATIVA na Receita com CNAE de varejo; FSP e Nelfarma pela planilha do Thiago. A venda atual não traz CNPJ: a venda por loja é a média mensal da bandeira, dividida pelas lojas ativas de hoje.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

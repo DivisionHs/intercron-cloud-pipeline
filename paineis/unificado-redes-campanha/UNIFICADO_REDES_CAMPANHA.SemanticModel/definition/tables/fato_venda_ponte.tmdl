@@ -1,0 +1,126 @@
+table fato_venda_ponte
+	lineageTag: f22b54e5-1173-49bf-9c40-1e95fdda0f26
+
+	column linha_origem
+		dataType: int64
+		formatString: 0
+		lineageTag: 49518d4e-d000-4dcc-9960-74c640ac2af0
+		summarizeBy: none
+		sourceColumn: linha_origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ea649dde-f426-45bf-b5ba-f958587794af
+		summarizeBy: none
+		sourceColumn: ano_mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column semana_do_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 866af7bd-589a-4ea5-91f1-0467b4c86825
+		summarizeBy: none
+		sourceColumn: semana_do_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_bandeira
+		dataType: string
+		lineageTag: b4ab8e64-4235-4821-b035-1b4cce53f699
+		summarizeBy: none
+		sourceColumn: codigo_bandeira
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_rede
+		dataType: string
+		lineageTag: b4aeca3f-bab6-4854-9950-3d77de4da570
+		summarizeBy: none
+		sourceColumn: codigo_rede
+
+		annotation SummarizationSetBy = Automatic
+
+	column ean
+		dataType: string
+		lineageTag: 31adf0a2-aa00-437c-9836-c6d7516d34f9
+		summarizeBy: none
+		sourceColumn: ean
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao
+		dataType: string
+		lineageTag: d79c2a7d-6041-400f-a153-4f9fe58e8e8a
+		summarizeBy: none
+		sourceColumn: descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column venda_rs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6fd1e94e-6eef-4139-ab15-d8a48d512b68
+		summarizeBy: sum
+		sourceColumn: venda_rs
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_unid
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 92d0b8ca-a57c-4b52-8705-e8b04b3aeb93
+		summarizeBy: sum
+		sourceColumn: volume_unid
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_campanha
+		dataType: string
+		lineageTag: 84a3404b-f907-4b26-bc79-53fd1c6443c2
+		summarizeBy: none
+		sourceColumn: id_campanha
+
+		annotation SummarizationSetBy = Automatic
+
+	column em_campanha_vendas
+		dataType: string
+		lineageTag: 3bf50e10-f897-4d00-b7e8-d1973fcd3980
+		summarizeBy: none
+		sourceColumn: em_campanha_vendas
+
+		annotation SummarizationSetBy = Automatic
+
+	column copia_exata
+		dataType: string
+		lineageTag: b93d23a6-31af-45a1-a215-423a32c0b61a
+		summarizeBy: none
+		sourceColumn: copia_exata
+
+		annotation SummarizationSetBy = Automatic
+
+	column alerta
+		dataType: string
+		lineageTag: f0b70801-8baf-4490-bec7-3771b5634bf7
+		summarizeBy: none
+		sourceColumn: alerta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_venda_ponte = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaVenda & "fato_venda_semanal_ponte.xlsx"), null, true),
+				    Aba = Fonte{[Item="fato_venda_ponte", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"linha_origem", Int64.Type}, {"ano_mes", type date}, {"semana_do_mes", Int64.Type}, {"codigo_bandeira", type text}, {"codigo_rede", type text}, {"ean", type text}, {"descricao", type text}, {"venda_rs", type number}, {"volume_unid", type number}, {"id_campanha", type text}, {"em_campanha_vendas", type text}, {"copia_exata", type text}, {"alerta", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

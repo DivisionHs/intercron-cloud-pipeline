@@ -1,0 +1,68 @@
+table fato_meta_mensal
+	lineageTag: 18264a60-0e34-46b8-92f0-15b500ce1dc1
+
+	column codigo_rede
+		dataType: string
+		lineageTag: e622cb85-763b-4c6b-bf79-605b36f4c787
+		summarizeBy: none
+		sourceColumn: codigo_rede
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 162d09a8-be7c-43e8-9bd9-76328e8d1baa
+		summarizeBy: none
+		sourceColumn: ano_mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column meta_rs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 864afe35-5753-4291-a55e-234b8825c20d
+		summarizeBy: sum
+		sourceColumn: meta_rs
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_assifarma_rs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bbf423b4-a1ff-4030-88c8-64c7c095b504
+		summarizeBy: sum
+		sourceColumn: meta_assifarma_rs
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_origem
+		dataType: string
+		lineageTag: b38aec80-df89-415a-a826-e76e9f8407eb
+		summarizeBy: none
+		sourceColumn: nivel_origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem
+		dataType: string
+		lineageTag: 78eaf283-ee9f-4ae1-82b2-83264cad2031
+		summarizeBy: none
+		sourceColumn: origem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_meta_mensal = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaBase & "BASE_REDES_CAMPANHAS.xlsx"), null, true),
+				    Aba = Fonte{[Item="fato_meta_mensal", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"codigo_rede", type text}, {"ano_mes", type date}, {"meta_rs", type number}, {"meta_assifarma_rs", type number}, {"nivel_origem", type text}, {"origem", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

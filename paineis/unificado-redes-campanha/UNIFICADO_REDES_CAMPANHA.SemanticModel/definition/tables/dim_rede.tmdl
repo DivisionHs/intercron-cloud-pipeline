@@ -1,0 +1,74 @@
+table dim_rede
+	lineageTag: f724f7bd-22d5-4ac5-b6ae-59153f47c26a
+
+	column codigo_rede
+		dataType: string
+		lineageTag: b1a06ba0-b618-43fb-a20c-e55cff14df13
+		summarizeBy: none
+		sourceColumn: codigo_rede
+
+		annotation SummarizationSetBy = Automatic
+
+	column rede
+		dataType: string
+		lineageTag: 6f498723-2896-40d9-a70e-d0271a94d832
+		summarizeBy: none
+		sourceColumn: rede
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_no_painel
+		dataType: string
+		lineageTag: 1514d8cb-906a-4a20-9ccd-d3bd2968e564
+		summarizeBy: none
+		sourceColumn: situacao_no_painel
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_legado_d_bandeiras
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d8ecc63-0239-4c52-8614-a978781f2116
+		summarizeBy: none
+		sourceColumn: id_legado_d_bandeiras
+
+		annotation SummarizationSetBy = Automatic
+
+	column logo_url
+		dataType: string
+		lineageTag: 43463c21-b30b-4f5c-bb4c-bbbb8d4a7a52
+		summarizeBy: none
+		sourceColumn: logo_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_bandeiras
+		dataType: int64
+		formatString: 0
+		lineageTag: 51e6a009-8ec4-47b5-ae0c-1146e25f83c8
+		summarizeBy: none
+		sourceColumn: qtd_bandeiras
+
+		annotation SummarizationSetBy = Automatic
+
+	column lojas_ativas_dim_loja
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d7800cb-d992-4f2d-873e-c823863338bc
+		summarizeBy: none
+		sourceColumn: lojas_ativas_dim_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_rede = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaBase & "BASE_REDES_CAMPANHAS.xlsx"), null, true),
+				    Aba = Fonte{[Item="dim_rede", Kind="Sheet"]}[Data],
+				    Cabecalho = Table.PromoteHeaders(Aba, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"codigo_rede", type text}, {"rede", type text}, {"situacao_no_painel", type text}, {"id_legado_d_bandeiras", Int64.Type}, {"logo_url", type text}, {"qtd_bandeiras", Int64.Type}, {"lojas_ativas_dim_loja", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

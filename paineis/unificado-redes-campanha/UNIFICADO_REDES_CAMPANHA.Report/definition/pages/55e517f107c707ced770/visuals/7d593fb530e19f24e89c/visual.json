@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "7d593fb530e19f24e89c",
+  "position": {
+    "x": 1100,
+    "y": 345,
+    "z": 1520,
+    "height": 660,
+    "width": 810,
+    "tabOrder": 1520
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_bandeira"
+                    }
+                  },
+                  "Property": "bandeira"
+                }
+              },
+              "queryRef": "dim_bandeira.bandeira",
+              "nativeQueryRef": "bandeira"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_bandeira"
+                    }
+                  },
+                  "Property": "situacao_no_painel"
+                }
+              },
+              "queryRef": "dim_bandeira.situacao_no_painel",
+              "nativeQueryRef": "situacao_no_painel"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Lojas ativas"
+                }
+              },
+              "queryRef": "Medidas.Lojas ativas",
+              "nativeQueryRef": "Lojas ativas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Venda R$"
+                }
+              },
+              "queryRef": "Medidas.Venda R$",
+              "nativeQueryRef": "Venda R$"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Venda R$ por loja ativa por mês"
+                }
+              },
+              "queryRef": "Medidas.Venda R$ por loja ativa por mês",
+              "nativeQueryRef": "Venda R$ por loja ativa por mês"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bandeiras: lojas e venda'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
