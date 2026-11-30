@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CAMPANHA_DE_VENDAS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "69beaec0-778c-4c3b-925d-a7bba23753e4"
+  }
+}
