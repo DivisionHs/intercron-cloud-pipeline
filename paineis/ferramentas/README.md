@@ -49,3 +49,7 @@ Documentação completa: `Mind/01-Projetos/Intercron/Painel-Mercado-e-Marca-Prop
 | Scripts `12` e `13` da base nova (em `Mind/01-Projetos/Intercron/Base-Nova-Build/scripts/`) | Geram esses JSON, somente leitura da `BASE_CAMPANHAS.xlsx` no OneDrive da Intercron. Precisam de `openpyxl` |
 
 Documentação: `Mind/01-Projetos/Intercron/Painel-Unificado-Novas-Telas-v5-Proposta-2026-11-30.md`.
+
+### Atualização de 01/12/2026: gerar_wireframe_unificado_v5.js
+- Capa sem texto de versão de trabalho; faixa das páginas 1 e 2 diz 'Dados de ... completos'; ranking da página 1 com barras mais curtas.
+- Nova função pagina4b (Página 4, continuação: tendência por rede, visão dos sócios) com explicação e slide; usa os mesmos JSON de Base-Nova-Build/wireframe_v5. Variáveis opcionais SEM_P4B, SEM_TAB4B e SEM_CHART4B só servem para depuração.

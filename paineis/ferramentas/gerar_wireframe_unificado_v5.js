@@ -198,7 +198,7 @@ const HEADLINE = [{ text: "Outubro/2026: ", options: { color: TK.sup } }, { text
 // ---------- pagina 1: Visao geral ----------
 function pagina1(s, fx, fy, fw, fh, o) {
   const a = shell(s, 0, fx, fy, fw, fh, { recolhido: o.recolhido, abertos: o.abertos, headline: HEADLINE,
-    faixa: "Out/2026, mês fechado, contra a meta do mês e out/2025  |  " + REDES.length + " redes  |  Filtros: nenhum  |  Dados até " + FIM_SEM + "/2026" });
+    faixa: "Out/2026, mês fechado, contra a meta do mês e out/2025  |  " + REDES.length + " redes  |  Filtros: nenhum  |  Dados de out/2026 completos" });
   const g = 0.13, kw = (a.w - 3 * g) / 4, ky = a.y, kh = 0.95, st = status(pct);
   cartao(s, a.x, ky, kw, kh, "Atingimento da meta", fmt(pct, 1) + "%", { neutro: true, r: st.ico + " " + st.txt + ": faixa de 95% a 100%", cor: st.cor }, { neutro: true, r: "Meta de out: R$ " + mi(meta) + " Mi" }, true);
   cartao(s, a.x + (kw + g), ky, kw, kh, "Venda real", "R$ " + mi(real) + " Mi", { ok: yoy >= 0, t: (yoy >= 0 ? "+" : "") + fmt(yoy, 1) + "%", r: "vs out/2025" }, { neutro: true, r: "Out/2025: R$ " + mi(D.por_mes[ANT].venda) + " Mi" });
@@ -213,7 +213,7 @@ function pagina1(s, fx, fy, fw, fh, o) {
   // 2) ranking das redes (lista nativa: tabela com barras e icones de status)
   const x2 = a.x + w1 + 0.12, b2 = bloco(s, x2, r2, w2, rh2, "Ranking das redes: % da meta (linha = 100%)", true);
   const cN = x2 + 0.12, wN = w2 * 0.34, cB = cN + wN, wB = w2 * 0.30, cP = cB + wB + 0.04, cS = x2 + w2 - 0.78;
-  const hy = r2 + 0.3, rowH = Math.min(0.175, (rh2 - 0.5) / RANK.length), maxP = 110;
+  const hy = r2 + 0.3, rowH = Math.min(0.175, (rh2 - 0.5) / RANK.length), maxP = 125;
   T(s, "Rede", { x: cN, y: hy, w: wN, h: 0.15, fontSize: 7, color: TK.sup, valign: "middle" });
   T(s, "% da meta", { x: cB, y: hy, w: wB, h: 0.15, fontSize: 7, color: TK.sup, valign: "middle" });
   T(s, "Situação", { x: cS, y: hy, w: 0.7, h: 0.15, fontSize: 7, color: TK.sup, valign: "middle" });
@@ -276,7 +276,7 @@ const PCT_SEM = PERIODOS.map((p) => pctPer(p, DENTRO));
 const NOVP = PERIODOS.filter((p) => p[0] === NOV);
 const novV = NOVP.reduce((a, p) => a + somaP(sv, DENTRO, p), 0), novM = NOVP.reduce((a, p) => a + somaP(sm, DENTRO, p), 0), novPct = 100 * novV / novM;
 const metaS4 = somaP(sm, DENTRO, [NOV, "4"]);
-const tendNov = Math.min(novV + metaS4 * novPct / 100, NOV_META); // prudente: nunca acima de 100% da meta (a confirmar)
+const tendNov = Math.min(novV + metaS4 * novPct / 100, NOV_META); // prudente: o teto de 100% vale so para a meta geral (cada rede tem meta propria e pode passar de 100%); a confirmar
 const metaMes = D2.meta_mensal_2026, metaAno = Object.keys(metaMes).reduce((a, k) => a + metaMes[k], 0);
 const realFech = MESES26.reduce((a, m) => a + D.por_mes[m].venda, 0);
 const projAno = realFech + tendNov + metaMes["2026-12"], pctAno = 100 * projAno / metaAno;
@@ -294,7 +294,7 @@ const milh = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 function pagina2(s, fx, fy, fw, fh, o) {
   const a = shell(s, 1, fx, fy, fw, fh, { recolhido: o.recolhido, blocos: { itens: ["Mês fechado", "Acumulado do ano"], ativo: 1 }, drop: "Até: out/2026",
     headline: [{ text: "Jan a out/2026: ", options: { color: TK.sup } }, { text: "venda de R$ " + fmt(TOT2.real / 1e6, 0) + " Mi, " + sinal(yoyAc, 1) + "% sobre 2025; " + CRESCEM.length + " de " + ROWS2.length + " redes crescem, mas só " + ACIMA.length + " estão acima da meta no ano.", options: { bold: true } }],
-    faixa: "Jan a out/2026, contra a meta e jan a out/2025  |  " + ROWS2.length + " redes  |  Filtros: nenhum  |  Dados até " + FIM_SEM + "/2026" });
+    faixa: "Jan a out/2026, contra a meta e jan a out/2025  |  " + ROWS2.length + " redes  |  Filtros: nenhum  |  Dados de jan a out/2026 completos" });
   const g = 0.13, kw = (a.w - 3 * g) / 4, ky = a.y, kh = 0.95, st = status(pctAc);
   cartao(s, a.x, ky, kw, kh, "Venda acumulada", "R$ " + fmt(TOT2.real / 1e6, 1) + " Mi", { ok: yoyAc >= 0, t: sinal(yoyAc, 1) + "%", r: "vs jan a out/2025" }, { neutro: true, r: "2025: R$ " + fmt(TOT2.a25 / 1e6, 1) + " Mi" }, true);
   cartao(s, a.x + (kw + g), ky, kw, kh, "Atingimento no ano", fmt(pctAc, 1) + "%", { neutro: true, r: st.ico + " " + st.txt, cor: st.cor }, { neutro: true, r: "Meta: R$ " + fmt(TOT2.meta / 1e6, 1) + " Mi" });
@@ -360,7 +360,7 @@ function pagina3(s, fx, fy, fw, fh, o) {
 function pagina4(s, fx, fy, fw, fh, o) {
   const a = shell(s, 3, fx, fy, fw, fh, { recolhido: o.recolhido, blocos: { itens: ["Mês em andamento", "Ano"], ativo: 0 }, drop: "Mês: nov/2026", dropW: 1.5,
     headline: [{ text: "Novembro e o ano: ", options: { color: TK.sup } }, { text: "novembro está em " + fmt(novPct, 1) + "% da meta até " + FIM_SEM + "; no ritmo atual fecha em R$ " + mi(tendNov) + " Mi (" + fmt(100 * tendNov / NOV_META, 1) + "%) e o ano em " + fmt(pctAno, 1) + "% da meta.", options: { bold: true } }],
-    faixa: "Nov/2026, mês em andamento  |  Tendência prudente: nunca acima de 100% da meta  |  Dados até " + FIM_SEM + "/2026" });
+    faixa: "Nov/2026, mês em andamento  |  Tendência prudente: nunca acima de 100% da meta geral  |  Dados até " + FIM_SEM + "/2026" });
   const g = 0.13, kw = (a.w - 3 * g) / 4, ky = a.y, kh = 0.95, stT = status(100 * tendNov / NOV_META), stA = status(pctAno), nov25 = D.por_mes["2025-11"].venda, yoyT = 100 * (tendNov / nov25 - 1);
   cartao(s, a.x, ky, kw, kh, "Fechamento de novembro", "R$ " + mi(tendNov) + " Mi", { neutro: true, r: stT.ico + " " + stT.txt + ": " + fmt(100 * tendNov / NOV_META, 1) + "% da meta", cor: stT.cor }, { neutro: true, r: "Meta do mês: R$ " + mi(NOV_META) + " Mi" }, true);
   cartao(s, a.x + (kw + g), ky, kw, kh, "Semanas recebidas", ULT_SEM + " de 4", { neutro: true, r: "Dados de 1 a " + FIM_SEM + "; falta 22 a 30/11" }, { neutro: true, r: "A semana que falta vale " + fmt(100 * metaS4 / NOV_META, 0) + "% da meta do mês" });
@@ -379,8 +379,48 @@ function pagina4(s, fx, fy, fw, fh, o) {
   const r3 = r2 + rh2 + 0.08, rh3 = a.y + a.h - r3;
   cardBox(s, a.x, r3, a.w, rh3);
   T(s, "Como a tendência é calculada", { x: a.x + 0.12, y: r3 + 0.05, w: 4, h: 0.18, fontSize: 9, fontFace: FONTB, color: TK.acc2 });
-  T(s, "Tendência do mês aberto = venda até a data + meta das semanas que faltam, no ritmo atual (" + fmt(novPct, 1) + "%), nunca acima de 100% da meta (regra a confirmar). A projeção do ano soma o real dos meses fechados, a tendência de novembro e a meta de dezembro (ainda sem dado). Novembro fica fora do atingimento e das variações até fechar.",
+  T(s, "Tendência do mês aberto = venda até a data + meta das semanas que faltam, no ritmo atual (" + fmt(novPct, 1) + "%), nunca acima de 100% da meta geral (regra a confirmar). A projeção do ano soma o real dos meses fechados, a tendência de novembro e a meta de dezembro (ainda sem dado). Novembro fica fora do atingimento e das variações até fechar.",
     { x: a.x + 0.12, y: r3 + 0.24, w: a.w - 0.24, h: rh3 - 0.28, fontSize: 8, valign: "top" });
+  return a;
+}
+
+// Pagina 4 (continuacao): tendencia por rede, a visao dos socios (tabela Tendencia x Meta do Informativo Socios)
+function pagina4b(s, fx, fy, fw, fh, o) {
+  const L = DENTRO.map((c) => {
+    const mes = ["1", "2", "3", "4"].reduce((p, w) => p + sm(NOV, c, w), 0), ate = NOVP.reduce((p, q) => p + sm(NOV, c, q[1]), 0), real = NOVP.reduce((p, q) => p + sv(NOV, c, q[1]), 0);
+    const pr = ate ? 100 * real / ate : 0, falta = sm(NOV, c, "4"), tend = real + falta * pr / 100, a25 = gR("2025-11", c).venda;
+    return { c, nome: NOME[c] || c, mes, ate, real, pr, tend, pt: mes ? 100 * tend / mes : 0, falta, yoy: a25 ? 100 * (tend / a25 - 1) : 0 };
+  }).sort((p, q) => q.pt - p.pt);
+  const sMes = L.reduce((p, r) => p + r.mes, 0), sReal = L.reduce((p, r) => p + r.real, 0), sAte = L.reduce((p, r) => p + r.ate, 0), sTend = L.reduce((p, r) => p + r.tend, 0), sA25 = L.reduce((p, r) => p + gR("2025-11", r.c).venda, 0);
+  const NA = L.filter((r) => r.pt >= 100), PIORR = L[L.length - 1], MAISF = L.slice().sort((p, q) => q.falta - p.falta)[0], faltaTot = Math.max(sMes - sTend, 0);
+  console.log("pagina4b: soma das redes R$", mi(sTend), "Mi; tendencia total da pagina 4 R$", mi(tendNov), "Mi; redes na meta:", NA.length);
+  const a = shell(s, 3, fx, fy, fw, fh, { recolhido: o.recolhido, blocos: { itens: ["Mês em andamento", "Ano"], ativo: 0 }, drop: "Mês: nov/2026", dropW: 1.5,
+    headline: [{ text: "Por rede: ", options: { color: TK.sup } }, { text: NA.length + " de " + L.length + " redes fecham novembro na meta no ritmo atual; " + PIORR.nome + " é a que mais preocupa, com " + fmt(PIORR.pt, 1) + "% da meta.", options: { bold: true } }],
+    faixa: "Nov/2026, mês em andamento  |  Tendência no ritmo de cada rede, contra a meta individual dela  |  Dados até " + FIM_SEM + "/2026" });
+  const g = 0.13, kw = (a.w - 3 * g) / 4, ky = a.y, kh = 0.95, stP = status(PIORR.pt);
+  cartao(s, a.x, ky, kw, kh, "Redes que fecham na meta", NA.length + " de " + L.length, { neutro: true, r: "no ritmo atual de novembro" }, { neutro: true, r: "Abaixo de 95%: " + L.filter((r) => r.pt < 95).length + " redes", cor: TK.warn }, true);
+  cartao(s, a.x + (kw + g), ky, kw, kh, "Maior risco", PIORR.nome, { neutro: true, r: stP.ico + " " + stP.txt + ": " + fmt(PIORR.pt, 1) + "% da meta", cor: stP.cor }, { neutro: true, r: "Tendência R$ " + mi(PIORR.tend) + " Mi de R$ " + mi(PIORR.mes) + " Mi" });
+  cartao(s, a.x + 2 * (kw + g), ky, kw, kh, "Falta para a meta geral", "R$ " + mi(faltaTot) + " Mi", { neutro: true, r: "tendência R$ " + mi(sTend) + " Mi de R$ " + mi(sMes) + " Mi" }, { neutro: true, r: fmt(100 * sTend / sMes, 1) + "% da meta geral", cor: TK.warn });
+  cartao(s, a.x + 3 * (kw + g), ky, kw, kh, "Semana que falta (22 a 30/11)", MAISF.nome, { neutro: true, r: "maior meta na semana: R$ " + mi(MAISF.falta) + " Mi" }, { neutro: true, r: fmt(100 * MAISF.falta / MAISF.mes, 0) + "% da meta do mês dela" });
+  const rh3 = 0.58, r2 = ky + kh + 0.08, rh2 = a.h - kh - 0.16 - rh3, wl = (a.w - 0.12) * 0.62, wr = a.w - 0.12 - wl;
+  const b1 = bloco(s, a.x, r2, wl, rh2, "Tendência por rede: meta, venda até " + FIM_SEM + " e fechamento esperado", true);
+  const colW = [1.35, 0.8, 0.85, 0.85, 0.85, 0.85, 1.0, 0.75], esc = b1.aw / colW.reduce((p, q) => p + q, 0);
+  const cab = ["Rede", "Meta do mês (Mi)", "Venda até " + FIM_SEM + " (Mi)", "% da meta até a data", "Tendência (Mi)", "Tend. % da meta", "Situação", "vs nov/2025"];
+  const H = (t, i) => ({ text: t, options: { bold: true, color: TK.onAcc, fill: { color: TK.acc }, fontSize: 6.5, fontFace: FONTB, align: i === 0 || i === 6 ? "left" : "right" } });
+  const cel = (t, i, k, cor, bold) => ({ text: t, options: { fontSize: 7, color: cor || TK.text, bold: !!bold, fill: { color: k % 2 ? TK.surf2 : TK.surf }, align: i === 0 || i === 6 ? "left" : "right" } });
+  const corpo = L.map((r, k) => { const ss = status(r.pt);
+    return [cel(r.nome, 0, k), cel(fmt(r.mes / 1e6, 2), 1, k), cel(fmt(r.real / 1e6, 2), 2, k), cel(fmt(r.pr, 1) + "%", 3, k), cel(fmt(r.tend / 1e6, 2), 4, k), cel(fmt(r.pt, 1) + "%", 5, k, null, true), cel(ss.ico + " " + ss.txt, 6, k, ss.cor), cel((r.yoy >= 0 ? "▲ " : "▼ ") + sinal(r.yoy, 1) + "%", 7, k, r.yoy >= 0 ? TK.ok : TK.bad)]; });
+  const kT = L.length, ptT = 100 * sTend / sMes, ssT = status(ptT), yT = 100 * (sTend / sA25 - 1);
+  corpo.push([cel("Total", 0, kT, null, true), cel(fmt(sMes / 1e6, 2), 1, kT, null, true), cel(fmt(sReal / 1e6, 2), 2, kT, null, true), cel(fmt(100 * sReal / sAte, 1) + "%", 3, kT, null, true), cel(fmt(sTend / 1e6, 2), 4, kT, null, true), cel(fmt(ptT, 1) + "%", 5, kT, null, true), cel(ssT.ico + " " + ssT.txt, 6, kT, ssT.cor, true), cel((yT >= 0 ? "▲ " : "▼ ") + sinal(yT, 1) + "%", 7, kT, yT >= 0 ? TK.ok : TK.bad, true)]);
+  if (!process.env.SEM_TAB4B) s.addTable([cab.map(H)].concat(corpo), { x: b1.ax, y: b1.ay, w: b1.aw, colW: colW.map((c) => c * esc), rowH: Math.min(0.245, b1.ah / (corpo.length + 1)), fontFace: FONT, valign: "middle", border: { type: "solid", pt: 0.5, color: TK.line }, margin: [0.02, 0.06, 0.02, 0.06] });
+  const xr = a.x + wl + 0.12, b2 = bloco(s, xr, r2, wr, rh2, "Tendência contra a meta, por rede (% da meta)", true);
+  if (!process.env.SEM_CHART4B) s.addChart(pres.charts.BAR, [{ name: "Tendência (% da meta)", labels: L.map((r) => r.nome), values: L.map((r) => Math.round(r.pt * 10) / 10) }],
+    chartBase({ x: b2.ax, y: b2.ay, w: b2.aw, h: b2.ah, barDir: "bar", barGapWidthPct: 35, chartColors: L.map((r) => status(r.pt).cor), catAxisOrientation: "maxMin", catAxisLabelFontSize: 6.5, catAxisLabelFrequency: 1, showValue: true, dataLabelColor: TK.text, dataLabelFontSize: 7, dataLabelFormatCode: '0.0"%"', valAxisMinVal: 0, valAxisMaxVal: Math.ceil(Math.max.apply(null, L.map((r) => r.pt)) / 10) * 10 + 10 }));
+  const r3 = r2 + rh2 + 0.08;
+  cardBox(s, a.x, r3, a.w, rh3);
+  T(s, "Como ler esta página:", { x: a.x + 0.12, y: r3 + 0.04, w: 3, h: 0.16, fontSize: 8, fontFace: FONTB, color: TK.acc2 });
+  T(s, "Cada rede segue o próprio ritmo até " + FIM_SEM + " e completa a semana que falta com a meta dela. Cada rede tem a meta individual e pode passar de 100%, compensando outra; a meta geral só é batida se a soma fechar em 100% ou mais. A soma das redes (R$ " + mi(sTend) + " Mi) pode diferir da tendência total da página 4 (R$ " + mi(tendNov) + " Mi), que usa o ritmo do conjunto. Novembro fica fora do atingimento e das variações até fechar.",
+    { x: a.x + 0.12, y: r3 + 0.2, w: a.w - 0.24, h: rh3 - 0.22, fontSize: 7.5, valign: "top" });
   return a;
 }
 
@@ -481,15 +521,15 @@ function slideAcessoRedes() {
 { const s = pres.addSlide({ masterName: "CAPA" });
   s.addImage({ path: SIMBOLO_COMPLETO, x: 8.3, y: 2.6, w: 6.2, h: 6.2, transparency: 88 });
   s.addImage({ path: LOGO_H, x: 0.8, y: 0.7, w: 2.6, h: 2.6 * 99 / 372 });
-  T(s, "WIREFRAME DO PAINEL | V5 EM VALIDAÇÃO", { x: 0.8, y: 2.3, w: 8, h: 0.3, fontSize: 11, fontFace: "Consolas", color: TK.acc, charSpacing: 3 });
+  T(s, "WIREFRAME DO PAINEL | PARA AVALIAÇÃO", { x: 0.8, y: 2.3, w: 8, h: 0.3, fontSize: 11, fontFace: "Consolas", color: TK.acc, charSpacing: 3 });
   s.addText("Painel de vendas das redes", { placeholder: "title" });
   for (let i = 0; i < 12; i++) {
     const t = i / 11, a = [0x8B, 0x6D, 0xFF], b = [0x22, 0xD8, 0xE8];
     const c = a.map((v, k) => Math.round(v + (b[k] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
     R(s, { x: 0.8 + i * 0.1, y: 4.3, w: 0.1, h: 0.05, fill: { color: c }, line: { color: c, width: 0 } });
   }
-  s.addText([{ text: "Desempenho das Redes e Campanha de Vendas em um só painel: o padrão visual e a página 1, com números reais", options: { breakLine: true } },
-    { text: "Intercron  |  30/11/2026  |  versão de trabalho: cinco páginas e as pastas de dados", options: { fontSize: 13, fontFace: "Consolas", color: TK.sup } }], { placeholder: "body" });
+  s.addText([{ text: "Desempenho das Redes e Campanha de Vendas em um só painel", options: { breakLine: true } },
+    { text: "Intercron  |  01/12/2026  |  números reais de outubro/2026", options: { fontSize: 13, fontFace: "Consolas", color: TK.sup } }], { placeholder: "body" });
 }
 slideTab("O padrão do painel: o que vale para todas as páginas", ["Elemento", "Como fica", "Por que"], [
   ["Estrutura", "Menu lateral retrátil (estendido ou só ícones) com o logo da Intercron; filtros em um painel que abre e fecha", "Libera a tela e mantém a mesma navegação em todas as páginas"],
@@ -542,11 +582,20 @@ slideTab("Página 4: Tendência e projeção. O que ela explica e por que é ass
   ["O que a página responde", "Vamos fechar o mês na meta? E o ano? O que falta chegar?"],
   ["Por que está assim", "Quatro cartões (fechamento de novembro, semanas recebidas, tendência contra nov/2025 e fechamento do ano), o acumulado do mês contra a meta e a projeção do ano mês a mês."],
   ["De onde vêm os números", "Venda até " + FIM_SEM + " (3 de 4 semanas) e meta semanal; metas mensais de 2026 (jan a dez)."],
-  ["O que muda em relação ao painel de hoje", "A projeção parte do último mês fechado, e não de julho. A tendência vale só para o mês aberto, nunca acima de 100% da meta (a confirmar). O mês parcial deixa de aparecer como fechado."],
+  ["O que muda em relação ao painel de hoje", "A projeção parte do último mês fechado, e não de julho. A tendência vale só para o mês aberto, nunca acima de 100% da meta geral (a confirmar). O mês parcial deixa de aparecer como fechado."],
   ["Como se aprofunda", "A semana que falta e a rede que mais pesa nela aparecem na dica de ferramenta da linha de tendência."],
   ["O que fica para validar", "Se a tendência segue o ritmo prudente de hoje; se a projeção do ano usa a meta de dezembro até haver dado."],
 ], [2.4, 9.93], [0.4, 0.5, 1.0, 0.6, 0.9, 0.6, 0.6], 10);
 novaPag("Página 4: Tendência e projeção (novembro em andamento)", pagina4, {});
+slideTab("Página 4 (continuação): Tendência por rede. O que ela explica e por que é assim", ["Tópico", "Detalhe"], [
+  ["O que a página responde", "Quais redes fecham o mês na meta no ritmo atual, quais estão em risco e quanto falta para a meta."],
+  ["Por que está assim", "É a tabela Tendência x Meta que hoje só existe na página dos sócios, agora no mesmo painel e com os mesmos status das demais páginas: quatro cartões, a única tabela da tendência por rede e um gráfico para ver o risco de relance."],
+  ["De onde vêm os números", "Venda até " + FIM_SEM + " e meta semanal de cada rede em novembro (3 de 4 semanas); nov/2025 para a comparação."],
+  ["O que muda em relação ao painel de hoje", "A tendência vale só para o mês aberto, no ritmo de cada rede e contra a meta individual dela: uma rede pode passar de 100% e compensar outra, e a meta geral só é batida se a soma fechar em 100% ou mais. O mês parcial deixa de aparecer como fechado e a coluna de ano anterior usa só nov/2025."],
+  ["Como se aprofunda", "Clique em uma rede e a página mostra só ela. Passe o mouse na barra para ver a venda semana a semana."],
+  ["O que fica para validar", "Se esta visão é para os sócios ou para todos; quais colunas os sócios precisam ver."],
+], [2.4, 9.93], [0.4, 0.5, 1.05, 0.65, 0.85, 0.55, 0.6], 10);
+if (!process.env.SEM_P4B) novaPag("Página 4 (continuação): Tendência por rede (novembro em andamento)", pagina4b, {});
 
 // ---------- pagina 5 ----------
 slideTab("Página 5: Lojas. O que ela explica e por que é assim", ["Tópico", "Detalhe"], [
@@ -568,20 +617,28 @@ slideAcessoRedes();
 slideTab("O que precisa ser decidido", ["Decisão", "Por que importa", "Proposta"], [
   ["Redes na conta", "Cartão e tabela da Campanha usavam metas de redes diferentes", "10 redes na conta; Drogafuji, Rosário e Nossa Drogaria fora, por uma regra só na base"],
   ["Semana", "As faixas do mês têm de 6 a 10 dias e a meta semanal oscila", "Domingo a sábado em 2027; faixas atuais até o fim de 2026"],
-  ["Tendência e projeção", "A projeção ficava presa em julho", "Tendência só do mês aberto, nunca acima de 100%; ano = real fechado + tendência + meta restante"],
+  ["Tendência e projeção", "A projeção ficava presa em julho", "Tendência só do mês aberto, nunca acima de 100% da meta geral; ano = real fechado + tendência + meta restante"],
   ["Mês em andamento", "Mês parcial aparecia como fechado", "Marcar \"em andamento\" e deixar fora do atingimento e das variações"],
   ["Quantidade de lojas", milh(D2.ft_lojas.lojas_com_venda) + " lojas com venda em jun/2026 contra 1.447 ativas pela Receita", "Média por loja usa as lojas ativas da Receita; a diferença é validada com as redes"],
   ["Meta de share e mercado (página 6)", "Origem digitada; ft_MetaShare em avaliação pela Intercron", "Fica fora desta versão e entra com a resposta da Intercron"],
   ["Pastas e acesso das redes", "Hoje não há pasta por rede nem registro de quem enviou", "Estrutura do slide anterior; o TI da Intercron confirma o compartilhamento externo por domínio"],
 ], [2.6, 4.4, 5.33], [0.4, 0.62, 0.62, 0.7, 0.62, 0.7, 0.62, 0.7], 10, "A coluna Proposta é uma sugestão, ainda sem decisão.");
+slideTab("Os próximos painéis e a ordem proposta", ["Painel", "O que traz", "Base que usa", "Ordem"], [
+  ["Painel de vendas das redes (este documento)", "Desempenho das Redes e Campanha de Vendas em um só painel, em cinco páginas", "Venda e meta das redes, lojas ativas pela Receita", "Agora: em avaliação"],
+  ["Semanal e fornecedores", "Venda por semana, por categoria e por fornecedor, contra o ano anterior", "A mesma venda das redes e a lista de produtos por EAN", "Em seguida"],
+  ["Sortimento e sell in", "Portfólio, produtos prioritários e sell in contra sell out", "Planilha de sortimento, do time comercial", "A combinar"],
+  ["Super Dia D (mensal)", "Venda de marca própria no dia, ranking parcial, prêmio e share", "Planilhas do evento, preenchidas pela Intercron", "A combinar"],
+  ["Projetos", "Visão de projetos, aderência por rede, projetos contra venda e lead time e contatos", "Planilhas de projetos e venda de marca própria por EAN", "A combinar"],
+], [3.0, 4.3, 3.2, 1.83], [0.4, 0.62, 0.62, 0.62, 0.62, 0.62], 10, "Todos usam as mesmas dimensões (rede, loja, produto e calendário) e o mesmo padrão de navegação. O painel IQVIA segue em arquivo próprio, com as mesmas dimensões. Cada painel novo tem seu esqueleto antes de ser construído e, no fim, um guia único explica como ler cada um.");
 slideTab("Próximos passos", ["Quando", "Quem", "O quê"], [
   ["Agora", "Intercron", "Ver o wireframe e dizer, página a página, se faz sentido ou o que ajustar"],
   ["Em seguida", "Nexus", "Ajustar o desenho com o retorno e enviar a versão final"],
-  ["A combinar", "Intercron", "Decidir os pontos do slide anterior e responder sobre a ft_MetaShare"],
+  ["A combinar", "Intercron", "Decidir os pontos do slide \"O que precisa ser decidido\" e responder sobre a ft_MetaShare"],
+  ["A combinar", "Intercron", "Dizer a ordem dos próximos painéis (slide anterior)"],
   ["A combinar", "TI da Intercron", "Confirmar o compartilhamento externo e criar as pastas e os grupos por rede"],
   ["Dezembro", "Intercron", "Apresentar às redes o novo jeito de enviar (pasta por rede, semana de domingo a sábado)"],
   ["Janeiro de 2027", "Nexus e Intercron", "Painel unificado no novo modelo, com a venda nova das redes"],
-], [2.2, 2.6, 7.53], [0.4, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6], 11, "Os números são reais: out/2026 fechado e nov/2026 até " + FIM_SEM + ". O desenho é um wireframe: ajusta com o que decidirmos.");
+], [2.2, 2.6, 7.53], [0.4, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55], 11, "Os números são reais: out/2026 fechado e nov/2026 até " + FIM_SEM + ". O desenho é um wireframe: ajusta com o que decidirmos.");
 
 if (COM_ESTUDO) {
   slideTab("Interno: cada elemento do painel e o visual nativo do Power BI que o faz", ["No desenho", "Visual nativo do Power BI", "Observação de construção"], [
